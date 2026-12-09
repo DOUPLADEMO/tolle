@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tolle hirdetésszerkesztő · DOUPLA</title>
+<link rel="icon" href="assets/logo.png">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Great+Vibes&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{--bg:#0a1222;--panel:#0f1a2e;--card:#18243d;--stage:#070d19;--line:#243150;--fg:#f6efe1;--fg2:#c3bba9;--fg3:#8a93aa;--acc:#d9b26a}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}
+a{color:var(--acc)}a:hover{color:var(--fg)}
+input,textarea,button{font-family:inherit}
+button{white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;height:28px;margin:0;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--panel);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--acc);border:3px solid var(--panel)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+</style>
+</helmet>
+
+<div style="height:100vh;display:grid;grid-template-rows:60px minmax(0,1fr);background:var(--bg)">
+
+  <header style="display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);overflow-x:auto">
+    <img src="{{ logoUi }}" alt="Tolle" style="height:34px;flex:none">
+    <div style="display:flex;flex-direction:column;flex:none;line-height:1.1">
+      <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:18px">Hirdetésszerkesztő</div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)">A világ finomabb Tőle</div>
+    </div>
+    <div style="flex:1"></div>
+    <div style="display:flex;gap:4px">
+      <button onClick="{{ undo }}" title="Visszavonás (Ctrl/Cmd+Z)" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:{{ undoCol }}">↶ Vissza</button>
+      <button onClick="{{ redo }}" title="Újra (Ctrl/Cmd+Shift+Z)" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:{{ redoCol }}">↷ Újra</button>
+    </div>
+    <div style="display:flex;background:var(--card);border-radius:999px;padding:3px">
+      <sc-for list="{{ fmtOpts }}" as="o" hint-placeholder-count="2">
+        <button onClick="{{ o.onClick }}" style="border:0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+      </sc-for>
+    </div>
+    <button onClick="{{ exportCurrent }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer">Ez a méret</button>
+    <button onClick="{{ exportStyle }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;cursor:pointer">{{ zipStyleLabel }}</button>
+    <button onClick="{{ exportAll }}" style="background:var(--acc);color:#0a1222;border:0;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer">{{ zipLabel }}</button>
+  </header>
+
+  <div style="display:grid;grid-template-columns:300px minmax(0,1fr) 300px;min-height:0">
+
+    <aside style="background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:22px">
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Stílus</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ styleTiles }}" as="s" hint-placeholder-count="4">
+            <button onClick="{{ s.pick }}" style="text-align:left;border:1px solid {{ s.border }};background:{{ s.bg }};border-radius:10px;padding:10px;cursor:pointer;color:var(--fg);display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:13.5px;font-weight:700">{{ s.name }}</span>
+              <span style="font-size:11.5px;line-height:1.3;color:var(--fg2);white-space:normal">{{ s.d }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Szövegek · minden méreten</div>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--fg2)">Szlogen sor
+          <input value="{{ copy.eyebrow }}" onChange="{{ onEyebrow }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;outline:none">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--fg2)">Főcím
+          <textarea value="{{ copy.head }}" onChange="{{ onHead }}" rows="2" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;resize:vertical;outline:none"></textarea>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--fg2)">Alcím (kézírásos) · üresen a termék leírása
+          <input value="{{ copy.sub }}" placeholder="{{ subPh }}" onChange="{{ onSub }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;outline:none">
+        </label>
+        <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px">
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--fg2)">Gomb
+            <input value="{{ copy.cta }}" onChange="{{ onCta }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;outline:none;min-width:0">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--fg2)">Rövid gomb
+            <input value="{{ copy.ctaS }}" onChange="{{ onCtaS }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;outline:none;min-width:0">
+          </label>
+        </div>
+        <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">A rövid gomb a kis bannereken jelenik meg (pl. 320×50, 120×600).</div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Háttérkép</div>
+          <label style="display:flex;align-items:center;gap:6px;background:var(--fg);color:#0a1222;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">
+            <input type="file" accept="image/*" multiple onChange="{{ onUpload }}" style="display:none">+ Feltöltés
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ photoTiles }}" as="t" hint-placeholder-count="6">
+            <button onClick="{{ t.pick }}" title="{{ t.name }}" style="border:0;padding:0;border-radius:8px;cursor:pointer;background:var(--card);outline:{{ t.ring }};outline-offset:2px;height:84px;overflow:hidden">
+              <img src="{{ t.src }}" alt="{{ t.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block">
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">{{ photoHint }}</div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Termék</div>
+        <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+          <sc-for list="{{ modeOpts }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.onClick }}" style="flex:1;border:0;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+          <sc-for list="{{ prodTiles }}" as="t" hint-placeholder-count="12">
+            <button onClick="{{ t.pick }}" title="{{ t.name }}" style="border:0;padding:4px;border-radius:8px;cursor:pointer;background:#F4EAD3;outline:{{ t.ring }};outline-offset:2px;height:70px;display:flex;align-items:center;justify-content:center">
+              <img src="{{ t.src }}" alt="{{ t.name }}" draggable="false" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+            </button>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:var(--fg2)">{{ prodNote }}</div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Színvilág</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <sc-for list="{{ themeOpts }}" as="o" hint-placeholder-count="6">
+            <button onClick="{{ o.onClick }}" title="{{ o.label }}" style="display:flex;align-items:center;gap:6px;border:1px solid {{ o.border }};background:transparent;border-radius:999px;padding:5px 10px 5px 5px;cursor:pointer;color:var(--fg);font-size:12px;font-weight:600">
+              <span style="width:18px;height:18px;border-radius:50%;background:{{ o.css }};display:block"></span>{{ o.label }}
+            </button>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Logó és elemek</div>
+        <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+          <sc-for list="{{ logoOpts }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.onClick }}" style="flex:1;border:0;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button onClick="{{ addText }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">+ Szöveg</button>
+          <button onClick="{{ addLogo }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">+ Logó</button>
+          <button onClick="{{ addCta }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">+ Gomb</button>
+          <button onClick="{{ toggleShadow }}" style="background:{{ shadowBg }};color:{{ shadowFg }};border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">Árnyék: {{ shadowLabel }}</button>
+          <button onClick="{{ autoLayout }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">Ez a méret alaphelyzetbe</button>
+          <button onClick="{{ resetStyle }}" style="background:transparent;color:#e8907a;border:1px solid #6b3a30;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">Stílus összes mérete alaphelyzetbe</button>
+        </div>
+      </section>
+    </aside>
+
+    <main style="display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;background:var(--stage)">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:10px 18px;border-bottom:1px solid var(--line)">
+        <sc-for list="{{ sizeGroups }}" as="g" hint-placeholder-count="2">
+          <div style="display:flex;align-items:center;gap:10px;overflow-x:auto">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);width:56px;flex:none">{{ g.name }}</div>
+            <div style="display:flex;gap:4px;flex:none">
+              <sc-for list="{{ g.tabs }}" as="o" hint-placeholder-count="8">
+                <button onClick="{{ o.onClick }}" title="{{ o.title }}" style="border:0;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+        <div style="display:flex;align-items:center;gap:12px;overflow-x:auto">
+          <button onClick="{{ toggleOverview }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer">{{ ovLabel }}</button>
+          <sc-if value="{{ isStory }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ toggleSafe }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer">Biztonsági zóna: {{ safeLabel }}</button>
+          </sc-if>
+          <div style="font-size:12.5px;color:var(--fg3);white-space:nowrap">{{ sizeNote }}</div>
+        </div>
+      </div>
+      <div ref="{{ areaRef }}" style="display:flex;align-items:center;justify-content:center;min-height:0;min-width:0;overflow:hidden;padding:8px">
+        <sc-if value="{{ overview }}" hint-placeholder-val="{{ false }}">
+        <div style="width:100%;height:100%;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:26px">
+          <sc-for list="{{ ovRows }}" as="r" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">{{ r.name }}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end">
+                <sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="6">
+                  <button onClick="{{ c.onClick }}" style="background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:flex-start;color:var(--fg2);font-size:11.5px;font-weight:600">
+                    <img src="{{ c.src }}" alt="" draggable="false" style="display:block;width:{{ c.w }}px;height:{{ c.h }}px;box-shadow:0 0 0 1px var(--line)">
+                    <span>{{ c.label }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        </sc-if>
+        <sc-if value="{{ showStage }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;width:{{ dw }}px;height:{{ dh }}px;flex:none;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(0,0,0,.55)">
+          <canvas ref="{{ canvasRef }}" onPointerDown="{{ onStageDown }}" style="display:block;width:{{ dw }}px;height:{{ dh }}px;touch-action:none;cursor:default"></canvas>
+          <div style="position:absolute;inset:0;pointer-events:none">
+            <sc-for list="{{ safeZones }}" as="z" hint-placeholder-count="0">
+              <div style="position:absolute;left:0;top:{{ z.top }}px;width:{{ dw }}px;height:{{ z.h }}px;background:rgba(255,61,154,.14);border-top:1px dashed rgba(255,61,154,.7);border-bottom:1px dashed rgba(255,61,154,.7)"></div>
+            </sc-for>
+            <sc-for list="{{ guideLines }}" as="g" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ g.left }}px;top:{{ g.top }}px;width:{{ g.w }}px;height:{{ g.h }}px;background:#ff3d9a"></div>
+            </sc-for>
+            <sc-for list="{{ selBoxes }}" as="b" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ b.left }}px;top:{{ b.top }}px;width:{{ b.w }}px;height:{{ b.h }}px;transform:translate(-50%,-50%) rotate({{ b.rot }}deg);outline:1.5px solid #5ab0ff">
+                <sc-if value="{{ b.canRot }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:contents">
+                    <div style="position:absolute;left:50%;top:-30px;width:1.5px;height:30px;background:#5ab0ff;transform:translateX(-50%)"></div>
+                    <div onPointerDown="{{ b.onRotate }}" title="Forgatás" style="position:absolute;left:50%;top:-42px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #5ab0ff;transform:translateX(-50%);pointer-events:auto;cursor:grab"></div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ b.canScale }}" hint-placeholder-val="{{ false }}">
+                  <div onPointerDown="{{ b.onScale }}" title="Méretezés" style="position:absolute;right:-9px;bottom:-9px;width:16px;height:16px;background:#fff;border:2px solid #5ab0ff;pointer-events:auto;cursor:nwse-resize"></div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+    </main>
+
+    <aside style="background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:22px">
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Rétegek (felül = elöl)</div>
+          <button onClick="{{ selectAll }}" style="background:none;border:0;color:var(--acc);font-size:12px;font-weight:600;cursor:pointer;padding:0">Mind kijelöl</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <sc-for list="{{ layerRows }}" as="r" hint-placeholder-count="7">
+            <div onClick="{{ r.onSel }}" style="display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;background:{{ r.bg }};opacity:{{ r.op }}">
+              <div style="width:34px;height:26px;border-radius:5px;background:#F4EAD3;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden">
+                <sc-if value="{{ r.hasImg }}" hint-placeholder-val="{{ true }}"><img src="{{ r.src }}" alt="" draggable="false" style="max-width:100%;max-height:100%;object-fit:{{ r.fit }}"></sc-if>
+                <sc-if value="{{ r.isText }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Playfair Display',serif;font-weight:800;font-size:13px;color:#0A2E6B">Aa</div></sc-if>
+                <sc-if value="{{ r.isShape }}" hint-placeholder-val="{{ false }}"><div style="width:22px;height:14px;border-radius:3px;background:{{ r.sw }}"></div></sc-if>
+              </div>
+              <div style="flex:1;min-width:0;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ r.name }}</div>
+              <button onClick="{{ r.toggle }}" title="Megjelenítés / elrejtés" style="background:none;border:0;color:var(--fg2);font-size:15px;cursor:pointer;padding:2px 4px">{{ r.eye }}</button>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+
+      <sc-if value="{{ P.has }}" hint-placeholder-val="{{ false }}">
+      <section style="display:flex;flex-direction:column;gap:12px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">Kijelölt · {{ P.name }}</div>
+        <sc-if value="{{ P.isTextish }}" hint-placeholder-val="{{ false }}">
+          <textarea value="{{ P.text }}" onChange="{{ P.onText }}" rows="2" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--fg);font-size:14px;resize:vertical;outline:none"></textarea>
+          <div style="font-size:11.5px;color:var(--fg3)">{{ P.bindNote }}</div>
+        </sc-if>
+        <sc-if value="{{ P.isText }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--fg2)">Betűtípus</span>
+            <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+              <sc-for list="{{ P.fontOpts }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.onClick }}" style="flex:1;background:{{ o.bg }};color:{{ o.fg }};border:0;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--fg2)">Igazítás</span>
+            <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+              <sc-for list="{{ P.alignOpts }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.onClick }}" style="flex:1;background:{{ o.bg }};color:{{ o.fg }};border:0;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:13px;color:var(--fg2)">Kis- / nagybetű</span>
+            <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+              <sc-for list="{{ P.caseOpts }}" as="o" hint-placeholder-count="3">
+                <button onClick="{{ o.onClick }}" style="flex:1;background:{{ o.bg }};color:{{ o.fg }};border:0;border-radius:8px;padding:7px 4px;font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Tördelési szélesség</span><span>{{ P.mwTxt }}</span></div>
+            <input type="range" min="0.1" max="1" step="0.01" value="{{ P.mwVal }}" onChange="{{ P.onMw }}">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Betűköz</span><span>{{ P.lspTxt }}</span></div>
+            <input type="range" min="-0.05" max="0.5" step="0.01" value="{{ P.lspVal }}" onChange="{{ P.onLsp }}">
+          </div>
+        </sc-if>
+        <sc-if value="{{ P.hasSize }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>{{ P.sizeLabel }}</span><span>{{ P.sizeTxt }}</span></div>
+            <input type="range" min="{{ P.wMin }}" max="{{ P.wMax }}" step="{{ P.wStep }}" value="{{ P.wVal }}" onChange="{{ P.onSize }}">
+          </div>
+        </sc-if>
+        <sc-if value="{{ P.isPhoto }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Kivágás vízszintesen</span><span>{{ P.fxTxt }}</span></div>
+            <input type="range" min="0" max="1" step="0.01" value="{{ P.fxVal }}" onChange="{{ P.onFx }}">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Kivágás függőlegesen</span><span>{{ P.fyTxt }}</span></div>
+            <input type="range" min="0" max="1" step="0.01" value="{{ P.fyVal }}" onChange="{{ P.onFy }}">
+          </div>
+          <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">A képet a vásznon húzva is mozgathatod, a sarokpöttyel nagyítod.</div>
+        </sc-if>
+        <sc-if value="{{ P.hasRot }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Forgatás</span><span>{{ P.rotTxt }}</span></div>
+            <input type="range" min="-180" max="180" step="1" value="{{ P.rotVal }}" onChange="{{ P.onRot }}">
+          </div>
+        </sc-if>
+        <sc-if value="{{ P.isShape }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--fg2)"><span>Átlátszatlanság</span><span>{{ P.opTxt }}</span></div>
+            <input type="range" min="0" max="1" step="0.01" value="{{ P.opVal }}" onChange="{{ P.onOp }}">
+          </div>
+        </sc-if>
+        <sc-if value="{{ P.showColor }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:13px;color:var(--fg2)">{{ P.colorLabel }}</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ P.colors }}" as="o" hint-placeholder-count="7">
+                <button onClick="{{ o.onClick }}" title="{{ o.label }}" style="width:24px;height:24px;border-radius:50%;border:1px solid var(--fg3);padding:0;cursor:pointer;background:{{ o.css }};outline:{{ o.ring }};outline-offset:3px"></button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ P.showColor2 }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span style="font-size:13px;color:var(--fg2)">Gomb szövegszín</span>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <sc-for list="{{ P.colors2 }}" as="o" hint-placeholder-count="7">
+                <button onClick="{{ o.onClick }}" title="{{ o.label }}" style="width:24px;height:24px;border-radius:50%;border:1px solid var(--fg3);padding:0;cursor:pointer;background:{{ o.css }};outline:{{ o.ring }};outline-offset:3px"></button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </section>
+      </sc-if>
+
+      <sc-if value="{{ P.any }}" hint-placeholder-val="{{ false }}">
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)">{{ P.count }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button onClick="{{ toFront }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">▲ Előre</button>
+          <button onClick="{{ toBack }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">▼ Hátra</button>
+          <button onClick="{{ flipSel }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">⇋ Tükör</button>
+          <button onClick="{{ dupSel }}" style="background:transparent;color:var(--fg);border:1px solid var(--fg3);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">Duplikál</button>
+          <button onClick="{{ delSel }}" style="background:transparent;color:#e8907a;border:1px solid #6b3a30;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:600;cursor:pointer">Törlés</button>
+        </div>
+        <div style="font-size:12px;line-height:1.5;color:var(--fg3)">Shift+kattintás: több elem együtt mozog. Nyilak: finom mozgatás. Alt: húzás illesztés nélkül.</div>
+      </section>
+      </sc-if>
+    </aside>
+  </div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const LS='tolle_editor_v1',LSU='tolle_editor_uploads_v1';
+
+const LOGOS={plain:'assets/logo.png',slogan:'assets/logo_szlogen.png'};
+const PRODS=[
+ ['esl15','ESL tej 1,5%','assets/termek/esl15.webp','#0B6CB8'],
+ ['esl28','ESL tej 2,8%','assets/termek/esl28.webp','#D2101E'],
+ ['esl35','ESL tej 3,5%','assets/termek/esl35.webp','#232321'],
+ ['uht15','UHT tej 1,5%','assets/termek/uht15.webp','#0B6CB8'],
+ ['uht28','UHT tej 2,8%','assets/termek/uht28.webp','#D2101E'],
+ ['uht35','UHT tej 3,5%','assets/termek/uht35.webp','#232321'],
+ ['mini300','Mini Trappista 300 g','assets/termek/mini300.webp','#0A3F8F'],
+ ['mini600','Mini Trappista 600 g','assets/termek/mini600.webp','#0A3F8F'],
+ ['tnatur','Trappista natúr','assets/termek/tnatur.webp','#0A3F8F'],
+ ['tlight','Trappista light','assets/termek/tlight.webp','#0A78B3'],
+ ['tfust','Trappista füst ízű','assets/termek/tfust.webp','#6B3410'],
+ ['tlm','Trappista laktózmentes','assets/termek/tlm.webp','#B8407A']
+];
+const TAG={esl15:'Lágy frissesség',esl28:'Klasszikus ízvilág',esl35:'Krémes ízélmény',uht15:'Lágy frissesség',uht28:'Klasszikus ízvilág',uht35:'Krémes ízélmény',mini300:'Zsíros, félkemény sajt',mini600:'Zsíros, félkemény sajt',tnatur:'Zsíros, félkemény sajt',tlight:'Zsírszegény, félkemény sajt',tfust:'Füst ízű',tlm:'Laktózmentes'};
+const PHOTOS=[["p1", "Rántott trappista", "assets/kepek/p1.jpg"], ["p2", "Tejbegríz", "assets/kepek/p2.jpg"], ["p3", "Palacsinta tejjel", "assets/kepek/p3.jpg"], ["p4", "Sajtos pogácsa", "assets/kepek/p4.jpg"], ["p5", "Reggeli tejöntés", "assets/kepek/p5.jpg"], ["p6", "Uzsonna", "assets/kepek/p6.jpg"], ["p7", "Rakott karfiol", "assets/kepek/p7.jpg"], ["p8", "Kakaós csiga tejjel", "assets/kepek/p8.jpg"]];
+const META={};
+PRODS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'prod',acc:p[3]};});
+META.logo_plain={src:LOGOS.plain,name:'Logó',kind:'logo'};
+META.logo_slogan={src:LOGOS.slogan,name:'Logó szlogennel',kind:'logo'};
+PHOTOS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'photo'};});
+const SIZES=[
+ {w:1080,h:1080,n:'Feed 1:1',g:'Social'},{w:1080,h:1350,n:'Feed 4:5',g:'Social'},{w:1080,h:1920,n:'Story / Reels / TikTok',g:'Social',safe:true},
+ {w:1000,h:1500,n:'Pinterest 2:3',g:'Social'},{w:1200,h:628,n:'Link / LinkedIn',g:'Social'},{w:1280,h:720,n:'16:9 / YouTube',g:'Social'},
+ {w:300,h:250,n:'Medium rectangle',g:'Display'},{w:336,h:280,n:'Large rectangle',g:'Display'},{w:300,h:600,n:'Half page',g:'Display'},
+ {w:160,h:600,n:'Wide skyscraper',g:'Display'},{w:120,h:600,n:'Skyscraper',g:'Display'},{w:970,h:250,n:'Billboard',g:'Display'},
+ {w:640,h:360,n:'Roadblock',g:'Display'},{w:250,h:250,n:'Square',g:'Display'},{w:200,h:200,n:'Small square',g:'Display'},
+ {w:728,h:90,n:'Leaderboard',g:'Display'},{w:970,h:90,n:'Large leaderboard',g:'Display'},{w:468,h:60,n:'Banner',g:'Display'},
+ {w:320,h:100,n:'Large mobile banner',g:'Display'},{w:320,h:50,n:'Mobile banner',g:'Display'},{w:300,h:50,n:'Mobile banner',g:'Display'}
+];
+const kOf=s=>s.w+'x'+s.h;
+const STYLES=[{id:'A',name:'Krémszalag',d:'Kép felül, csíkos krém sáv alatta'},{id:'B',name:'Teljes kép',d:'Kifutó fotó, fehér szöveg'},{id:'C',name:'Receptkártya',d:'Fotó és lebegő fehér kártya'},{id:'D',name:'Csomagolás',d:'Szalag, ovális kép, címkesáv'}];
+const SNAME={A:'Kremszalag',B:'Teljes_kep',C:'Receptkartya',D:'Csomagolas'};
+const COL={navy:'#0A2E6B',gold:'#8A6A22',goldL:'#BD9860',goldT:'#EBD7A6',cream:'#F4EAD3',white:'#FFFFFF',ink:'#1E1E1C'};
+const COLN={accent:'Termékszín',navy:'Tolle navy',gold:'Arany',goldT:'Világos arany',cream:'Krém',white:'Fehér',ink:'Fekete'};
+const THEMES=[['auto','Termékhez'],['#003E92','Tolle kék'],['#D2101E','Piros'],['#232321','Fekete'],['#8A6A22','Arany'],['#0A78B3','Világoskék']];
+const DEF_COPY={eyebrow:'A világ finomabb tőle',head:'Új arc, régi szív.',sub:'',cta:'Keresd a boltokban',ctaS:'Keresd!'};
+const FONTS={play:{l:'Playfair',css:fs=>'800 '+fs+'px "Playfair Display"'},vibes:{l:'Kézírás',css:fs=>'400 '+fs+'px "Great Vibes"'},barlow:{l:'Barlow',css:fs=>'600 '+fs+'px "Barlow Condensed"'},barlowb:{l:'Barlow',css:fs=>'700 '+fs+'px "Barlow Condensed"'}};
+const BINDN={eyebrow:'Szlogen sor',head:'Főcím',sub:'Alcím',cta:'Gomb',ctaS:'Rövid gomb'};
+const rid=()=>'l'+Math.random().toString(36).slice(2,9);
+const mk=(t,o)=>({id:rid(),t,rot:0,flip:false,hidden:false,...o});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+const PRESET={
+ eyebrow:{font:'barlow',lsp:.14,tcase:'upper',lh:1.1},
+ head:{font:'play',lsp:0,tcase:'none',lh:1.06},
+ sub:{font:'vibes',lsp:0,tcase:'none',lh:1.1},
+ free:{font:'barlow',lsp:.04,tcase:'none',lh:1.1}
+};
+function clsOf(sz){const ar=sz.w/sz.h;return ar>=5?'strip':ar>=2.4?'wide':ar>=1.3?'land':ar>=.85?'sq':ar>=.62?'port':ar>=.4?'story':'tall';}
+
+function layoutFor(style,sz){
+  const W=sz.w,H=sz.h,c=clsOf(sz),mn=Math.min(W,H),V=(c==='sq'||c==='port'||c==='story');
+  const small=V&&W<420,tinyC=W<=250||H<=60||W<=130;
+  const L=[],add=l=>{L.push(l);return l;};
+  const PH=(x,y,w,h,o)=>add(mk('photo',{ref:'PHOTO',x:x/W,y:y/H,w:w/W,h:h/H,fx:.5,fy:.5,zoom:1,shape:'rect',...(o||{})}));
+  const RC=(x,y,w,h,fill,o)=>add(mk('rect',{x:x/W,y:y/H,w:w/W,h:h/H,fill,op:1,...(o||{})}));
+  const IM=(ref,cx,cy,bw,bh,o)=>add(mk('img',{ref,cx:cx/W,cy:cy/H,bw:bw/W,bh:bh/H,va:'center',...(o||{})}));
+  const LOGO=(x,y,bw,o)=>IM('LOGO',x+bw/2,y+bw*.35,bw,bw*.7,{va:'top',...(o||{})});
+  const LOGOC=(cx,cy,bw)=>IM('LOGO',cx,cy,bw,bw*.7,{va:'center'});
+  const PROD=(right,bottom,bw,bh)=>IM('PRODUCT',right-bw/2,bottom-bh/2,bw,bh,{va:'bottom',shadow:true});
+  const TX=(bind,x,y,mw,align,fs,color,o)=>add(mk('text',{bind,text:'',x:x/W,y:y/H,mw:mw/W,align,fs:fs/W,color,...PRESET[bind]||PRESET.free,...(o||{})}));
+  const CT=(bind,x,y,mw,align,fs,bg,fg,o)=>add(mk('cta',{bind,text:'',x:x/W,y:y/H,mw:mw/W,align,fs:fs/W,bg,fg,...(o||{})}));
+  const block=(x,y,mw,align,f,col)=>{let prev=null;
+    const push=(l,gap)=>{if(prev){l.follow={id:prev.id,gap:gap/H};}prev=l;};
+    if(f.e)push(TX('eyebrow',x,y,mw,align,f.e,col.e,{tsh:col.tsh}),0);
+    push(TX('head',x,y,mw,align,f.h,col.h,{tsh:col.tsh}),f.g*.45);
+    if(f.s)push(TX('sub',x,y,mw,align,f.s,col.s,{tsh:col.tsh}),f.g*.25);
+    if(f.c)push(CT(f.short?'ctaS':'cta',x,y,mw,align,f.c,col.cb,col.cf),f.g*.85);
+  };
+  const cA={e:'accent',h:'navy',s:'gold',cb:'accent',cf:'white'};
+  const cB={e:'goldT',h:'white',s:'cream',cb:'accent',cf:'white',tsh:true};
+  const cN={e:'goldT',h:'white',s:'goldT',cb:'accent',cf:'white'};
+  const cD={e:'cream',h:'gold',s:'cream',cb:'cream',cf:'accent'};
+
+  /* ---------- tall: 160x600, 120x600 ---------- */
+  if(c==='tall'){
+    const k=W/160,short=W<=130;
+    if(style==='D'){
+      RC(0,0,W,H,'stripe');const rw=W*.8,rb=add(mk('rect',{x:(W-rw)/2/W,y:0,w:rw/W,h:.66,fill:'ribbon',op:1}));
+      LOGO(W*.15,12*k,W*.7);const oy=12*k+W*.49+8*k,oh=H*.25;PH(W*.07,oy,W*.86,oh,{shape:'oval',ring:true});
+      const by=oy+oh-10*k,bh=44*k;RC(0,by,W,bh,'banner');
+      TX('head',W/2,by+bh/2,W*.94,'center',17*k,'gold',{vc:true});
+      const s=TX('sub',W/2,by+bh+8*k,rw*.95,'center',16*k,'cream');
+      const ct=CT(short?'ctaS':'cta',W/2,0,rw*.94,'center',11*k,'cream','accent');ct.follow={id:s.id,gap:8*k/H};
+      rb.h=(by+bh+8*k+18*k+8*k+26*k+26*k)/H;
+      PROD(W/2+W*.36,H-10*k,W*.72,H*.2);return L;
+    }
+    if(style==='B'){
+      PH(0,0,W,H);RC(0,H*.34,W,H*.66,'scrimB');LOGO(W*.13,12*k,W*.74);
+      block(W/2,H*.5,W-14*k,'center',{h:19*k,s:17*k,c:11*k,g:12*k,short},cB);
+      PROD(W/2+W*.36,H-10*k,W*.72,H*.22);return L;
+    }
+    if(style==='C'){
+      PH(0,0,W,H);LOGO(W*.13,12*k,W*.74);const m=7*k,ch=H*.34;
+      RC(m,H-m-ch,W-2*m,ch,'white',{rad:10*k/mn,sh:true});
+      block(W/2,H-m-ch+12*k,W-2*m-12*k,'center',{h:18*k,s:16*k,c:11*k,g:12*k,short},cA);
+      PROD(W/2+W*.36,H-m-ch-6*k,W*.72,H*.2);return L;
+    }
+    const ph=H*.44;PH(0,0,W,ph);RC(0,ph,W,H-ph,'stripe',{border:'top',bt:4*k/mn});LOGO(W*.13,12*k,W*.74);
+    block(W/2,ph+14*k,W-14*k,'center',{h:19*k,s:17*k,c:11*k,g:12*k,short},cA);
+    PROD(W/2+W*.36,H-10*k,W*.72,H*.24);return L;
+  }
+
+  /* ---------- strip: 728x90, 970x90, 468x60, 320x50, 300x50 ---------- */
+  if(c==='strip'){
+    const hasP=W>=460,pw=hasP?H*1.6:0,short=W<600,ctaFs=Math.max(9,H*.15),bwL=H*1.12;
+    if(style==='D'){RC(0,0,W,H,'stripe');if(hasP)PH(4,4,pw-4,H-8,{shape:'oval',ring:true});}
+    else{if(hasP)PH(0,0,pw,H);RC(pw,0,W-pw,H,style==='B'?'navy':style==='C'?'white':'stripe',{border:hasP?'left':null,bt:3/mn});}
+    const col=style==='B'?cN:cA;
+    LOGOC(pw+10+bwL/2,H/2,bwL);
+    const hx=pw+10+bwL+12,cw=short?ctaFs*(.6*DEF_COPY.ctaS.length+2.4):ctaFs*(.6*DEF_COPY.cta.length+2.4),mw=W-hx-cw-24;
+    const hasSub=H>=80&&W>=700;
+    const hd=TX('head',hx,hasSub?H*.38:H/2,mw,'left',H*(hasSub?.26:.28),col.h,{vc:true});
+    if(hasSub){const s=TX('sub',hx,0,mw,'left',H*.21,col.s);s.follow={id:hd.id,gap:1/H};}
+    CT(short?'ctaS':'cta',W-12,H/2,cw+10,'right',ctaFs,col.cb,col.cf,{vc:true});
+    if(hasP)PROD(pw-2,H-3,H*.5,H*.92);
+    return L;
+  }
+
+  /* ---------- wide: 970x250, 320x100 ---------- */
+  if(c==='wide'){
+    const k=H/250,low=H<150;
+    const pw=low?H:W*.42;
+    if(style==='D'){RC(0,0,W,H,'stripe');PH(10*k,10*k,pw-14*k,H-20*k,{shape:'oval',ring:true});}
+    else if(style==='B'){RC(0,0,W,H,'navy');PH(W-pw,0,pw,H);}
+    else{PH(0,0,pw,H);RC(pw,0,W-pw,H,style==='C'?'white':'stripe',{border:'left',bt:Math.max(3,6*k)/mn});}
+    const col=style==='B'?cN:cA,left=style==='B'?0:pw;
+    if(low){
+      const bwL=H*.78;LOGOC(left+8+bwL/2,H/2,bwL);const x2=left+8+bwL+10,mw=(style==='B'?W-pw:W)-x2-8;
+      const hd=TX('head',x2,H*.36,mw,'left',H*.17,col.h,{vc:true});
+      const ct=CT('ctaS',x2,0,mw,'left',H*.11,col.cb,col.cf);ct.follow={id:hd.id,gap:H*.06/H};
+      if(style!=='B')PROD(pw-4,H-4,H*.42,H*.9);
+      return L;
+    }
+    LOGOC(left+24*k+75*k,H/2,150*k);const x2=left+24*k+150*k+26*k,mw=(style==='B'?W-pw:W)-x2-24*k;
+    block(x2,48*k,mw,'left',{e:14*k,h:30*k,s:24*k,c:15*k,g:14*k},col);
+    if(style==='B')PROD(W-pw+16*k+110*k,H-12*k,220*k,H*.86);
+    else PROD(pw-16*k,H-12*k,220*k,H*.86);
+    return L;
+  }
+
+  /* ---------- land: 1200x628, 1280x720, 640x360 ---------- */
+  if(c==='land'){
+    const k=H/628;
+    if(style==='D'){
+      RC(0,0,W,H,'stripe');PH(30*k,30*k,W*.46,H-60*k,{shape:'oval',ring:true});
+      const cx=W*.73,rw=W*.33,rb=add(mk('rect',{x:(cx-rw/2)/W,y:0,w:rw/W,h:.8,fill:'ribbon',op:1}));
+      TX('eyebrow',cx,22*k,rw*.9,'center',17*k,'cream');
+      LOGO(cx-95*k,58*k,190*k);const by=58*k+133*k+18*k,bh=96*k;
+      RC(W*.5,by,W*.5,bh,'banner');TX('head',cx,by+bh/2,W*.47,'center',46*k,'gold',{vc:true});
+      const s=TX('sub',cx,by+bh+16*k,rw*.95,'center',40*k,'cream');
+      const ct=CT('cta',cx,0,rw*.92,'center',20*k,'cream','accent');ct.follow={id:s.id,gap:16*k/H};
+      rb.h=(by+bh+16*k+44*k+16*k+46*k+44*k)/H;
+      PROD(30*k+W*.46+20*k,H-18*k,210*k,H*.56);return L;
+    }
+    if(style==='B'){
+      PH(0,0,W,H);RC(0,0,W*.64,H,'scrimL');LOGO(48*k,40*k,200*k);
+      block(48*k,40*k+140*k+26*k,W*.44,'left',{e:20*k,h:48*k,s:42*k,c:22*k,g:22*k},cB);
+      PROD(W-40*k,H-28*k,280*k,H*.8);return L;
+    }
+    if(style==='C'){
+      PH(0,0,W,H);const m=28*k,x=W*.52,w=W-x-m;RC(x,m,w,H-2*m,'white',{rad:22*k/mn,sh:true});
+      LOGO(x+40*k,m+30*k,180*k);
+      block(x+40*k,m+30*k+126*k+22*k,w-80*k,'left',{e:19*k,h:44*k,s:38*k,c:21*k,g:20*k},cA);
+      PROD(x-24*k,H-m,250*k,H*.78);return L;
+    }
+    const pw=W*.53;PH(0,0,pw,H);RC(pw,0,W-pw,H,'stripe',{border:'left',bt:Math.max(3,8*k)/mn});
+    LOGO(pw+48*k,40*k,200*k);
+    block(pw+48*k,40*k+140*k+26*k,W-pw-96*k,'left',{e:20*k,h:46*k,s:40*k,c:22*k,g:22*k},cA);
+    PROD(pw-28*k,H-28*k,260*k,H*.8);return L;
+  }
+
+  /* ---------- vertical: sq, port, story (+ small display) ---------- */
+  const k=W/1080*(small?1.45:1),story=c==='story'&&!small,short=small&&W<=250;
+  const topS=story?250:0,botS=story?340:0;
+  const fN=c==='story'?{e:30*k,h:66*k,s:60*k,c:30*k,g:28*k}:c==='port'?{e:28*k,h:62*k,s:56*k,c:28*k,g:26*k}:{e:26*k,h:60*k,s:52*k,c:27*k,g:26*k};
+  const fS={h:54*k,s:c==='story'?46*k:0,c:30*k,g:22*k,short};
+  const F=small?fS:fN;
+  if(style==='D'){
+    RC(0,0,W,H,'stripe');const rw=W*(small?.5:.42),top0=story?200:0;
+    const rb=add(mk('rect',{x:(W-rw)/2/W,y:0,w:rw/W,h:.9,fill:'ribbon',op:1}));
+    if(!small)TX('eyebrow',W/2,top0+28*k,rw*.92,'center',22*k,'cream');
+    const lw=(small?150:200)*k,ly=top0+(small?10:72)*k;LOGO((W-lw)/2,ly,lw);
+    const oy=ly+lw*.7+(small?4:16)*k,oh=H*(small?(c==='story'?.34:.32):c==='sq'?.38:c==='port'?.4:.36),ow=W*(small?.62:.74);
+    PH((W-ow)/2,oy,ow,oh,{shape:'oval',ring:true});
+    const bh=(small?70:120)*k,by=oy+oh-(small?14:34)*k;RC(0,by,W,bh,'banner');
+    TX('head',W/2,by+bh/2,W*.9,'center',(small?46:66)*k,'gold',{vc:true});
+    let last=by+bh;
+    if(!small||c==='story'){const s=TX('sub',W/2,by+bh+16*k,rw*.95,'center',(small?44:54)*k,'cream');const ct=CT(short?'ctaS':'cta',W/2,0,rw*.94,'center',(small?30:26)*k,'cream','accent');ct.follow={id:s.id,gap:18*k/H};last=by+bh+16*k+60*k+18*k+60*k;}
+    else{CT(short?'ctaS':'cta',W/2,by+bh+10*k,rw*.94,'center',30*k,'cream','accent');last=by+bh+10*k+70*k;}
+    rb.h=Math.min(1,(last+(small?40:80)*k)/H);
+    if(small&&c==='story')PROD(W/2+W*.24,H-8*k,W*.48,H*.32);
+    else if(small)PROD(W-6*k,H-6*k,W*.28,H*.42);
+    else PROD(W-36*k,H-botS-28*k,(c==='story'?300:250)*k,H*(c==='story'?.3:.3));
+    return L;
+  }
+  if(style==='B'){
+    PH(0,0,W,H);RC(0,H*.38,W,H*.62,'scrimB');LOGO(40*k,topS+36*k,(small?190:230)*k);
+    const by=H*(small?.5:c==='sq'?.6:c==='port'?.63:.58);
+    block(56*k,by,small?W*.62:Math.min(620*k,W*.6),'left',F,cB);
+    PROD(W-40*k,H-botS-36*k,(small?180:300)*k,H*(small?.6:c==='story'?.42:.56));
+    return L;
+  }
+  if(style==='C'){
+    PH(0,0,W,H);LOGO(40*k,topS+36*k,(small?190:230)*k);
+    const m=(small?10:36)*k,mb=story?botS+20:m,ch=H*(small?(c==='story'?.36:.46):c==='sq'?.36:c==='port'?.33:.27);
+    RC(m,H-mb-ch,W-2*m,ch,'white',{rad:(small?12:28)*k/mn,sh:true});
+    const pbw=(small?180:280)*k;
+    block(m+(small?14:40)*k,H-mb-ch+(small?12:36)*k,small?W*.6:W-2*m-80*k-pbw*.75,'left',F,cA);
+    PROD(W-m-(small?6:24)*k,H-mb-(small?6:24)*k,pbw,H*(small?.62:c==='story'?.4:.52));
+    return L;
+  }
+  const ph=H*(c==='sq'?(small?.56:.64):c==='port'?.66:(small?.5:.6));
+  PH(0,0,W,ph);RC(0,ph,W,H-ph,'stripe',{border:'top',bt:Math.max(3,8*k)/mn});
+  LOGO(40*k,topS+36*k,(small?190:230)*k);
+  block(56*k,ph+(small?14:48)*k,small?W*.6:600*k,'left',F,cA);
+  PROD(W-40*k,H-botS-36*k,(small?180:300)*k,H*(small?.62:c==='story'?.44:c==='port'?.56:.6));
+  return L;
+}
+
+class Component extends DCLogic {
+  state={style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:PHOTOS.length?PHOTOS[0][0]:null,mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
+  past=[];future=[];imgs={};masks={};avail={w:900,h:600};guides=[];drag=null;_def={};hk=null;ht=0;loading={};
+  mctx=document.createElement('canvas').getContext('2d');
+  areaRef=el=>{if(el&&el!==this.areaEl){this.areaEl=el;if(this.ro)this.ro.disconnect();this.ro=new ResizeObserver(()=>this.measure());this.ro.observe(el);this.measure();}};
+  canvasRef=el=>{this.canvasEl=el;};
+  componentDidMount(){
+    let sv={};try{sv=JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){}
+    let up=[];try{up=JSON.parse(localStorage.getItem(LSU)||'[]');}catch(e){}
+    up.forEach(u=>{META[u.id]={src:u.src,name:u.name,kind:'photo'};});
+    const okP=id=>!!(id&&META[id]&&META[id].kind==='photo');
+    this.setState({
+      style:STYLES.some(s=>s.id===sv.style)?sv.style:'A',size:SIZES.some(s=>kOf(s)===sv.size)?sv.size:kOf(SIZES[0]),layouts:sv.layouts||{},
+      copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
+      photo:okP(sv.photo)?sv.photo:this.state.photo,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
+    });
+    this.onKey=e=>this.keyDown(e);window.addEventListener('keydown',this.onKey);
+    Object.keys(META).forEach(id=>this.ensureImg(id));
+    Promise.race([Promise.all([document.fonts.load('800 100px "Playfair Display"','ÁÉŐŰáéőű'),document.fonts.load('100px "Great Vibes"','ÁÉőű'),document.fonts.load('600 100px "Barlow Condensed"','ÁÉŐŰ'),document.fonts.load('700 100px "Barlow Condensed"','ÁÉŐŰ')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>{this.fontOk=1;this._th={};this.forceUpdate();});
+  }
+  componentWillUnmount(){window.removeEventListener('keydown',this.onKey);if(this.ro)this.ro.disconnect();}
+  componentDidUpdate(){this.paintStage();this.persist();}
+  ensureImg(id){const m=META[id];if(!m||this.imgs[id]||this.loading[id])return;this.loading[id]=1;const im=new Image();im.onload=()=>{this.imgs[id]=im;if(m.kind!=='photo')this.makeMask(id);this.loaded=(this.loaded||0)+1;this._th={};this.forceUpdate();};im.onerror=()=>{this.loading[id]=0;};im.src=m.src;}
+  persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt}));}catch(e){}},300);}
+  measure(){if(!this.areaEl)return;const r=this.areaEl.getBoundingClientRect();if(Math.abs(r.width-this.avail.w)>1||Math.abs(r.height-this.avail.h)>1){this.avail={w:r.width,h:r.height};this.forceUpdate();}}
+  sz(){return SIZES.find(s=>kOf(s)===this.state.size)||SIZES[0];}
+  defFor(key,st){st=st||this.state.style;const ck=st+'|'+key;if(!this._def[ck])this._def[ck]=layoutFor(st,SIZES.find(s=>kOf(s)===key));return this._def[ck];}
+  layersFor(key,st){st=st||this.state.style;return this.state.layouts[st+'|'+key]||this.defFor(key,st);}
+  cur(){return this.layersFor(this.state.size);}
+  setL(fn){this.setState(s=>{const kk=s.style+'|'+s.size;return {layouts:{...s.layouts,[kk]:fn(s.layouts[kk]||this.defFor(s.size,s.style))}};});}
+  snap(){return {k:this.state.size,s:this.state.style,L:JSON.stringify(this.cur())};}
+  hist(hk){const t=Date.now();if(hk&&hk===this.hk&&t-this.ht<900){this.ht=t;return;}this.hk=hk||null;this.ht=t;this.past.push(this.snap());if(this.past.length>80)this.past.shift();this.future=[];}
+  edit(fn,hk){this.hist(hk);this.setL(fn);}
+  restore(sn){this.setState(s=>({size:sn.k,style:sn.s,layouts:{...s.layouts,[sn.s+'|'+sn.k]:JSON.parse(sn.L)},sel:[]}));}
+  undo=()=>{if(!this.past.length)return;const sn=this.past.pop();this.future.push(this.snap());this.hk=null;this.restore(sn);};
+  redo=()=>{if(!this.future.length)return;const sn=this.future.pop();this.past.push(this.snap());this.hk=null;this.restore(sn);};
+  makeMask(id){const im=this.imgs[id],s=Math.min(1,480/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);for(let i=0;i<w*h;i++)a[i]=d[i*4+3]>24?1:0;this.masks[id]={w,h,a};}
+  accent(){const t=this.state.theme;return t==='auto'?(META[this.state.product]||META.esl15).acc:t;}
+  col(tok){return tok==='accent'?this.accent():(COL[tok]||tok||'#000');}
+  refId(ref){if(ref==='PRODUCT')return this.state.product;if(ref==='LOGO')return this.state.logoVar==='slogan'?'logo_slogan':'logo_plain';if(ref==='PHOTO')return this.state.photo;return ref;}
+  txt(l){if(!l.bind)return l.text||'';if(l.bind==='eyebrow'&&this.state.logoVar==='slogan')return '';if(l.bind==='sub'){const v=(this.state.copy.sub||'').trim();return v||TAG[this.state.product]||'';}return this.state.copy[l.bind]??'';}
+  tc(l,t){const c=l.tcase||'none';return c==='upper'?t.toLocaleUpperCase('hu'):c==='lower'?t.toLocaleLowerCase('hu'):t;}
+  fontCss(l,fs){if(l.t==='cta')return FONTS.barlowb.css(fs);return (FONTS[l.font]||FONTS.barlow).css(fs);}
+  mw(s,fs,l){this.mctx.font=this.fontCss(l,fs);this.mctx.letterSpacing=((l.lsp||0)*fs)+'px';const w=this.mctx.measureText(s).width;this.mctx.letterSpacing='0px';return w;}
+  wrap(l,text,fs,maxW){const out=[];text.split('\n').forEach(par=>{const ws=par.split(/\s+/).filter(Boolean);if(!ws.length){out.push('');return;}let line=ws[0];for(let i=1;i<ws.length;i++){const t=line+' '+ws[i];if(this.mw(t,fs,l)<=maxW)line=t;else{out.push(line);line=ws[i];}}out.push(line);});return out;}
+  resolve(layers,sz){
+    const W=sz.w,H=sz.h,G={},byId={};layers.forEach(l=>byId[l.id]=l);
+    const base=l=>{
+      if(l.t==='photo'||l.t==='rect')return {x0:l.x*W,y0:l.y*H,w:l.w*W,h:l.h*H};
+      if(l.t==='img'){const im=this.imgs[this.refId(l.ref)],r=im?im.height/im.width:1,bw=l.bw*W,bh=l.bh*H;let dw=Math.min(bw,bh/r),dh=dw*r;const cx=l.cx*W,cy=l.cy*H;const y0=l.va==='bottom'?cy+bh/2-dh:l.va==='top'?cy-bh/2:cy-dh/2;return {x0:cx-dw/2,y0,w:dw,h:dh};}
+      const raw=this.tc(l,this.txt(l));let fs=l.fs*W;const maxW=Math.max(8,l.mw*W);
+      if(l.t==='cta'){if(!raw)return {x0:0,y0:0,w:0,h:0,empty:true,fs,lines:[]};let tw=this.mw(raw,fs,l),bw=tw+fs*2.3;if(bw>maxW){fs*=maxW/bw;tw=this.mw(raw,fs,l);bw=tw+fs*2.3;}return {w:bw,h:fs*2.32,fs,lines:[raw],tw};}
+      if(!raw.trim())return {w:0,h:0,empty:true,fs,lines:[]};
+      const words=raw.split(/\s+/).filter(Boolean);let mx=0;words.forEach(w=>{mx=Math.max(mx,this.mw(w,fs,l));});if(mx>maxW)fs*=maxW/mx*.98;
+      const lines=this.wrap(l,raw,fs,maxW);let w=0;lines.forEach(s=>{w=Math.max(w,this.mw(s,fs,l)-(l.lsp||0)*fs);});return {w,h:lines.length*fs*(l.lh||1.1),fs,lines};
+    };
+    const place=(l,g,y0)=>{const al=l.align||'left',ax=l.x*W;g.x0=al==='left'?ax:al==='right'?ax-g.w:ax-g.w/2;g.y0=y0;};
+    const pending=[];
+    layers.forEach(l=>{const g=base(l);G[l.id]=g;if(l.t==='text'||l.t==='cta'){if(l.follow&&byId[l.follow.id])pending.push(l);else place(l,g,l.vc?l.y*H-g.h/2:l.y*H);}});
+    for(let it=0;it<6&&pending.length;it++){for(let i=pending.length-1;i>=0;i--){const l=pending[i],tg=G[l.follow.id],tl=byId[l.follow.id];if(tg.y0===undefined)continue;const hid=tl.hidden||tg.empty;place(l,G[l.id],hid?tg.y0:tg.y0+tg.h+l.follow.gap*H);pending.splice(i,1);}}
+    pending.forEach(l=>place(l,G[l.id],l.y*H));
+    Object.values(G).forEach(g=>{g.cx=g.x0+g.w/2;g.cy=g.y0+g.h/2;});
+    return G;
+  }
+  stripe(ctx,x,y,w,h,W){ctx.fillStyle=COL.cream;ctx.fillRect(x,y,w,h);const step=Math.max(4,W*.0085),lw=Math.max(1,step*.22);ctx.fillStyle='rgba(176,138,72,.22)';for(let xx=x+step/2;xx<x+w;xx+=step)ctx.fillRect(xx,y,lw,h);}
+  hq(id,im,tw){tw=Math.max(1,Math.round(tw));if(tw>=im.width*.75)return im;let b=1;while(b<tw)b*=2;const key=id+'|'+b;this._hq=this._hq||{};if(this._hq[key])return this._hq[key];let src=im,w=im.width,h=im.height;while(w/2>=b){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w/2));c.height=Math.max(1,Math.round(h/2));const x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,c.width,c.height);src=c;w=c.width;h=c.height;}return this._hq[key]=src;}
+  rr(ctx,x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);}
+  paint(ctx,sz,k,layers,opt){
+    const W=sz.w,H=sz.h,mn=Math.min(W,H),G=this.resolve(layers,sz);
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W*k,H*k);ctx.setTransform(k,0,0,k,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.fillStyle=COL.cream;ctx.fillRect(0,0,W,H);
+    for(const l of layers){
+      if(l.hidden)continue;const g=G[l.id];if(!g||g.empty)continue;ctx.save();ctx.globalAlpha=l.op??1;
+      if(l.t==='photo'){
+        ctx.beginPath();if(l.shape==='oval')ctx.ellipse(g.cx,g.cy,g.w/2,g.h/2,0,0,Math.PI*2);else ctx.rect(g.x0,g.y0,g.w,g.h);ctx.save();ctx.clip();
+        const id=this.refId(l.ref),im=id&&this.imgs[id];
+        if(im){const s=Math.max(g.w/im.width,g.h/im.height)*(l.zoom||1),dw=im.width*s,dh=im.height*s;ctx.drawImage(this.hq(id,im,dw*k),g.x0-(dw-g.w)*(l.fx??.5),g.y0-(dh-g.h)*(l.fy??.5),dw,dh);}
+        else{ctx.fillStyle='#C9D6E6';ctx.fillRect(g.x0,g.y0,g.w,g.h);if(!opt||!opt.export){ctx.fillStyle='#2F4A6E';ctx.font='600 '+Math.max(10,mn*.045)+'px "Barlow Condensed"';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('VÁLASSZ HÁTTÉRKÉPET',g.cx,g.cy);}}
+        ctx.restore();
+        if(l.ring){const rw=Math.max(2,mn*.012);ctx.lineWidth=rw;ctx.strokeStyle=COL.goldL;ctx.beginPath();ctx.ellipse(g.cx,g.cy,g.w/2+rw/2,g.h/2+rw/2,0,0,Math.PI*2);ctx.stroke();ctx.lineWidth=Math.max(1,rw*.35);ctx.strokeStyle='#ffffff';ctx.beginPath();ctx.ellipse(g.cx,g.cy,g.w/2+rw*1.4,g.h/2+rw*1.4,0,0,Math.PI*2);ctx.stroke();}
+      }else if(l.t==='rect'){
+        const f=l.fill,rad=(l.rad||0)*mn;
+        if(l.sh){ctx.shadowColor='rgba(10,30,60,.25)';ctx.shadowBlur=mn*.04;ctx.shadowOffsetY=mn*.012;}
+        if(f==='stripe'){if(rad){this.rr(ctx,g.x0,g.y0,g.w,g.h,rad);ctx.clip();}this.stripe(ctx,g.x0,g.y0,g.w,g.h,W);}
+        else if(f==='scrimB'){const gr=ctx.createLinearGradient(0,g.y0,0,g.y0+g.h);gr.addColorStop(0,'rgba(6,20,48,0)');gr.addColorStop(.55,'rgba(6,20,48,.55)');gr.addColorStop(1,'rgba(6,20,48,.82)');ctx.fillStyle=gr;ctx.fillRect(g.x0,g.y0,g.w,g.h);}
+        else if(f==='scrimL'){const gr=ctx.createLinearGradient(g.x0,0,g.x0+g.w,0);gr.addColorStop(0,'rgba(6,20,48,.82)');gr.addColorStop(.6,'rgba(6,20,48,.5)');gr.addColorStop(1,'rgba(6,20,48,0)');ctx.fillStyle=gr;ctx.fillRect(g.x0,g.y0,g.w,g.h);}
+        else if(f==='ribbon'){const n=g.w*.2;ctx.fillStyle=this.accent();ctx.beginPath();ctx.moveTo(g.x0,g.y0);ctx.lineTo(g.x0+g.w,g.y0);ctx.lineTo(g.x0+g.w,g.y0+g.h);ctx.lineTo(g.cx,g.y0+g.h-n);ctx.lineTo(g.x0,g.y0+g.h);ctx.closePath();ctx.fill();const i=g.w*.06,lw=Math.max(1,mn*.003);ctx.fillStyle=COL.goldL;ctx.fillRect(g.x0+i,g.y0,lw,g.h-n*.7);ctx.fillRect(g.x0+g.w-i-lw,g.y0,lw,g.h-n*.7);}
+        else if(f==='banner'){ctx.fillStyle='#F3E5C8';ctx.fillRect(g.x0,g.y0,g.w,g.h);const lw=Math.max(1,g.h*.025),gp=g.h*.09;ctx.fillStyle=COL.goldL;[gp,g.h-gp-lw].forEach(y=>ctx.fillRect(g.x0,g.y0+y,g.w,lw));const t=Math.max(2,g.h*.05),dx=Math.max(3,g.h*.06);ctx.fillStyle='rgba(138,106,34,.45)';for(let xx=g.x0+dx/2;xx<g.x0+g.w;xx+=dx){ctx.fillRect(xx,g.y0+gp+lw*2,Math.max(1,lw*.6),t);ctx.fillRect(xx,g.y0+g.h-gp-lw*2-t,Math.max(1,lw*.6),t);}}
+        else{ctx.fillStyle=this.col(f);if(rad){this.rr(ctx,g.x0,g.y0,g.w,g.h,rad);ctx.fill();}else ctx.fillRect(g.x0,g.y0,g.w,g.h);}
+        ctx.shadowColor='transparent';
+        if(l.border){const t=(l.bt||.006)*mn;ctx.fillStyle=this.accent();if(l.border==='top'){ctx.fillRect(g.x0,g.y0,g.w,t);ctx.fillStyle=COL.goldL;ctx.fillRect(g.x0,g.y0+t,g.w,Math.max(1,t*.28));}else{ctx.fillRect(g.x0,g.y0,t,g.h);ctx.fillStyle=COL.goldL;ctx.fillRect(g.x0+t,g.y0,Math.max(1,t*.28),g.h);}}
+      }else if(l.t==='img'){
+        const rid2=this.refId(l.ref),im0=this.imgs[rid2];if(im0){const im=this.hq(rid2,im0,g.w*k);ctx.translate(g.cx,g.cy);ctx.rotate((l.rot||0)*Math.PI/180);if(l.flip)ctx.scale(-1,1);if(l.shadow&&this.state.shadow){ctx.shadowColor='rgba(30,25,15,.32)';ctx.shadowBlur=Math.max(2,g.w*.08)*k;ctx.shadowOffsetY=Math.max(1,g.w*.03)*k;}ctx.drawImage(im,-g.w/2,-g.h/2,g.w,g.h);}
+      }else if(l.t==='text'){
+        const fs=g.fs,sp=(l.lsp||0)*fs,al=l.align||'left';ctx.translate(g.cx,g.cy);ctx.rotate((l.rot||0)*Math.PI/180);ctx.font=this.fontCss(l,fs);ctx.letterSpacing=sp+'px';ctx.fillStyle=this.col(l.color);ctx.textAlign=al;ctx.textBaseline='middle';
+        if(l.tsh){ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=fs*.3;ctx.shadowOffsetY=fs*.04;}
+        const ax=al==='left'?-g.w/2:al==='right'?g.w/2+sp:sp/2,lh=fs*(l.lh||1.1);g.lines.forEach((s,i)=>ctx.fillText(s,ax,(i-(g.lines.length-1)/2)*lh+fs*.04));
+      }else if(l.t==='cta'){
+        const fs=g.fs;ctx.translate(g.cx,g.cy);ctx.rotate((l.rot||0)*Math.PI/180);ctx.fillStyle=this.col(l.bg);this.rr(ctx,-g.w/2,-g.h/2,g.w,g.h,g.h/2);ctx.fill();ctx.font=this.fontCss(l,fs);const sp=fs*.08;ctx.letterSpacing=sp+'px';ctx.fillStyle=this.col(l.fg);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(g.lines[0],sp/2,fs*.05);
+      }
+      ctx.restore();
+    }
+    return G;
+  }
+  scaleFor(sz){const aw=this.avail.w-72,ah=this.avail.h-72;return Math.max(.08,Math.min(aw/sz.w,ah/sz.h,1.6));}
+  paintStage(){const c=this.canvasEl;if(!c)return;const sz=this.sz(),k=this.scaleFor(sz),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(sz.w*k*dpr),h=Math.round(sz.h*k*dpr);if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;this.G=this.paint(c.getContext('2d'),sz,w/sz.w,this.cur());}
+  geo(){return this.G||this.resolve(this.cur(),this.sz());}
+  pt(e){const sz=this.sz(),r=this.canvasEl.getBoundingClientRect(),k=r.width/sz.w;return {x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k,k};}
+  hit(p){
+    const L=this.cur(),G=this.geo();
+    for(let i=L.length-1;i>=0;i--){const l=L[i];if(l.hidden)continue;const g=G[l.id];if(!g||g.empty)continue;const a=-(l.rot||0)*Math.PI/180,[lx,ly]=rot(p.x-g.cx,p.y-g.cy,a);let u=lx/g.w+.5,v=ly/g.h+.5;if(u<0||u>1||v<0||v>1)continue;
+      if(l.t==='photo'&&l.shape==='oval'){if((u-.5)**2+(v-.5)**2>.25)continue;return l.id;}
+      if(l.t!=='img')return l.id;if(l.flip)u=1-u;const m=this.masks[this.refId(l.ref)];if(!m)return l.id;const mx=Math.round(u*(m.w-1)),my=Math.round(v*(m.h-1)),R=3;for(let yy=Math.max(0,my-R);yy<=Math.min(m.h-1,my+R);yy++)for(let xx=Math.max(0,mx-R);xx<=Math.min(m.w-1,mx+R);xx++)if(m.a[yy*m.w+xx])return l.id;}
+    return null;
+  }
+  bbox(l,g){const a=(l.rot||0)*Math.PI/180;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([u,v])=>{const [x,y]=rot(u*g.w/2,v*g.h/2,a);x0=Math.min(x0,g.cx+x);x1=Math.max(x1,g.cx+x);y0=Math.min(y0,g.cy+y);y1=Math.max(y1,g.cy+y);});return [x0,y0,x1,y1];}
+  onStageDown=e=>{
+    e.preventDefault();const p=this.pt(e),id=this.hit(p),multi=e.shiftKey||e.metaKey||e.ctrlKey;let sel=this.state.sel;
+    if(id){if(multi)sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id];else if(!sel.includes(id))sel=[id];}else if(!multi)sel=[];
+    this.setState({sel});if(!id||!sel.includes(id))return;
+    const L=this.cur(),G=this.geo(),hl=L.find(l=>l.id===id);
+    if(hl.t==='photo'&&sel.length===1){const im=this.imgs[this.refId(hl.ref)],g=G[id];if(!im)return;const s=Math.max(g.w/im.width,g.h/im.height)*(hl.zoom||1);this.drag={type:'pan',id,p0:p,fx:hl.fx??.5,fy:hl.fy??.5,ox:im.width*s-g.w,oy:im.height*s-g.h,moved:false};this.bindDrag();return;}
+    const st={};let bb=[1e9,1e9,-1e9,-1e9];L.filter(l=>sel.includes(l.id)).forEach(l=>{const g=G[l.id];st[l.id]={g:{...g},l:{...l}};const b=this.bbox(l,g);bb=[Math.min(bb[0],b[0]),Math.min(bb[1],b[1]),Math.max(bb[2],b[2]),Math.max(bb[3],b[3])];});
+    this.drag={type:'move',p0:p,st,bb,moved:false};this.bindDrag();
+  };
+  startScale(e,l){e.stopPropagation();e.preventDefault();const p=this.pt(e),g=this.geo()[l.id],c={x:g.cx,y:g.cy};this.drag={type:'scale',id:l.id,c,d0:Math.hypot(p.x-c.x,p.y-c.y)||1,l0:{...l}};this.hist();this.bindDrag();}
+  startRot(e,l){e.stopPropagation();e.preventDefault();const p=this.pt(e),g=this.geo()[l.id],c={x:g.cx,y:g.cy};this.drag={type:'rot',id:l.id,c,a0:Math.atan2(p.y-c.y,p.x-c.x),r0:l.rot||0};this.hist();this.bindDrag();}
+  bindDrag(){const mv=e=>this.onMove(e),up=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);this.drag=null;this.guides=[];this.forceUpdate();};window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);}
+  onMove(e){
+    const d=this.drag;if(!d)return;const sz=this.sz(),p=this.pt(e),W=sz.w,H=sz.h;
+    if(d.type==='pan'){const dx=p.x-d.p0.x,dy=p.y-d.p0.y;if(!d.moved){if(Math.hypot(dx,dy)*p.k<3)return;d.moved=true;this.hist();}this.setL(L=>L.map(l=>l.id===d.id?{...l,fx:d.ox>0?clamp(d.fx-dx/d.ox,0,1):.5,fy:d.oy>0?clamp(d.fy-dy/d.oy,0,1):.5}:l));return;}
+    if(d.type==='move'){
+      let dx=p.x-d.p0.x,dy=p.y-d.p0.y;if(!d.moved){if(Math.hypot(dx,dy)*p.k<3)return;d.moved=true;this.hist();}
+      this.guides=[];
+      if(!e.altKey){const mg=Math.round(Math.min(W,H)*.05),thr=8/p.k,bb=d.bb,best=(vals,T)=>{let r=null;vals.forEach(v=>T.forEach(t=>{const df=t-v;if(Math.abs(df)<thr&&(!r||Math.abs(df)<Math.abs(r.df)))r={df,t};}));return r;};
+        const sx=best([bb[0]+dx,(bb[0]+bb[2])/2+dx,bb[2]+dx],[0,mg,W/2,W-mg,W]),sy=best([bb[1]+dy,(bb[1]+bb[3])/2+dy,bb[3]+dy],[0,mg,H/2,H-mg,H]);
+        if(sx){dx+=sx.df;this.guides.push({x:sx.t});}if(sy){dy+=sy.df;this.guides.push({y:sy.t});}}
+      this.setL(L=>L.map(l=>{const s=d.st[l.id];if(!s)return l;const o=s.l,g=s.g;
+        if(l.t==='img')return {...l,cx:o.cx+dx/W,cy:o.cy+dy/H};
+        if(l.t==='photo'||l.t==='rect')return {...l,x:o.x+dx/W,y:o.y+dy/H};
+        const al=l.align||'left',nx0=g.x0+dx,ax=al==='left'?nx0:al==='right'?nx0+g.w:nx0+g.w/2;const n={...l,x:ax/W,y:(g.y0+dy)/H,vc:false};delete n.follow;return n;}));
+    }else if(d.type==='scale'){const f=Math.max(.05,Math.hypot(p.x-d.c.x,p.y-d.c.y)/d.d0),o=d.l0;
+      this.setL(L=>L.map(l=>{if(l.id!==d.id)return l;if(l.t==='img')return {...l,bw:o.bw*f,bh:o.bh*f};if(l.t==='text'||l.t==='cta')return {...l,fs:o.fs*f,mw:Math.min(1.2,o.mw*Math.max(1,f))};if(l.t==='photo')return {...l,zoom:clamp((o.zoom||1)*f,1,5)};return l;}));}
+    else if(d.type==='rot'){let r=d.r0+(Math.atan2(p.y-d.c.y,p.x-d.c.x)-d.a0)*180/Math.PI;r=((r+540)%360)-180;if(e.shiftKey)r=Math.round(r/15)*15;else{const n=Math.round(r/45)*45;if(Math.abs(r-n)<3)r=n;}r=Math.round(r);this.setL(L=>L.map(l=>l.id===d.id?{...l,rot:r}:l));}
+  }
+  keyDown(e){
+    const tg=e.target&&e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA')return;
+    const mod=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
+    if(mod&&k==='z'){e.preventDefault();e.shiftKey?this.redo():this.undo();return;}
+    if(mod&&k==='y'){e.preventDefault();this.redo();return;}
+    if(mod&&k==='a'){e.preventDefault();this.selectAll();return;}
+    if(mod&&k==='d'){e.preventDefault();this.dupSel();return;}
+    if(k==='escape'){this.setState({sel:[]});return;}
+    const sel=this.state.sel;if(!sel.length)return;
+    if(k==='delete'||k==='backspace'){e.preventDefault();this.delSel();return;}
+    const st=e.shiftKey?10:1,sz=this.sz(),mv={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+    if(mv){e.preventDefault();const G=this.geo();this.edit(L=>L.map(l=>{if(!sel.includes(l.id))return l;const dx=mv[0]*st,dy=mv[1]*st;if(l.t==='img')return {...l,cx:l.cx+dx/sz.w,cy:l.cy+dy/sz.h};if(l.t==='photo'||l.t==='rect')return {...l,x:l.x+dx/sz.w,y:l.y+dy/sz.h};const g=G[l.id],al=l.align||'left',nx0=g.x0+dx,ax=al==='left'?nx0:al==='right'?nx0+g.w:nx0+g.w/2;const n={...l,x:ax/sz.w,y:(g.y0+dy)/sz.h,vc:false};delete n.follow;return n;}),'nudge');}
+  }
+  selectAll=()=>this.setState({sel:this.cur().map(l=>l.id)});
+  delSel=()=>{const sel=this.state.sel;if(!sel.length)return;this.edit(L=>L.filter(l=>!sel.includes(l.id)).map(l=>l.follow&&sel.includes(l.follow.id)?{...l,follow:null}:l));this.setState({sel:[]});};
+  dupSel=()=>{const sel=this.state.sel;if(!sel.length)return;const ids=[],G=this.geo(),sz=this.sz();this.edit(L=>{const add=L.filter(l=>sel.includes(l.id)).map(l=>{const n={...l,id:rid()};delete n.follow;if(l.t==='img'){n.cx+=.03;n.cy+=.03;}else if(l.t==='photo'||l.t==='rect'){n.x+=.03;n.y+=.03;}else{const g=G[l.id],al=l.align||'left';n.x=((al==='left'?g.x0:al==='right'?g.x0+g.w:g.x0+g.w/2)+sz.w*.03)/sz.w;n.y=(g.y0+sz.h*.03)/sz.h;n.vc=false;}ids.push(n.id);return n;});return [...L,...add];});this.setState({sel:ids});};
+  flipSel=()=>{const sel=this.state.sel;this.edit(L=>L.map(l=>sel.includes(l.id)&&l.t==='img'?{...l,flip:!l.flip}:l));};
+  move(front){const sel=this.state.sel;if(!sel.length)return;this.edit(L=>{const a=L.filter(l=>sel.includes(l.id)),b=L.filter(l=>!sel.includes(l.id));return front?[...b,...a]:[...a,...b];});}
+  toFront=()=>this.move(true);toBack=()=>this.move(false);
+  autoLayout=()=>{const sz=this.sz();this._def={};this.edit(()=>layoutFor(this.state.style,sz));this.setState({sel:[]});};
+  resetStyle=()=>{const st=this.state.style;this.hist();this._def={};this.setState(s=>{const n={...s.layouts};Object.keys(n).forEach(k=>{if(k.startsWith(st+'|'))delete n[k];});return {layouts:n,sel:[]};});};
+  toggleShadow=()=>this.setState(s=>({shadow:!s.shadow}));
+  addText=()=>{const sz=this.sz(),l=mk('text',{bind:null,text:'Szöveg',x:.5,y:.45,mw:.8,align:'center',fs:Math.max(14,Math.min(sz.w,sz.h)*.06)/sz.w,color:'navy',...PRESET.free});this.edit(L=>[...L,l]);this.setState({sel:[l.id]});};
+  addLogo=()=>{const sz=this.sz(),bw=Math.min(sz.w,sz.h)*.25;const l=mk('img',{ref:'LOGO',cx:.5,cy:.5,bw:bw/sz.w,bh:bw*.7/sz.h,va:'center'});this.edit(L=>[...L,l]);this.setState({sel:[l.id]});};
+  addCta=()=>{const sz=this.sz(),l=mk('cta',{bind:Math.min(sz.w,sz.h)<120||sz.w<=250?'ctaS':'cta',text:'',x:.5,y:.8,mw:.9,align:'center',fs:Math.max(10,Math.min(sz.w,sz.h)*.03)/sz.w,bg:'accent',fg:'white'});this.edit(L=>[...L,l]);this.setState({sel:[l.id]});};
+  pickProduct(id){
+    const sel=this.state.sel,L=this.cur(),one=sel.length===1?L.find(l=>l.id===sel[0]):null;
+    if(this.state.mode==='add'){const sz=this.sz(),b=Math.min(sz.w,sz.h)*.35;const l=mk('img',{ref:id,cx:.5,cy:.55,bw:b/sz.w,bh:b*1.2/sz.h,va:'bottom',shadow:true});this.edit(Ls=>[...Ls,l]);this.setState({sel:[l.id]});return;}
+    if(one&&one.t==='img'&&one.ref!=='LOGO'&&one.ref!=='PRODUCT'&&META[one.ref]&&META[one.ref].kind==='prod'){this.edit(Ls=>Ls.map(l=>l.id===one.id?{...l,ref:id}:l));return;}
+    this._th={};this.setState({product:id});
+  }
+  onUpload=e=>{const files=[...(e.target.files||[])];e.target.value='';files.forEach(f=>this.readFile(f));};
+  readFile(file){if(!file)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.9),id='u'+Math.random().toString(36).slice(2,8),name=(file.name||'Feltöltött kép').replace(/\.[^.]+$/,'');META[id]={src,name,kind:'photo'};this.ensureImg(id);this.setState(s=>{const up=[...s.uploads,{id,name,src}];try{localStorage.setItem(LSU,JSON.stringify(up.slice(-6)));}catch(err){}return {uploads:up,photo:id};});};im.src=fr.result;};fr.readAsDataURL(file);}
+  download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+  slug(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');}
+  fname(sz,st){return 'Tolle_'+SNAME[st||this.state.style]+'_'+this.slug(META[this.state.product].name)+'_'+sz.w+'x'+sz.h+'.'+(this.state.fmt==='jpg'?'jpg':'png');}
+  blobFor(sz,layers){const c=document.createElement('canvas');c.width=sz.w;c.height=sz.h;const x=c.getContext('2d');this.paint(x,sz,1,layers,{export:true});const jpg=this.state.fmt==='jpg';return new Promise(r=>c.toBlob(r,jpg?'image/jpeg':'image/png',jpg?.9:undefined));}
+  exportCurrent=async()=>{const sz=this.sz();this.download(await this.blobFor(sz,this.cur()),this.fname(sz));};
+  zip=async(styles,name)=>{if(this.state.busy||!window.JSZip)return;this.setState({busy:true});try{const z=new window.JSZip();for(const st of styles)for(const sz of SIZES)z.folder(SNAME[st]).file(this.fname(sz,st),await this.blobFor(sz,this.layersFor(kOf(sz),st)));this.download(await z.generateAsync({type:'blob'}),name);}finally{this.setState({busy:false});}};
+  exportStyle=()=>this.zip([this.state.style],'Tolle_'+SNAME[this.state.style]+'_'+SIZES.length+'_meret.zip');
+  exportAll=()=>this.zip(STYLES.map(s=>s.id),'Tolle_mind_'+SIZES.length*STYLES.length+'.zip');
+  thumb(st,sz){const key=st+'|'+kOf(sz),S=this.state,sig=[S.layouts[key],S.shadow,this.loaded,this.fontOk,S.product,S.theme,S.logoVar,S.photo,JSON.stringify(S.copy)].join('~');this._th=this._th||{};const c=this._th[key];if(c&&c.sig===sig&&c.lay===S.layouts[key])return c;const k=Math.min(170/sz.h,300/sz.w,1),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sz.w*k));cv.height=Math.max(1,Math.round(sz.h*k));this.paint(cv.getContext('2d'),sz,cv.width/sz.w,this.layersFor(kOf(sz),st),{export:true});return this._th[key]={sig,lay:S.layouts[key],url:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height};}
+  setCopy(k,v){this.setState(s=>({copy:{...s.copy,[k]:v}}));}
+  swatches(cur,onPick,list){return list.map(t=>({label:COLN[t]||t,css:this.col(t),ring:cur===t?'2px solid var(--acc)':'2px solid transparent',onClick:()=>onPick(t)}));}
+  renderVals(){
+    const S=this.state,sz=this.sz(),L=this.cur(),sel=S.sel.filter(id=>L.some(l=>l.id===id)),k=this.scaleFor(sz),dw=Math.round(sz.w*k),dh=Math.round(sz.h*k);
+    const G=this.resolve(L,sz);
+    const lyr=sel.length===1?L.find(l=>l.id===sel[0]):null;
+    const seg=(cur,opts,fn)=>opts.map(([v,label])=>({label,bg:cur===v?'var(--fg)':'transparent',fg:cur===v?'#0a1222':'var(--fg2)',onClick:()=>fn(v)}));
+    const guideLines=this.guides.map(g=>g.x!==undefined?{left:Math.round(g.x*k),top:0,w:1,h:dh}:{left:0,top:Math.round(g.y*k),w:dw,h:1});
+    const selBoxes=sel.map(id=>{const l=L.find(x=>x.id===id),g=G[id];if(!g)return null;return {left:g.cx*k,top:g.cy*k,w:Math.max(4,g.w*k),h:Math.max(4,g.h*k),rot:l.rot||0,canRot:sel.length===1&&(l.t==='img'||l.t==='text'||l.t==='cta'),canScale:sel.length===1&&l.t!=='rect',onScale:e=>this.startScale(e,l),onRotate:e=>this.startRot(e,l)};}).filter(Boolean);
+    const nm=l=>{if(l.t==='text')return l.bind?BINDN[l.bind]:'Szöveg: '+(l.text||'').replace(/\n/g,' ');if(l.t==='cta')return BINDN[l.bind]||'Gomb';if(l.t==='photo')return l.shape==='oval'?'Háttérkép (ovális)':'Háttérkép';if(l.t==='rect')return {stripe:'Csíkos krém sáv',ribbon:'Szalag',banner:'Címkesáv',scrimB:'Sötétítés',scrimL:'Sötétítés',white:'Kártya',navy:'Navy panel'}[l.fill]||'Forma';if(l.ref==='LOGO')return 'Logó';if(l.ref==='PRODUCT')return 'Fő termék · '+META[S.product].name;return (META[l.ref]||{}).name||'Kép';};
+    const layerRows=[...L].reverse().map(l=>{const id=l.t==='img'||l.t==='photo'?this.refId(l.ref):null,m=id&&META[id];return {name:nm(l),bg:sel.includes(l.id)?'var(--card)':'transparent',op:l.hidden?.45:1,hasImg:!!m,isText:l.t==='text'||l.t==='cta',isShape:l.t==='rect'||(l.t==='photo'&&!m),sw:l.t==='rect'?(l.fill==='stripe'?COL.cream:l.fill==='ribbon'?this.accent():l.fill==='banner'?'#F3E5C8':l.fill.startsWith('scrim')?'#162a4f':this.col(l.fill)):'#C9D6E6',src:m?m.src:'',fit:l.t==='photo'?'cover':'contain',eye:l.hidden?'○':'◉',
+      onSel:e=>this.setState(s=>({sel:(e.shiftKey||e.metaKey||e.ctrlKey)?(s.sel.includes(l.id)?s.sel.filter(x=>x!==l.id):[...s.sel,l.id]):[l.id]})),
+      toggle:e=>{e.stopPropagation();this.edit(Ls=>Ls.map(x=>x.id===l.id?{...x,hidden:!x.hidden}:x));}};});
+    const P={has:!!lyr,any:sel.length>0,count:sel.length>1?sel.length+' elem kijelölve · együtt mozognak':'Műveletek'};
+    if(lyr){
+      const set=(key,v,hk)=>this.edit(Ls=>Ls.map(x=>x.id===lyr.id?{...x,[key]:v}:x),hk);
+      const isT=lyr.t==='text',isC=lyr.t==='cta',g=G[lyr.id]||{};
+      Object.assign(P,{name:nm(lyr).slice(0,30),isText:isT,isTextish:isT||isC,isPhoto:lyr.t==='photo',isShape:lyr.t==='rect',hasRot:lyr.t==='img'||isT||isC,hasSize:lyr.t!=='rect',
+        text:lyr.bind?(S.copy[lyr.bind]??''):(lyr.text||''),bindNote:lyr.bind?'Közös szöveg: minden méreten és stíluson frissül.':'Csak ezen a méreten.',
+        onText:e=>{const v=e.target.value;if(lyr.bind)this.setCopy(lyr.bind,v);else set('text',v,'text');},
+        rotVal:lyr.rot||0,rotTxt:Math.round(lyr.rot||0)+'°',onRot:e=>set('rot',+e.target.value,'rot'),
+        opVal:lyr.op??1,opTxt:Math.round((lyr.op??1)*100)+'%',onOp:e=>set('op',+e.target.value,'op'),
+        showColor:isT||isC||(lyr.t==='rect'&&['white','navy','cream','accent'].includes(lyr.fill)),showColor2:isC,colorLabel:isC?'Gomb háttérszín':lyr.t==='rect'?'Kitöltés':'Szín'});
+      if(isT||isC){Object.assign(P,{sizeLabel:'Betűméret',wMin:.005,wMax:.25,wStep:.001,wVal:lyr.fs,sizeTxt:Math.round((g.fs||lyr.fs*sz.w))+' px',onSize:e=>set('fs',+e.target.value,'size'),
+        colors:this.swatches(isC?lyr.bg:lyr.color,t=>set(isC?'bg':'color',t),['accent','navy','gold','goldT','cream','white','ink']),colors2:isC?this.swatches(lyr.fg,t=>set('fg',t),['white','cream','navy','accent','ink']):[]});}
+      if(isT)Object.assign(P,{fontOpts:seg(lyr.font||'barlow',[['play','Playfair'],['vibes','Kézírás'],['barlow','Barlow']],v=>set('font',v)),alignOpts:seg(lyr.align||'left',[['left','Balra'],['center','Közép'],['right','Jobbra']],v=>{const nx=v==='left'?g.x0:v==='right'?g.x0+g.w:g.x0+g.w/2;this.edit(Ls=>Ls.map(x=>x.id===lyr.id?{...x,align:v,x:nx/sz.w}:x));}),
+        caseOpts:seg(lyr.tcase||'none',[['upper','NAGY'],['none','Eredeti'],['lower','kis']],v=>set('tcase',v)),lspVal:lyr.lsp||0,lspTxt:Math.round((lyr.lsp||0)*100)/100+' em',onLsp:e=>set('lsp',+e.target.value,'lsp'),mwVal:Math.min(1,lyr.mw),mwTxt:Math.round(lyr.mw*100)+'%',onMw:e=>set('mw',+e.target.value,'mw')});
+      if(lyr.t==='img')Object.assign(P,{sizeLabel:'Méret',wMin:.02,wMax:2,wStep:.005,wVal:lyr.bw,sizeTxt:Math.round(g.w||0)+' px széles',onSize:e=>{const v=+e.target.value,f=v/lyr.bw;this.edit(Ls=>Ls.map(x=>x.id===lyr.id?{...x,bw:v,bh:x.bh*f}:x),'size');}});
+      if(lyr.t==='photo')Object.assign(P,{sizeLabel:'Nagyítás',wMin:1,wMax:4,wStep:.01,wVal:lyr.zoom||1,sizeTxt:Math.round((lyr.zoom||1)*100)+'%',onSize:e=>set('zoom',+e.target.value,'zoom'),fxVal:lyr.fx??.5,fyVal:lyr.fy??.5,fxTxt:Math.round((lyr.fx??.5)*100)+'%',fyTxt:Math.round((lyr.fy??.5)*100)+'%',onFx:e=>set('fx',+e.target.value,'fx'),onFy:e=>set('fy',+e.target.value,'fy')});
+      if(lyr.t==='rect')Object.assign(P,{colors:this.swatches(lyr.fill,t=>set('fill',t),['white','cream','navy','accent'])});
+    }
+    const photoIds=[...PHOTOS.map(p=>p[0]),...S.uploads.map(u=>u.id)];
+    const story=sz.safe&&S.safe&&!S.overview;
+    const groups=['Social','Display'];
+    return {
+      logoUi:LOGOS.plain,
+      undoCol:this.past.length?'var(--fg)':'var(--fg3)',redoCol:this.future.length?'var(--fg)':'var(--fg3)',undo:this.undo,redo:this.redo,
+      fmtOpts:seg(S.fmt,[['png','PNG'],['jpg','JPG']],v=>this.setState({fmt:v})),
+      exportCurrent:this.exportCurrent,exportStyle:this.exportStyle,exportAll:this.exportAll,
+      zipStyleLabel:S.busy?'Készül…':STYLES.find(s=>s.id===S.style).name+' · ZIP ('+SIZES.length+')',zipLabel:S.busy?'Készül…':'Mind · ZIP ('+SIZES.length*STYLES.length+')',
+      styleTiles:STYLES.map(s=>({name:s.name,d:s.d,bg:S.style===s.id?'var(--card)':'transparent',border:S.style===s.id?'var(--acc)':'var(--line)',pick:()=>this.setState({style:s.id,sel:[]})})),
+      copy:S.copy,subPh:TAG[S.product]||'',onEyebrow:e=>this.setCopy('eyebrow',e.target.value),onHead:e=>this.setCopy('head',e.target.value),onSub:e=>this.setCopy('sub',e.target.value),onCta:e=>this.setCopy('cta',e.target.value),onCtaS:e=>this.setCopy('ctaS',e.target.value),
+      photoTiles:photoIds.map(id=>({src:META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>{this.ensureImg(id);this.setState({photo:id});}})),
+      photoHint:photoIds.length?'A kiválasztott kép minden méretre és stílusra kerül. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
+      modeOpts:seg(S.mode,[['main','Fő termék cseréje'],['add','Új hozzáadása']],v=>this.setState({mode:v})),
+      prodTiles:PRODS.map(p=>({src:META[p[0]].src,name:p[1],ring:S.product===p[0]?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickProduct(p[0])})),
+      prodNote:S.mode==='main'?'Fő termék: '+META[S.product].name+' · minden méreten cserélődik':'Kattintásra új termékkép kerül erre a méretre.',
+      themeOpts:THEMES.map(([v,label])=>({label,css:v==='auto'?(META[S.product].acc):v,border:S.theme===v?'var(--acc)':'var(--line)',onClick:()=>this.setState({theme:v})})),
+      logoOpts:seg(S.logoVar,[['plain','Logó + szlogen sor'],['slogan','Szlogenes logó']],v=>this.setState({logoVar:v})),
+      addText:this.addText,addLogo:this.addLogo,addCta:this.addCta,toggleShadow:this.toggleShadow,shadowLabel:S.shadow?'be':'ki',shadowBg:S.shadow?'var(--fg)':'transparent',shadowFg:S.shadow?'#0a1222':'var(--fg)',autoLayout:this.autoLayout,resetStyle:this.resetStyle,
+      sizeGroups:groups.map(gn=>({name:gn,tabs:SIZES.filter(s=>s.g===gn).map(s=>({label:s.w+'×'+s.h,title:s.n,bg:kOf(s)===S.size?'var(--fg)':'transparent',fg:kOf(s)===S.size?'#0a1222':'var(--fg2)',onClick:()=>this.setState({size:kOf(s),sel:[],overview:false})}))})),
+      overview:S.overview,showStage:!S.overview,ovLabel:S.overview?'← Vissza a szerkesztőhöz':'Áttekintés · mind a '+SIZES.length+' méret',toggleOverview:()=>this.setState(s=>({overview:!s.overview,sel:[]})),
+      ovRows:S.overview?groups.map(gn=>({name:STYLES.find(s=>s.id===S.style).name+' · '+gn,cells:SIZES.filter(s=>s.g===gn).map(z=>{const t=this.thumb(S.style,z);return {src:t.url,w:t.w,h:t.h,label:z.w+'×'+z.h+' · '+z.n,onClick:()=>this.setState({size:kOf(z),overview:false,sel:[]})};})})):[],
+      isStory:!!sz.safe,safeLabel:S.safe?'be':'ki',toggleSafe:()=>this.setState(s=>({safe:!s.safe})),safeZones:story?[{top:0,h:Math.round(250*k)},{top:Math.round((sz.h-340)*k),h:Math.round(340*k)}]:[],
+      sizeNote:STYLES.find(s=>s.id===S.style).name+' · '+sz.n+' · '+sz.w+'×'+sz.h,
+      areaRef:this.areaRef,canvasRef:this.canvasRef,dw,dh,onStageDown:this.onStageDown,guideLines,selBoxes,layerRows,P,selectAll:this.selectAll,
+      toFront:this.toFront,toBack:this.toBack,flipSel:this.flipSel,dupSel:this.dupSel,delSel:this.delSel
+    };
+  }
+}
+</script>
+</body>
+</html>
