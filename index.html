@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tolle Képbarkács · DOUPLA</title>
-<link rel="icon" href="assets/logo.png">
+<title>Tolle Képbarkács · DOUPLA</title><link rel="icon" href="assets/logo.png">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -110,7 +109,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             <input type="file" accept="image/*" multiple onChange="{{ onUpload }}" style="display:none">+ Feltöltés
           </label>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:430px;overflow-y:auto;padding:3px">
+        <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+          <sc-for list="{{ pfOpts }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.onClick }}" style="flex:1;border:0;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:396px;overflow-y:auto;padding:3px">
           <sc-for list="{{ photoTiles }}" as="t" hint-placeholder-count="6">
             <button onClick="{{ t.pick }}" title="{{ t.name }}" style="border:0;padding:0;border-radius:8px;cursor:pointer;background:var(--card);outline:{{ t.ring }};outline-offset:2px;height:84px;overflow:hidden">
               <img src="{{ t.src }}" alt="{{ t.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block">
@@ -135,6 +139,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
           </sc-for>
         </div>
         <div style="font-size:12px;color:var(--fg2)">{{ prodNote }}</div>
+        <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
+          <sc-for list="{{ poOpts }}" as="o" hint-placeholder-count="2">
+            <button onClick="{{ o.onClick }}" style="flex:1;border:0;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">{{ poNote }}</div>
       </section>
 
       <section style="display:flex;flex-direction:column;gap:10px">
@@ -387,12 +397,13 @@ const PRODS=[
  ['tlm','Trappista laktózmentes','assets/termek/tlm.webp','#B8407A']
 ];
 const TAG={esl15:'Lágy frissesség',esl28:'Klasszikus ízvilág',esl35:'Krémes ízélmény',uht15:'Lágy frissesség',uht28:'Klasszikus ízvilág',uht35:'Krémes ízélmény',mini300:'Zsíros, félkemény sajt',mini600:'Zsíros, félkemény sajt',tnatur:'Zsíros, félkemény sajt',tlight:'Zsírszegény, félkemény sajt',tfust:'Füst ízű',tlm:'Laktózmentes'};
-const PHOTOS=[["p1", "Rántott trappista", "assets/kepek/p1.jpg"], ["p2", "Tejbegríz", "assets/kepek/p2.jpg"], ["p3", "Palacsinta tejjel", "assets/kepek/p3.jpg"], ["p4", "Sajtos pogácsa", "assets/kepek/p4.jpg"], ["p5", "Reggeli tejöntés", "assets/kepek/p5.jpg"], ["p6", "Uzsonna", "assets/kepek/p6.jpg"], ["p7", "Rakott karfiol", "assets/kepek/p7.jpg"], ["p8", "Kakaós csiga tejjel", "assets/kepek/p8.jpg"], ["l01", "ESL 1,5 – zabkása reggeli", "assets/kepek/l01.jpg"], ["l02", "ESL 2,8 – palacsintatészta", "assets/kepek/l02.jpg"], ["l03", "ESL 3,5 – latte vasárnap", "assets/kepek/l03.jpg"], ["l04", "UHT 1,5 – bevásárlás után", "assets/kepek/l04.jpg"], ["l05", "UHT 2,8 – tejbegríz", "assets/kepek/l05.jpg"], ["l06", "UHT 3,5 – esti kakaó", "assets/kepek/l06.jpg"], ["l07", "Mini 300 – erkélyes uzsonna", "assets/kepek/l07.jpg"], ["l08", "Mini 600 – brunch (16:9)", "assets/kepek/l08.jpg"], ["l09", "Füstízű – melegszendvics", "assets/kepek/l09.jpg"], ["l10", "Light – saláta ebédre", "assets/kepek/l10.jpg"], ["l11", "Laktózmentes – sajtos omlett", "assets/kepek/l11.jpg"], ["l12", "Natúr – rántott sajt", "assets/kepek/l12.jpg"], ["l13", "Reszelt natúr – házi pizza", "assets/kepek/l13.jpg"], ["l14", "Reszelt LM – rakott tészta", "assets/kepek/l14.jpg"], ["l16", "Túró 450 – túrógombóc", "assets/kepek/l16.jpg"], ["l17", "Tejföl 12% – mártogatós, fröccs", "assets/kepek/l17.jpg"], ["l18", "Tejföl 20% + reszelt – lángos", "assets/kepek/l18.jpg"], ["l19", "Tejföl 800 g – töltött káposzta (16:9)", "assets/kepek/l19.jpg"], ["l20", "Range – éjszakai hűtő", "assets/kepek/l20.jpg"], ["l21", "ESL range – boltos a polcnál", "assets/kepek/l21.jpg"], ["l22", "ESL 1,5 – reggeli kávé az erkélyen", "assets/kepek/l22.jpg"], ["l23", "Mini 300 – túra a Börzsönyben", "assets/kepek/l23.jpg"], ["l24", "Natúr – sajttál barátokkal (16:9)", "assets/kepek/l24.jpg"], ["l25", "UHT 2,8 – bejglisütés", "assets/kepek/l25.jpg"], ["l26", "Reszelt natúr – melegszendvics", "assets/kepek/l26.jpg"], ["l27", "Túró 250 – körözött", "assets/kepek/l27.jpg"], ["l28", "Túró 450 – Rákóczi túrós", "assets/kepek/l28.jpg"], ["l29", "UHT 1,5 – futás utáni turmix", "assets/kepek/l29.jpg"]];
+const PHOTOS=[["k01","ESL 1,5 reggeli pult","assets/kepek/k01.jpg",["esl15"],1,"assets/kepek/th/k01.jpg"],["k02","Hűtőajtó · ESL 2,8","assets/kepek/k02.jpg",["esl28"],1,"assets/kepek/th/k02.jpg"],["k03","Kakaós csiga tejjel","assets/kepek/k03.jpg",["esl35"],1,"assets/kepek/th/k03.jpg"],["k04","Szendvicskészítés","assets/kepek/k04.jpg",["tnatur"],1,"assets/kepek/th/k04.jpg"],["k05","Esti sajttál","assets/kepek/k05.jpg",["tfust","tnatur"],1,"assets/kepek/th/k05.jpg"],["k06","Saláta-ebéd","assets/kepek/k06.jpg",["tlight"],1,"assets/kepek/th/k06.jpg"],["k07","Otthoni latte","assets/kepek/k07.jpg",["uht15"],1,"assets/kepek/th/k07.jpg"],["k08","Családi reggeli","assets/kepek/k08.jpg",["tlm"],1,"assets/kepek/th/k08.jpg"],["k09","Nagyi és Unoka · palacsinta","assets/kepek/k09.jpg",["esl28"],1,"assets/kepek/th/k09.jpg"],["k10","Férj és Feleség · kakaó","assets/kepek/k10.jpg",["uht28"],1,"assets/kepek/th/k10.jpg"],["k11","Margit és Ádám · tejbegríz","assets/kepek/k11.jpg",["uht35"],1,"assets/kepek/th/k11.jpg"],["k12","Józsi bácsi és Dóri","assets/kepek/k12.jpg",["tfust"],1,"assets/kepek/th/k12.jpg"],["k13","Feri és Bence · rántotta","assets/kepek/k13.jpg",["tlm"],1,"assets/kepek/th/k13.jpg"],["k14","Niki és Laci · turmix","assets/kepek/k14.jpg",["esl15"],1,"assets/kepek/th/k14.jpg"],["k15","Gergő és Zsófi · pogácsa","assets/kepek/k15.jpg",["tnatur"],1,"assets/kepek/th/k15.jpg"],["k16","Kornél és Marci · melegszendvics","assets/kepek/k16.jpg",["tlight"],1,"assets/kepek/th/k16.jpg"],["k17","Kerti uzsonna · Mini","assets/kepek/k17.jpg",["mini300"],1,"assets/kepek/th/k17.jpg"],["k18","Esti kakaó · UHT 3,5","assets/kepek/k18.jpg",["uht35"],1,"assets/kepek/th/k18.jpg"],["k19","UHT 2,8 tejbegríz","assets/kepek/k19.jpg",["uht28"],1,"assets/kepek/th/k19.jpg"],["k20","Piaci kosár · UHT 1,5","assets/kepek/k20.jpg",["uht15"],1,"assets/kepek/th/k20.jpg"],["k21","Vasárnap reggel · ESL 3,5","assets/kepek/k21.jpg",["esl35"],1,"assets/kepek/th/k21.jpg"],["k22","Palacsintatészta · ESL 2,8","assets/kepek/k22.jpg",["esl28"],1,"assets/kepek/th/k22.jpg"],["k23","Zabkása · ESL 1,5","assets/kepek/k23.jpg",["esl15"],1,"assets/kepek/th/k23.jpg"],["k24","Edzés után · UHT 1,5","assets/kepek/k24.jpg",["uht15"],1,"assets/kepek/th/k24.jpg"],["k25","Melegszendvics · reszelt","assets/kepek/k25.jpg",["tnatur"],1,"assets/kepek/th/k25.jpg"],["k26","Karácsonyi sütés · UHT 2,8","assets/kepek/k26.jpg",["uht28"],1,"assets/kepek/th/k26.jpg"],["k27","Baráti sajtozás","assets/kepek/k27.jpg",["tnatur"],1,"assets/kepek/th/k27.jpg"],["k28","Túra · Mini Trappista","assets/kepek/k28.jpg",["mini300"],1,"assets/kepek/th/k28.jpg"],["k29","Erkélyreggeli · ESL 1,5","assets/kepek/k29.jpg",["esl15"],1,"assets/kepek/th/k29.jpg"],["k30","Polcfeltöltés · ESL","assets/kepek/k30.jpg",["esl15","esl28","esl35"],1,"assets/kepek/th/k30.jpg"],["k31","Hűtő · ESL család","assets/kepek/k31.jpg",["esl15","esl28","esl35"],1,"assets/kepek/th/k31.jpg"],["k32","Rakott tészta · reszelt LM","assets/kepek/k32.jpg",["tlm"],1,"assets/kepek/th/k32.jpg"],["k33","Pizza · reszelt natúr","assets/kepek/k33.jpg",["tnatur"],1,"assets/kepek/th/k33.jpg"],["k34","Rántott sajt · natúr","assets/kepek/k34.jpg",["tnatur"],1,"assets/kepek/th/k34.jpg"],["k35","Omlett · laktózmentes","assets/kepek/k35.jpg",["tlm"],1,"assets/kepek/th/k35.jpg"],["k36","Saláta · light","assets/kepek/k36.jpg",["tlight"],1,"assets/kepek/th/k36.jpg"],["k37","Füstös szendvics","assets/kepek/k37.jpg",["tfust"],1,"assets/kepek/th/k37.jpg"],["k38","Brunch · Mini 600","assets/kepek/k38.jpg",["mini600"],1,"assets/kepek/th/k38.jpg"],["p1","Rántott trappista","assets/kepek/p1.jpg",["tnatur","mini300","mini600"],0,"assets/kepek/th/p1.jpg"],["p2","Tejbegríz","assets/kepek/p2.jpg",["esl28","esl35","uht28","uht35"],0,"assets/kepek/th/p2.jpg"],["p3","Palacsinta tejjel","assets/kepek/p3.jpg",["esl28","uht28","esl15","uht15"],0,"assets/kepek/th/p3.jpg"],["p4","Sajtos pogácsa","assets/kepek/p4.jpg",["tnatur","mini300","mini600","tlight"],0,"assets/kepek/th/p4.jpg"],["p5","Reggeli tejöntés","assets/kepek/p5.jpg",["esl15","uht15","esl28"],0,"assets/kepek/th/p5.jpg"],["p6","Uzsonna","assets/kepek/p6.jpg",["tnatur","tlight","mini300","tlm"],0,"assets/kepek/th/p6.jpg"],["p7","Rakott karfiol","assets/kepek/p7.jpg",["tnatur","tlight","tlm"],0,"assets/kepek/th/p7.jpg"],["p8","Kakaós csiga tejjel","assets/kepek/p8.jpg",["esl35","uht35","esl28"],0,"assets/kepek/th/p8.jpg"],["l16","Túró 450 · túrógombóc","assets/kepek/l16.jpg",[],1,"assets/kepek/th/l16.jpg"],["l17","Tejföl 12% · mártogatós","assets/kepek/l17.jpg",[],1,"assets/kepek/th/l17.jpg"],["l18","Tejföl 20% · lángos","assets/kepek/l18.jpg",[],1,"assets/kepek/th/l18.jpg"],["l19","Tejföl · töltött káposzta","assets/kepek/l19.jpg",[],1,"assets/kepek/th/l19.jpg"],["l27","Túró 250 · körözött","assets/kepek/l27.jpg",[],1,"assets/kepek/th/l27.jpg"],["l28","Túró 450 · Rákóczi túrós","assets/kepek/l28.jpg",[],1,"assets/kepek/th/l28.jpg"]];
 const META={};
 PRODS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'prod',acc:p[3]};});
 META.logo_plain={src:LOGOS.plain,name:'Logó',kind:'logo'};
 META.logo_slogan={src:LOGOS.slogan,name:'Logó szlogennel',kind:'logo'};
-PHOTOS.forEach(p=>{META[p[0]]={src:p[2],th:p[2].replace('assets/kepek/','assets/kepek/th/'),name:p[1],kind:'photo'};});
+PHOTOS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'photo',tags:p[3],pk:!!p[4],th:p[5]};});
+const photosFor=pid=>PHOTOS.filter(p=>p[3].includes(pid)).map(p=>p[0]);
 const SIZES=[
  {w:1080,h:1080,n:'Feed 1:1',g:'Social'},{w:1080,h:1350,n:'Feed 4:5',g:'Social'},{w:1080,h:1920,n:'Story / Reels / TikTok',g:'Social',safe:true},
  {w:1000,h:1500,n:'Pinterest 2:3',g:'Social'},{w:1200,h:628,n:'Link / LinkedIn',g:'Social'},{w:1280,h:720,n:'16:9 / YouTube',g:'Social'},
@@ -594,7 +605,7 @@ function layoutFor(style,sz){
 }
 
 class Component extends DCLogic {
-  state={authed:false,pw:'',pwErr:'',style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:PHOTOS.length?PHOTOS[0][0]:null,mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
+  state={authed:false,pw:'',pwErr:'',style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:photosFor('esl15')[0]||PHOTOS[0][0],prodOff:!!PHOTOS[0][4],pf:'prod',mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
   past=[];future=[];imgs={};masks={};avail={w:900,h:600};guides=[];drag=null;_def={};hk=null;ht=0;loading={};
   mctx=document.createElement('canvas').getContext('2d');
   areaRef=el=>{if(el&&el!==this.areaEl){this.areaEl=el;if(this.ro)this.ro.disconnect();this.ro=new ResizeObserver(()=>this.measure());this.ro.observe(el);this.measure();}};
@@ -608,16 +619,16 @@ class Component extends DCLogic {
     this.setState({authed:au,
       style:STYLES.some(s=>s.id===sv.style)?sv.style:'A',size:SIZES.some(s=>kOf(s)===sv.size)?sv.size:kOf(SIZES[0]),layouts:sv.layouts||{},
       copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
-      photo:okP(sv.photo)?sv.photo:this.state.photo,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
+      photo:okP(sv.photo)?sv.photo:this.state.photo,prodOff:typeof sv.prodOff==='boolean'?sv.prodOff:!!(META[okP(sv.photo)?sv.photo:this.state.photo]||{}).pk,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
     });
     this.onKey=e=>this.keyDown(e);window.addEventListener('keydown',this.onKey);
-    Object.keys(META).forEach(id=>{if(META[id].kind!=='photo'||id===(okP(sv.photo)?sv.photo:this.state.photo))this.ensureImg(id);});
+    const ph0=okP(sv.photo)?sv.photo:this.state.photo;Object.keys(META).forEach(id=>{if(META[id].kind!=='photo'||id===ph0)this.ensureImg(id);});
     Promise.race([Promise.all([document.fonts.load('800 100px "Playfair Display"','ÁÉŐŰáéőű'),document.fonts.load('100px "Great Vibes"','ÁÉőű'),document.fonts.load('600 100px "Barlow Condensed"','ÁÉŐŰ'),document.fonts.load('700 100px "Barlow Condensed"','ÁÉŐŰ')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>{this.fontOk=1;this._th={};this.forceUpdate();});
   }
   componentWillUnmount(){window.removeEventListener('keydown',this.onKey);if(this.ro)this.ro.disconnect();}
   componentDidUpdate(){this.paintStage();this.persist();}
   ensureImg(id){const m=META[id];if(!m||this.imgs[id]||this.loading[id])return;this.loading[id]=1;const im=new Image();im.onload=()=>{this.imgs[id]=im;if(m.kind!=='photo')this.makeMask(id);this.loaded=(this.loaded||0)+1;this._th={};this.forceUpdate();};im.onerror=()=>{this.loading[id]=0;};im.src=m.src;}
-  persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt}));}catch(e){}},300);}
+  persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt,S.prodOff];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt,prodOff:S.prodOff}));}catch(e){}},300);}
   measure(){if(!this.areaEl)return;const r=this.areaEl.getBoundingClientRect();if(Math.abs(r.width-this.avail.w)>1||Math.abs(r.height-this.avail.h)>1){this.avail={w:r.width,h:r.height};this.forceUpdate();}}
   sz(){return SIZES.find(s=>kOf(s)===this.state.size)||SIZES[0];}
   defFor(key,st){st=st||this.state.style;const ck=st+'|'+key;if(!this._def[ck])this._def[ck]=layoutFor(st,SIZES.find(s=>kOf(s)===key));return this._def[ck];}
@@ -643,6 +654,7 @@ class Component extends DCLogic {
     const W=sz.w,H=sz.h,G={},byId={};layers.forEach(l=>byId[l.id]=l);
     const base=l=>{
       if(l.t==='photo'||l.t==='rect')return {x0:l.x*W,y0:l.y*H,w:l.w*W,h:l.h*H};
+      if(l.t==='img'&&l.ref==='PRODUCT'&&this.state.prodOff)return {x0:0,y0:0,w:0,h:0,empty:true};
       if(l.t==='img'){const im=this.imgs[this.refId(l.ref)],r=im?im.height/im.width:1,bw=l.bw*W,bh=l.bh*H;let dw=Math.min(bw,bh/r),dh=dw*r;const cx=l.cx*W,cy=l.cy*H;const y0=l.va==='bottom'?cy+bh/2-dh:l.va==='top'?cy-bh/2:cy-dh/2;return {x0:cx-dw/2,y0,w:dw,h:dh};}
       const raw=this.tc(l,this.txt(l));let fs=l.fs*W;const maxW=Math.max(8,l.mw*W);
       if(l.t==='cta'){if(!raw)return {x0:0,y0:0,w:0,h:0,empty:true,fs,lines:[]};let tw=this.mw(raw,fs,l),bw=tw+fs*2.3;if(bw>maxW){fs*=maxW/bw;tw=this.mw(raw,fs,l);bw=tw+fs*2.3;}return {w:bw,h:fs*2.32,fs,lines:[raw],tw};}
@@ -768,8 +780,11 @@ class Component extends DCLogic {
     const sel=this.state.sel,L=this.cur(),one=sel.length===1?L.find(l=>l.id===sel[0]):null;
     if(this.state.mode==='add'){const sz=this.sz(),b=Math.min(sz.w,sz.h)*.35;const l=mk('img',{ref:id,cx:.5,cy:.55,bw:b/sz.w,bh:b*1.2/sz.h,va:'bottom',shadow:true});this.edit(Ls=>[...Ls,l]);this.setState({sel:[l.id]});return;}
     if(one&&one.t==='img'&&one.ref!=='LOGO'&&one.ref!=='PRODUCT'&&META[one.ref]&&META[one.ref].kind==='prod'){this.edit(Ls=>Ls.map(l=>l.id===one.id?{...l,ref:id}:l));return;}
-    this._th={};this.setState({product:id});
+    const m=photosFor(id),cur=this.state.photo;let ph=cur;
+    if(m.length){if(id===this.state.product){const i=m.indexOf(cur);ph=m[(i+1)%m.length];}else ph=m[0];}
+    this.ensureImg(ph);this._th={};this.setState({product:id,photo:ph,prodOff:!!(META[ph]||{}).pk});
   }
+  pickPhoto(id){this.ensureImg(id);this._th={};this.setState({photo:id,prodOff:!!(META[id]||{}).pk});}
   onUpload=e=>{const files=[...(e.target.files||[])];e.target.value='';files.forEach(f=>this.readFile(f));};
   readFile(file){if(!file)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.9),id='u'+Math.random().toString(36).slice(2,8),name=(file.name||'Feltöltött kép').replace(/\.[^.]+$/,'');META[id]={src,name,kind:'photo'};this.ensureImg(id);this.setState(s=>{const up=[...s.uploads,{id,name,src}];try{localStorage.setItem(LSU,JSON.stringify(up.slice(-6)));}catch(err){}return {uploads:up,photo:id};});};im.src=fr.result;};fr.readAsDataURL(file);}
   download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
@@ -780,7 +795,7 @@ class Component extends DCLogic {
   zip=async(styles,name)=>{if(this.state.busy||!window.JSZip)return;this.setState({busy:true});try{const z=new window.JSZip();for(const st of styles)for(const sz of SIZES)z.folder(SNAME[st]).file(this.fname(sz,st),await this.blobFor(sz,this.layersFor(kOf(sz),st)));this.download(await z.generateAsync({type:'blob'}),name);}finally{this.setState({busy:false});}};
   exportStyle=()=>this.zip([this.state.style],'Tolle_'+SNAME[this.state.style]+'_'+SIZES.length+'_meret.zip');
   exportAll=()=>this.zip(STYLES.map(s=>s.id),'Tolle_mind_'+SIZES.length*STYLES.length+'.zip');
-  thumb(st,sz){const key=st+'|'+kOf(sz),S=this.state,sig=[S.layouts[key],S.shadow,this.loaded,this.fontOk,S.product,S.theme,S.logoVar,S.photo,JSON.stringify(S.copy)].join('~');this._th=this._th||{};const c=this._th[key];if(c&&c.sig===sig&&c.lay===S.layouts[key])return c;const k=Math.min(170/sz.h,300/sz.w,1),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sz.w*k));cv.height=Math.max(1,Math.round(sz.h*k));this.paint(cv.getContext('2d'),sz,cv.width/sz.w,this.layersFor(kOf(sz),st),{export:true});return this._th[key]={sig,lay:S.layouts[key],url:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height};}
+  thumb(st,sz){const key=st+'|'+kOf(sz),S=this.state,sig=[S.layouts[key],S.shadow,this.loaded,this.fontOk,S.product,S.theme,S.logoVar,S.photo,S.prodOff,JSON.stringify(S.copy)].join('~');this._th=this._th||{};const c=this._th[key];if(c&&c.sig===sig&&c.lay===S.layouts[key])return c;const k=Math.min(170/sz.h,300/sz.w,1),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(sz.w*k));cv.height=Math.max(1,Math.round(sz.h*k));this.paint(cv.getContext('2d'),sz,cv.width/sz.w,this.layersFor(kOf(sz),st),{export:true});return this._th[key]={sig,lay:S.layouts[key],url:cv.toDataURL('image/jpeg',.85),w:cv.width,h:cv.height};}
   setCopy(k,v){this.setState(s=>({copy:{...s.copy,[k]:v}}));}
   swatches(cur,onPick,list){return list.map(t=>({label:COLN[t]||t,css:this.col(t),ring:cur===t?'2px solid var(--acc)':'2px solid transparent',onClick:()=>onPick(t)}));}
   renderVals(){
@@ -812,7 +827,9 @@ class Component extends DCLogic {
       if(lyr.t==='photo')Object.assign(P,{sizeLabel:'Nagyítás',wMin:1,wMax:4,wStep:.01,wVal:lyr.zoom||1,sizeTxt:Math.round((lyr.zoom||1)*100)+'%',onSize:e=>set('zoom',+e.target.value,'zoom'),fxVal:lyr.fx??.5,fyVal:lyr.fy??.5,fxTxt:Math.round((lyr.fx??.5)*100)+'%',fyTxt:Math.round((lyr.fy??.5)*100)+'%',onFx:e=>set('fx',+e.target.value,'fx'),onFy:e=>set('fy',+e.target.value,'fy')});
       if(lyr.t==='rect')Object.assign(P,{colors:this.swatches(lyr.fill,t=>set('fill',t),['white','cream','navy','accent'])});
     }
-    const photoIds=[...PHOTOS.map(p=>p[0]),...S.uploads.map(u=>u.id)];
+    this.ensureImg(S.photo);
+    const matchIds=photosFor(S.product),upIds=S.uploads.map(u=>u.id);
+    const photoIds=S.pf==='prod'?[...upIds,...matchIds]:[...upIds,...matchIds,...PHOTOS.map(p=>p[0]).filter(id=>!matchIds.includes(id))];
     const story=sz.safe&&S.safe&&!S.overview;
     const groups=['Social','Display'];
     return {
@@ -824,8 +841,11 @@ class Component extends DCLogic {
       zipStyleLabel:S.busy?'Készül…':STYLES.find(s=>s.id===S.style).name+' · ZIP ('+SIZES.length+')',zipLabel:S.busy?'Készül…':'Mind · ZIP ('+SIZES.length*STYLES.length+')',
       styleTiles:STYLES.map(s=>({name:s.name,d:s.d,bg:S.style===s.id?'var(--card)':'transparent',border:S.style===s.id?'var(--acc)':'var(--line)',pick:()=>this.setState({style:s.id,sel:[]})})),
       copy:S.copy,subPh:TAG[S.product]||'',onEyebrow:e=>this.setCopy('eyebrow',e.target.value),onHead:e=>this.setCopy('head',e.target.value),onSub:e=>this.setCopy('sub',e.target.value),onCta:e=>this.setCopy('cta',e.target.value),onCtaS:e=>this.setCopy('ctaS',e.target.value),
-      photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>{this.ensureImg(id);this.setState({photo:id});}})),
-      photoHint:photoIds.length?'A kiválasztott kép minden méretre és stílusra kerül. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
+      photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickPhoto(id)})),
+      pfOpts:seg(S.pf,[['prod','Ehhez a termékhez ('+matchIds.length+')'],['all','Összes ('+PHOTOS.length+')']],v=>this.setState({pf:v})),
+      poOpts:seg(S.prodOff?'off':'on',[['on','Termékfotó rajta'],['off','Levéve']],v=>{this._th={};this.setState({prodOff:v==='off'});}),
+      poNote:S.prodOff?'A kiválasztott kép már mutatja a csomagolást, ezért a külön termékfotó le van véve. Visszarakhatod.':'',
+      photoHint:photoIds.length?'Termékváltáskor a kép is vált. Ugyanarra a termékre újra kattintva a következő hozzá illő képet kapod. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
       modeOpts:seg(S.mode,[['main','Fő termék cseréje'],['add','Új hozzáadása']],v=>this.setState({mode:v})),
       prodTiles:PRODS.map(p=>({src:META[p[0]].src,name:p[1],ring:S.product===p[0]?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickProduct(p[0])})),
       prodNote:S.mode==='main'?'Fő termék: '+META[S.product].name+' · minden méreten cserélődik':'Kattintásra új termékkép kerül erre a méretre.',
