@@ -1,6 +1,6 @@
-# Tolle hirdetésszerkesztő
+# Tolle Képbarkács
 
-Böngészős banner- és social-editor a Tolle (TolnaTej Zrt.) kampányaihoz. Készítette: DOUPLA Creative & Digital.
+Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt.) kampányaihoz. Készítette: DOUPLA Creative & Digital.
 
 - Élő cím: https://tolle.douplademo.com
 - 4 stílus × 21 méret (social + Google Display / hazai portálok), PNG/JPG és ZIP export
