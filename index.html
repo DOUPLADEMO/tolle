@@ -99,6 +99,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             <input value="{{ copy.ctaS }}" onChange="{{ onCtaS }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:14px;outline:none;min-width:0">
           </label>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <sc-for list="{{ ctaChips }}" as="c" hint-placeholder-count="5">
+            <button onClick="{{ c.pick }}" style="border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};border-radius:999px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer">{{ c.label }}</button>
+          </sc-for>
+        </div>
         <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">A rövid gomb a kis bannereken jelenik meg (pl. 320×50, 120×600).</div>
       </section>
 
@@ -419,7 +424,8 @@ const SNAME={A:'Kremszalag',B:'Teljes_kep',C:'Receptkartya',D:'Csomagolas'};
 const COL={navy:'#0A2E6B',gold:'#8A6A22',goldL:'#BD9860',goldT:'#EBD7A6',cream:'#F4EAD3',white:'#FFFFFF',ink:'#1E1E1C'};
 const COLN={accent:'Termékszín',navy:'Tolle navy',gold:'Arany',goldT:'Világos arany',cream:'Krém',white:'Fehér',ink:'Fekete'};
 const THEMES=[['auto','Termékhez'],['#003E92','Tolle kék'],['#D2101E','Piros'],['#232321','Fekete'],['#8A6A22','Arany'],['#0A78B3','Világoskék']];
-const DEF_COPY={eyebrow:'A világ finomabb tőle',head:'Új arc, régi szív.',sub:'',cta:'Keresd a boltokban',ctaS:'Keresd!'};
+const DEF_COPY={eyebrow:'A világ finomabb tőle',head:'Új arc, régi szív.',sub:'',cta:'Fedezd fel az új Tollét',ctaS:'Fedezd fel!'};
+const CTAS=[['Fedezd fel az új Tollét','Fedezd fel!'],['Megnézem az új csomagolást','Megnézem'],['Ismerd meg az új arcunkat','Ismerd meg!'],['Kóstold meg újra','Kóstold meg!'],['','']];
 const FONTS={play:{l:'Playfair',css:fs=>'800 '+fs+'px "Playfair Display"'},vibes:{l:'Kézírás',css:fs=>'400 '+fs+'px "Great Vibes"'},barlow:{l:'Barlow',css:fs=>'600 '+fs+'px "Barlow Condensed"'},barlowb:{l:'Barlow',css:fs=>'700 '+fs+'px "Barlow Condensed"'}};
 const BINDN={eyebrow:'Szlogen sor',head:'Főcím',sub:'Alcím',cta:'Gomb',ctaS:'Rövid gomb'};
 const rid=()=>'l'+Math.random().toString(36).slice(2,9);
@@ -618,7 +624,7 @@ class Component extends DCLogic {
     let au=false;try{au=sessionStorage.getItem(AUTH)==='1';}catch(e){}
     this.setState({authed:au,
       style:STYLES.some(s=>s.id===sv.style)?sv.style:'A',size:SIZES.some(s=>kOf(s)===sv.size)?sv.size:kOf(SIZES[0]),layouts:sv.layouts||{},
-      copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
+      copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;if(c.cta==='Keresd a boltokban')c.cta=DEF_COPY.cta;if(c.ctaS==='Keresd!')c.ctaS=DEF_COPY.ctaS;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
       photo:okP(sv.photo)?sv.photo:this.state.photo,prodOff:sv.prodHide===true,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
     });
     this.onKey=e=>this.keyDown(e);window.addEventListener('keydown',this.onKey);
@@ -840,6 +846,7 @@ class Component extends DCLogic {
       exportCurrent:this.exportCurrent,exportStyle:this.exportStyle,exportAll:this.exportAll,
       zipStyleLabel:S.busy?'Készül…':STYLES.find(s=>s.id===S.style).name+' · ZIP ('+SIZES.length+')',zipLabel:S.busy?'Készül…':'Mind · ZIP ('+SIZES.length*STYLES.length+')',
       styleTiles:STYLES.map(s=>({name:s.name,d:s.d,bg:S.style===s.id?'var(--card)':'transparent',border:S.style===s.id?'var(--acc)':'var(--line)',pick:()=>this.setState({style:s.id,sel:[]})})),
+      ctaChips:CTAS.map(([a,b])=>{const on=S.copy.cta===a&&S.copy.ctaS===b;return {label:a||'Gomb nélkül',bg:on?'var(--fg)':'transparent',fg:on?'#0a1222':'var(--fg2)',bd:on?'var(--fg)':'var(--line)',pick:()=>this.setState(s=>({copy:{...s.copy,cta:a,ctaS:b}}))};}),
       copy:S.copy,subPh:TAG[S.product]||'',onEyebrow:e=>this.setCopy('eyebrow',e.target.value),onHead:e=>this.setCopy('head',e.target.value),onSub:e=>this.setCopy('sub',e.target.value),onCta:e=>this.setCopy('cta',e.target.value),onCtaS:e=>this.setCopy('ctaS',e.target.value),
       photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickPhoto(id)})),
       pfOpts:seg(S.pf,[['prod','Ehhez a termékhez ('+matchIds.length+')'],['all','Összes ('+PHOTOS.length+')']],v=>this.setState({pf:v})),
