@@ -110,7 +110,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             <input type="file" accept="image/*" multiple onChange="{{ onUpload }}" style="display:none">+ Feltöltés
           </label>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-height:430px;overflow-y:auto;padding:3px">
           <sc-for list="{{ photoTiles }}" as="t" hint-placeholder-count="6">
             <button onClick="{{ t.pick }}" title="{{ t.name }}" style="border:0;padding:0;border-radius:8px;cursor:pointer;background:var(--card);outline:{{ t.ring }};outline-offset:2px;height:84px;overflow:hidden">
               <img src="{{ t.src }}" alt="{{ t.name }}" draggable="false" style="width:100%;height:100%;object-fit:cover;display:block">
@@ -387,12 +387,12 @@ const PRODS=[
  ['tlm','Trappista laktózmentes','assets/termek/tlm.webp','#B8407A']
 ];
 const TAG={esl15:'Lágy frissesség',esl28:'Klasszikus ízvilág',esl35:'Krémes ízélmény',uht15:'Lágy frissesség',uht28:'Klasszikus ízvilág',uht35:'Krémes ízélmény',mini300:'Zsíros, félkemény sajt',mini600:'Zsíros, félkemény sajt',tnatur:'Zsíros, félkemény sajt',tlight:'Zsírszegény, félkemény sajt',tfust:'Füst ízű',tlm:'Laktózmentes'};
-const PHOTOS=[["p1", "Rántott trappista", "assets/kepek/p1.jpg"], ["p2", "Tejbegríz", "assets/kepek/p2.jpg"], ["p3", "Palacsinta tejjel", "assets/kepek/p3.jpg"], ["p4", "Sajtos pogácsa", "assets/kepek/p4.jpg"], ["p5", "Reggeli tejöntés", "assets/kepek/p5.jpg"], ["p6", "Uzsonna", "assets/kepek/p6.jpg"], ["p7", "Rakott karfiol", "assets/kepek/p7.jpg"], ["p8", "Kakaós csiga tejjel", "assets/kepek/p8.jpg"]];
+const PHOTOS=[["p1", "Rántott trappista", "assets/kepek/p1.jpg"], ["p2", "Tejbegríz", "assets/kepek/p2.jpg"], ["p3", "Palacsinta tejjel", "assets/kepek/p3.jpg"], ["p4", "Sajtos pogácsa", "assets/kepek/p4.jpg"], ["p5", "Reggeli tejöntés", "assets/kepek/p5.jpg"], ["p6", "Uzsonna", "assets/kepek/p6.jpg"], ["p7", "Rakott karfiol", "assets/kepek/p7.jpg"], ["p8", "Kakaós csiga tejjel", "assets/kepek/p8.jpg"], ["l01", "ESL 1,5 – zabkása reggeli", "assets/kepek/l01.jpg"], ["l02", "ESL 2,8 – palacsintatészta", "assets/kepek/l02.jpg"], ["l03", "ESL 3,5 – latte vasárnap", "assets/kepek/l03.jpg"], ["l04", "UHT 1,5 – bevásárlás után", "assets/kepek/l04.jpg"], ["l05", "UHT 2,8 – tejbegríz", "assets/kepek/l05.jpg"], ["l06", "UHT 3,5 – esti kakaó", "assets/kepek/l06.jpg"], ["l07", "Mini 300 – erkélyes uzsonna", "assets/kepek/l07.jpg"], ["l08", "Mini 600 – brunch (16:9)", "assets/kepek/l08.jpg"], ["l09", "Füstízű – melegszendvics", "assets/kepek/l09.jpg"], ["l10", "Light – saláta ebédre", "assets/kepek/l10.jpg"], ["l11", "Laktózmentes – sajtos omlett", "assets/kepek/l11.jpg"], ["l12", "Natúr – rántott sajt", "assets/kepek/l12.jpg"], ["l13", "Reszelt natúr – házi pizza", "assets/kepek/l13.jpg"], ["l14", "Reszelt LM – rakott tészta", "assets/kepek/l14.jpg"], ["l16", "Túró 450 – túrógombóc", "assets/kepek/l16.jpg"]];
 const META={};
 PRODS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'prod',acc:p[3]};});
 META.logo_plain={src:LOGOS.plain,name:'Logó',kind:'logo'};
 META.logo_slogan={src:LOGOS.slogan,name:'Logó szlogennel',kind:'logo'};
-PHOTOS.forEach(p=>{META[p[0]]={src:p[2],name:p[1],kind:'photo'};});
+PHOTOS.forEach(p=>{META[p[0]]={src:p[2],th:p[2].replace('assets/kepek/','assets/kepek/th/'),name:p[1],kind:'photo'};});
 const SIZES=[
  {w:1080,h:1080,n:'Feed 1:1',g:'Social'},{w:1080,h:1350,n:'Feed 4:5',g:'Social'},{w:1080,h:1920,n:'Story / Reels / TikTok',g:'Social',safe:true},
  {w:1000,h:1500,n:'Pinterest 2:3',g:'Social'},{w:1200,h:628,n:'Link / LinkedIn',g:'Social'},{w:1280,h:720,n:'16:9 / YouTube',g:'Social'},
@@ -611,7 +611,7 @@ class Component extends DCLogic {
       photo:okP(sv.photo)?sv.photo:this.state.photo,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
     });
     this.onKey=e=>this.keyDown(e);window.addEventListener('keydown',this.onKey);
-    Object.keys(META).forEach(id=>this.ensureImg(id));
+    Object.keys(META).forEach(id=>{if(META[id].kind!=='photo'||id===(okP(sv.photo)?sv.photo:this.state.photo))this.ensureImg(id);});
     Promise.race([Promise.all([document.fonts.load('800 100px "Playfair Display"','ÁÉŐŰáéőű'),document.fonts.load('100px "Great Vibes"','ÁÉőű'),document.fonts.load('600 100px "Barlow Condensed"','ÁÉŐŰ'),document.fonts.load('700 100px "Barlow Condensed"','ÁÉŐŰ')]),new Promise(r=>setTimeout(r,3000))]).catch(()=>{}).then(()=>{this.fontOk=1;this._th={};this.forceUpdate();});
   }
   componentWillUnmount(){window.removeEventListener('keydown',this.onKey);if(this.ro)this.ro.disconnect();}
@@ -824,7 +824,7 @@ class Component extends DCLogic {
       zipStyleLabel:S.busy?'Készül…':STYLES.find(s=>s.id===S.style).name+' · ZIP ('+SIZES.length+')',zipLabel:S.busy?'Készül…':'Mind · ZIP ('+SIZES.length*STYLES.length+')',
       styleTiles:STYLES.map(s=>({name:s.name,d:s.d,bg:S.style===s.id?'var(--card)':'transparent',border:S.style===s.id?'var(--acc)':'var(--line)',pick:()=>this.setState({style:s.id,sel:[]})})),
       copy:S.copy,subPh:TAG[S.product]||'',onEyebrow:e=>this.setCopy('eyebrow',e.target.value),onHead:e=>this.setCopy('head',e.target.value),onSub:e=>this.setCopy('sub',e.target.value),onCta:e=>this.setCopy('cta',e.target.value),onCtaS:e=>this.setCopy('ctaS',e.target.value),
-      photoTiles:photoIds.map(id=>({src:META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>{this.ensureImg(id);this.setState({photo:id});}})),
+      photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>{this.ensureImg(id);this.setState({photo:id});}})),
       photoHint:photoIds.length?'A kiválasztott kép minden méretre és stílusra kerül. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
       modeOpts:seg(S.mode,[['main','Fő termék cseréje'],['add','Új hozzáadása']],v=>this.setState({mode:v})),
       prodTiles:PRODS.map(p=>({src:META[p[0]].src,name:p[1],ring:S.product===p[0]?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickProduct(p[0])})),
