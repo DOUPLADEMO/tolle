@@ -32,10 +32,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <form onSubmit="{{ onLogin }}" style="width:320px;display:flex;flex-direction:column;gap:20px">
     <img src="{{ logoUi }}" alt="Tolle" style="height:56px;align-self:flex-start">
     <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:26px">Képbarkács</div>
-    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)">Jelszó
-      <input type="password" value="{{ pw }}" onChange="{{ onPw }}" autoFocus="{{ true }}" style="background:transparent;border:0;border-bottom:1px solid var(--fg3);padding:10px 0;color:var(--fg);font-size:16px;outline:none">
+    <sc-if value="{{ hasApi }}" hint-placeholder-val="{{ false }}">
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)">E-mail-cím
+      <input type="email" value="{{ email }}" onChange="{{ onEmail }}" autoFocus="{{ true }}" autoComplete="username" style="background:transparent;border:0;border-bottom:1px solid var(--fg3);padding:10px 0;color:var(--fg);font-size:16px;outline:none">
     </label>
-    <button type="submit" style="background:var(--acc);color:#0a1222;border:0;border-radius:999px;padding:13px;font-size:14px;font-weight:700;cursor:pointer">Belépés</button>
+    </sc-if>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)">Jelszó
+      <input type="password" value="{{ pw }}" onChange="{{ onPw }}" autoFocus="{{ noApi }}" autoComplete="current-password" style="background:transparent;border:0;border-bottom:1px solid var(--fg3);padding:10px 0;color:var(--fg);font-size:16px;outline:none">
+    </label>
+    <button type="submit" style="background:var(--acc);color:#0a1222;border:0;border-radius:999px;padding:13px;font-size:14px;font-weight:700;cursor:pointer">{{ loginLabel }}</button>
     <div style="font-size:13px;color:#e8907a;min-height:18px">{{ pwErr }}</div>
   </form>
 </div>
@@ -51,6 +56,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       <div style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)">A világ finomabb Tőle</div>
     </div>
     <div style="flex:1"></div>
+    <sc-if value="{{ hasUser }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:center;gap:6px;flex:none">
+        <div title="{{ userEmail }}" style="font-size:12.5px;color:var(--fg2);white-space:nowrap">{{ userLabel }}</div>
+        <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ openUsers }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--fg)">Felhasználók</button>
+        </sc-if>
+        <button onClick="{{ logout }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--fg2)">Kilépés</button>
+      </div>
+    </sc-if>
     <div style="display:flex;gap:4px">
       <button onClick="{{ undo }}" title="Visszavonás (Ctrl/Cmd+Z)" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:{{ undoCol }}">↶ Vissza</button>
       <button onClick="{{ redo }}" title="Újra (Ctrl/Cmd+Shift+Z)" style="background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;color:{{ redoCol }}">↷ Újra</button>
@@ -114,6 +128,30 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
             <input type="file" accept="image/*" multiple onChange="{{ onUpload }}" style="display:none">+ Feltöltés
           </label>
         </div>
+        <sc-if value="{{ canGen }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="font-size:12.5px;font-weight:700;color:var(--fg)">Új kép generálása</div>
+            <div style="font-size:11px;color:var(--fg3)">Nano Banana</div>
+          </div>
+          <textarea value="{{ gen.prompt }}" onChange="{{ onGenPrompt }}" rows="3" placeholder="pl. reggeli konyhapult, frissen sült palacsinta, napfény az ablakból" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none;resize:vertical"></textarea>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--fg2);cursor:pointer">
+            <input type="checkbox" checked="{{ gen.withProd }}" onChange="{{ onGenWithProd }}"><span>Legyen rajta a termék: {{ prodName }}</span>
+          </label>
+          <div style="display:flex;gap:6px">
+            <select value="{{ gen.aspect }}" onChange="{{ onGenAspect }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none;flex:1;min-width:0;padding:8px">
+              <option value="4:5">Álló 4:5</option><option value="1:1">Négyzet 1:1</option><option value="9:16">Story 9:16</option><option value="16:9">Fekvő 16:9</option><option value="3:2">Fekvő 3:2</option>
+            </select>
+            <div style="display:flex;background:var(--panel);border-radius:8px;padding:3px;flex:none">
+              <sc-for list="{{ qOpts }}" as="o" hint-placeholder-count="2">
+                <button onClick="{{ o.onClick }}" title="{{ o.tip }}" style="border:0;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+          <button onClick="{{ generate }}" disabled="{{ gen.busy }}" style="background:var(--acc);color:#0a1222;border:0;border-radius:999px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;opacity:{{ genOp }}">{{ genLabel }}</button>
+          <div style="font-size:11.5px;line-height:1.4;color:{{ genMsgCol }}">{{ genMsg }}</div>
+        </div>
+        </sc-if>
         <div style="display:flex;background:var(--card);border-radius:10px;padding:3px">
           <sc-for list="{{ pfOpts }}" as="o" hint-placeholder-count="2">
             <button onClick="{{ o.onClick }}" style="flex:1;border:0;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:600;cursor:pointer;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button>
@@ -378,10 +416,52 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     </aside>
   </div>
 </div>
+<sc-if value="{{ usersOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ closeUsers }}" style="position:fixed;inset:0;background:rgba(4,8,18,.6);display:flex;align-items:center;justify-content:center;z-index:50">
+  <div onClick="{{ stop }}" style="width:min(640px,92vw);max-height:86vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:22px">Felhasználók</div>
+      <button onClick="{{ closeUsers }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--fg);cursor:pointer">Bezárás</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <sc-for list="{{ userRows }}" as="u" hint-placeholder-count="2">
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;align-items:center;background:var(--card);border-radius:10px;padding:10px 12px">
+          <div style="min-width:0">
+            <div style="font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ u.name }}</div>
+            <div style="font-size:12px;color:var(--fg3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ u.email }}</div>
+          </div>
+          <div style="font-size:12px;color:var(--fg2);white-space:nowrap">{{ u.role }}</div>
+          <div title="Generálások ebben a hónapban" style="font-size:12px;color:var(--fg2);white-space:nowrap">{{ u.used }}</div>
+          <div style="display:flex;gap:6px">
+            <button onClick="{{ u.edit }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:var(--fg);cursor:pointer;opacity:{{ u.op }}">Szerkesztés</button>
+            <button onClick="{{ u.del }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12px;color:#e8907a;cursor:pointer;opacity:{{ u.op }}">{{ u.delLabel }}</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <form onSubmit="{{ saveUser }}" style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:16px">
+      <div style="font-size:13px;font-weight:700">{{ uFormTitle }}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <input type="email" placeholder="E-mail-cím" value="{{ uForm.email }}" onChange="{{ onUEmail }}" autoComplete="off" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none">
+        <input placeholder="Név" value="{{ uForm.name }}" onChange="{{ onUName }}" autoComplete="off" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none">
+        <input type="password" placeholder="{{ uPwPh }}" value="{{ uForm.password }}" onChange="{{ onUPw }}" autoComplete="new-password" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none">
+        <select value="{{ uForm.role }}" onChange="{{ onURole }}" style="background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;color:var(--fg);font-size:13.5px;outline:none"><option value="user">Felhasználó</option><option value="admin">Admin</option></select>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="submit" style="background:var(--acc);color:#0a1222;border:0;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer">Mentés</button>
+        <button type="button" onClick="{{ resetUForm }}" style="background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--fg2);cursor:pointer">Új felhasználó</button>
+        <div style="font-size:12.5px;color:{{ uMsgCol }}">{{ uMsg }}</div>
+      </div>
+      <div style="font-size:11.5px;line-height:1.4;color:var(--fg3)">A jelszó legalább 8 karakter. Meglévő felhasználónál csak akkor írj jelszót, ha cserélni akarod. A számok az e havi generálások; a nem admin felhasználók havi kerete {{ uLimit }}.</div>
+    </form>
+  </div>
+</div>
+</sc-if>
 </sc-if>
 
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const API='https://tolle-kepbarkacs.attila-lorincz.workers.dev';const TOK='tolle_kb_token';
 const PWH='c88bcc8aec73b09fa9767d40425937ac107ef8b2aceec70d0bea1e8a436c4185',AUTH='tolle_kepbarkacs_auth';
 function sha256hex(str){const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];const b=[...new TextEncoder().encode(str)],l=b.length*8;b.push(0x80);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(Math.floor(l/Math.pow(2,8*i))&255);const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],r=(x,n)=>(x>>>n)|(x<<(32-n));for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];for(let i=16;i<64;i++){const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0;}let [a,bb,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const S1=r(e,6)^r(e,11)^r(e,25),ch=(e&f)^(~e&g),t1=(h+S1+ch+K[i]+w[i])|0,S0=r(a,2)^r(a,13)^r(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0;}H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0;}return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');}
 const LS='tolle_editor_v1',LSU='tolle_editor_uploads_v1';
@@ -611,7 +691,7 @@ function layoutFor(style,sz){
 }
 
 class Component extends DCLogic {
-  state={authed:false,pw:'',pwErr:'',style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:photosFor('esl15')[0]||PHOTOS[0][0],prodOff:false,pf:'prod',mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
+  state={authed:false,pw:'',pwErr:'',email:'',user:null,busyLogin:false,lib:[],gen:{prompt:'',withProd:true,aspect:'4:5',q:'fast',busy:false,msg:'',err:false},usersOpen:false,users:[],uLimit:200,uForm:{email:'',name:'',password:'',role:'user'},uEdit:false,uMsg:'',uErr:false,style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:photosFor('esl15')[0]||PHOTOS[0][0],prodOff:false,pf:'prod',mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
   past=[];future=[];imgs={};masks={};avail={w:900,h:600};guides=[];drag=null;_def={};hk=null;ht=0;loading={};
   mctx=document.createElement('canvas').getContext('2d');
   areaRef=el=>{if(el&&el!==this.areaEl){this.areaEl=el;if(this.ro)this.ro.disconnect();this.ro=new ResizeObserver(()=>this.measure());this.ro.observe(el);this.measure();}};
@@ -621,7 +701,7 @@ class Component extends DCLogic {
     let up=[];try{up=JSON.parse(localStorage.getItem(LSU)||'[]');}catch(e){}
     up.forEach(u=>{META[u.id]={src:u.src,name:u.name,kind:'photo'};});
     const okP=id=>!!(id&&META[id]&&META[id].kind==='photo');
-    let au=false;try{au=sessionStorage.getItem(AUTH)==='1';}catch(e){}
+    let au=false;if(!API){try{au=sessionStorage.getItem(AUTH)==='1';}catch(e){}}else{this.tok=(()=>{try{return localStorage.getItem(TOK)||'';}catch(e){return '';}})();if(this.tok)this.api('/me').then(r=>{this.setState({authed:true,user:r.user});this.loadLib();}).catch(()=>{this.tok='';try{localStorage.removeItem(TOK);}catch(e){}});}
     this.setState({authed:au,
       style:STYLES.some(s=>s.id===sv.style)?sv.style:'A',size:SIZES.some(s=>kOf(s)===sv.size)?sv.size:kOf(SIZES[0]),layouts:sv.layouts||{},
       copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;if(c.cta==='Keresd a boltokban')c.cta=DEF_COPY.cta;if(c.ctaS==='Keresd!')c.ctaS=DEF_COPY.ctaS;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
@@ -633,7 +713,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount(){window.removeEventListener('keydown',this.onKey);if(this.ro)this.ro.disconnect();}
   componentDidUpdate(){this.paintStage();this.persist();}
-  ensureImg(id){const m=META[id];if(!m||this.imgs[id]||this.loading[id])return;this.loading[id]=1;const im=new Image();im.onload=()=>{this.imgs[id]=im;if(m.kind!=='photo')this.makeMask(id);this.loaded=(this.loaded||0)+1;this._th={};this.forceUpdate();};im.onerror=()=>{this.loading[id]=0;};im.src=m.src;}
+  ensureImg(id){const m=META[id];if(!m||this.imgs[id]||this.loading[id])return;this.loading[id]=1;const im=new Image();if(/^https?:/.test(m.src))im.crossOrigin='anonymous';im.onload=()=>{this.imgs[id]=im;if(m.kind!=='photo')this.makeMask(id);this.loaded=(this.loaded||0)+1;this._th={};this.forceUpdate();};im.onerror=()=>{this.loading[id]=0;};im.src=m.src;}
   persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt,S.prodOff];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt,prodHide:S.prodOff}));}catch(e){}},300);}
   measure(){if(!this.areaEl)return;const r=this.areaEl.getBoundingClientRect();if(Math.abs(r.width-this.avail.w)>1||Math.abs(r.height-this.avail.h)>1){this.avail={w:r.width,h:r.height};this.forceUpdate();}}
   sz(){return SIZES.find(s=>kOf(s)===this.state.size)||SIZES[0];}
@@ -769,7 +849,40 @@ class Component extends DCLogic {
     const st=e.shiftKey?10:1,sz=this.sz(),mv={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
     if(mv){e.preventDefault();const G=this.geo();this.edit(L=>L.map(l=>{if(!sel.includes(l.id))return l;const dx=mv[0]*st,dy=mv[1]*st;if(l.t==='img')return {...l,cx:l.cx+dx/sz.w,cy:l.cy+dy/sz.h};if(l.t==='photo'||l.t==='rect')return {...l,x:l.x+dx/sz.w,y:l.y+dy/sz.h};const g=G[l.id],al=l.align||'left',nx0=g.x0+dx,ax=al==='left'?nx0:al==='right'?nx0+g.w:nx0+g.w/2;const n={...l,x:ax/sz.w,y:(g.y0+dy)/sz.h,vc:false};delete n.follow;return n;}),'nudge');}
   }
-  onLogin=e=>{e.preventDefault();const h=sha256hex(this.state.pw||'');if(h===PWH){try{sessionStorage.setItem(AUTH,'1');}catch(err){}this.setState({authed:true,pw:'',pwErr:''});}else this.setState({pwErr:'Hibás jelszó.'});};
+  async api(path,opt={}){const o={...opt,headers:{...(opt.headers||{})}};if(this.tok)o.headers.Authorization='Bearer '+this.tok;const r=await fetch(API+path,o);if(opt.raw){if(r.status===401)this.kick();return r;}let j={};try{j=await r.json();}catch(e){}if(!r.ok){if(r.status===401&&path!=='/login')this.kick();throw new Error(j.error||('Hiba ('+r.status+')'));}return j;}
+  kick(){this.tok='';try{localStorage.removeItem(TOK);}catch(e){}this.setState({authed:false,user:null,pwErr:'Lejárt a belépés, lépj be újra.'});}
+  logout=()=>{this.tok='';try{localStorage.removeItem(TOK);}catch(e){}this.setState({authed:false,user:null,pw:'',pwErr:'',usersOpen:false});};
+  libMeta(it){const id='g'+it.id,q='?t='+encodeURIComponent(this.tok);META[id]={src:API+'/img/'+it.id+q,th:API+'/img/'+it.id+q+'&s=t',name:it.name||'Generált kép',kind:'photo',tags:it.prod?[it.prod]:[],pk:!!it.prod,gen:1,by:it.by};return id;}
+  loadLib(){if(!API)return;this.api('/images').then(r=>{const ids=(r.images||[]).map(it=>this.libMeta(it));let sp=null;try{sp=JSON.parse(localStorage.getItem(LS)||'{}').photo;}catch(e){}const o={lib:ids};if(sp&&ids.includes(sp)){o.photo=sp;this.ensureImg(sp);}this.setState(o);}).catch(()=>{});}
+  setGen(o){this.setState(s=>({gen:{...s.gen,...o}}));}
+  refImage(){const im=this.imgs[this.state.product];if(!im)return null;const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png');}
+  toJpeg(img,max,q){const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);return new Promise(r=>c.toBlob(b=>r({b,w:c.width,h:c.height}),'image/jpeg',q));}
+  generate=async()=>{const S=this.state,G=S.gen;if(G.busy)return;const prompt=(G.prompt||'').trim();if(!prompt){this.setGen({msg:'Írd le, milyen kép legyen.',err:true});return;}
+    this.setGen({busy:true,msg:G.q==='pro'?'Készül a kép (Pro), ez 30–60 másodperc...':'Készül a kép, ez 10–30 másodperc...',err:false});
+    try{const pname=META[S.product].name;let body='';if(G.withProd){const d=this.refImage();if(d)body=d.replace(/^data:([^;]+);base64,/,'$1;');}
+      const r=await this.api('/generate',{method:'POST',raw:true,headers:{'Content-Type':'text/plain','X-Prompt':encodeURIComponent(prompt),'X-Aspect':G.aspect,'X-Quality':G.q,'X-Prod':G.withProd?encodeURIComponent(pname):''},body});
+      const model=r.headers.get('X-Model')||'';let j={};try{j=await r.json();}catch(e){}
+      if(!r.ok)throw new Error(j.error&&j.error.message?('A képmodell hibát adott: '+j.error.message):(j.error||('Hiba ('+r.status+')')));
+      const cand=(j.candidates||[])[0],parts=(cand&&cand.content&&cand.content.parts)||[],ip=parts.map(p=>p.inlineData||p.inline_data).find(Boolean);
+      if(!ip){const why=(j.promptFeedback&&j.promptFeedback.blockReason)||(cand&&cand.finishReason)||'';throw new Error('Nem jött kép'+(why?' ('+why+')':'')+'. Fogalmazd át a leírást, és próbáld újra.');}
+      const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src='data:'+(ip.mimeType||ip.mime_type||'image/png')+';base64,'+ip.data;});
+      const full=await this.toJpeg(img,1600,.88),th=await this.toJpeg(img,320,.8);
+      const up=await this.api('/images',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Thumb-Len':String(th.b.size),'X-Name':encodeURIComponent(prompt.slice(0,60)),'X-Prompt':encodeURIComponent(prompt),'X-Prod-Id':G.withProd?S.product:'','X-Model':model,'X-W':String(full.w),'X-H':String(full.h)},body:new Blob([th.b,full.b])});
+      const id=this.libMeta(up.image);this.imgs[id]=img;this._th={};
+      this.setState(s=>({lib:[id,...s.lib.filter(x=>x!==id)],photo:id,gen:{...s.gen,busy:false,msg:'Kész, bekerült a közös képtárba.',err:false}}));
+    }catch(e){this.setGen({busy:false,msg:e.message||String(e),err:true});}};
+  openUsers=()=>{this.setState({usersOpen:true,uMsg:''});this.loadUsers();};
+  closeUsers=()=>this.setState({usersOpen:false});
+  loadUsers(){this.api('/users').then(r=>this.setState({users:r.users||[],uLimit:r.limit||200})).catch(e=>this.setState({uMsg:e.message,uErr:true}));}
+  setUF(o){this.setState(s=>({uForm:{...s.uForm,...o},uMsg:''}));}
+  resetUForm=()=>this.setState({uForm:{email:'',name:'',password:'',role:'user'},uEdit:false,uMsg:''});
+  saveUser=async e=>{e.preventDefault();const f=this.state.uForm,b={email:f.email,name:f.name,role:f.role};if(f.password)b.password=f.password;
+    try{await this.api('/users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});this.setState({uForm:{email:'',name:'',password:'',role:'user'},uEdit:false,uMsg:'Mentve.',uErr:false});this.loadUsers();}catch(err){this.setState({uMsg:err.message,uErr:true});}};
+  delUser=async u=>{if(this._delPending!==u.email){this._delPending=u.email;this.forceUpdate();return;}this._delPending=null;
+    try{await this.api('/users?email='+encodeURIComponent(u.email),{method:'DELETE'});this.setState({uMsg:'Törölve: '+u.email,uErr:false});this.loadUsers();}catch(err){this.setState({uMsg:err.message,uErr:true});}};
+  onLogin=e=>{e.preventDefault();if(API){const em=(this.state.email||'').trim(),pw=this.state.pw||'';if(!em||!pw){this.setState({pwErr:'Add meg az e-mail-címet és a jelszót.'});return;}this.setState({busyLogin:true,pwErr:''});
+      this.api('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})}).then(r=>{this.tok=r.token;try{localStorage.setItem(TOK,r.token);}catch(err){}this.setState({authed:true,user:r.user,pw:'',pwErr:'',busyLogin:false});this.loadLib();}).catch(err=>this.setState({pwErr:err.message,busyLogin:false}));return;}
+    const h=sha256hex(this.state.pw||'');if(h===PWH){try{sessionStorage.setItem(AUTH,'1');}catch(err){}this.setState({authed:true,pw:'',pwErr:''});}else this.setState({pwErr:'Hibás jelszó.'});};
   selectAll=()=>this.setState({sel:this.cur().map(l=>l.id)});
   delSel=()=>{const sel=this.state.sel;if(!sel.length)return;this.edit(L=>L.filter(l=>!sel.includes(l.id)).map(l=>l.follow&&sel.includes(l.follow.id)?{...l,follow:null}:l));this.setState({sel:[]});};
   dupSel=()=>{const sel=this.state.sel;if(!sel.length)return;const ids=[],G=this.geo(),sz=this.sz();this.edit(L=>{const add=L.filter(l=>sel.includes(l.id)).map(l=>{const n={...l,id:rid()};delete n.follow;if(l.t==='img'){n.cx+=.03;n.cy+=.03;}else if(l.t==='photo'||l.t==='rect'){n.x+=.03;n.y+=.03;}else{const g=G[l.id],al=l.align||'left';n.x=((al==='left'?g.x0:al==='right'?g.x0+g.w:g.x0+g.w/2)+sz.w*.03)/sz.w;n.y=(g.y0+sz.h*.03)/sz.h;n.vc=false;}ids.push(n.id);return n;});return [...L,...add];});this.setState({sel:ids});};
@@ -835,10 +948,23 @@ class Component extends DCLogic {
     }
     this.ensureImg(S.photo);
     const matchIds=photosFor(S.product),upIds=S.uploads.map(u=>u.id);
-    const photoIds=S.pf==='prod'?[...upIds,...matchIds]:[...upIds,...matchIds,...PHOTOS.map(p=>p[0]).filter(id=>!matchIds.includes(id))];
+    const libIds=S.lib.filter(id=>META[id]),libMatch=libIds.filter(id=>(META[id].tags||[]).includes(S.product));
+    const photoIds=S.pf==='prod'?[...upIds,...libMatch,...matchIds]:[...upIds,...libIds,...matchIds,...PHOTOS.map(p=>p[0]).filter(id=>!matchIds.includes(id))];
     const story=sz.safe&&S.safe&&!S.overview;
     const groups=['Social','Display'];
     return {
+      hasApi:!!API,noApi:!API,email:S.email,onEmail:e=>this.setState({email:e.target.value,pwErr:''}),loginLabel:S.busyLogin?'Belépés...':'Belépés',
+      hasUser:!!(API&&S.user),isAdmin:!!(S.user&&S.user.role==='admin'),userLabel:S.user?(S.user.name||S.user.email):'',userEmail:S.user?S.user.email:'',openUsers:this.openUsers,logout:this.logout,
+      canGen:!!(API&&S.user),gen:S.gen,prodName:META[S.product]?META[S.product].name:'',onGenPrompt:e=>this.setGen({prompt:e.target.value}),onGenWithProd:e=>this.setGen({withProd:e.target.checked}),onGenAspect:e=>this.setGen({aspect:e.target.value}),
+      aspectOpts:[['4:5','Álló 4:5'],['1:1','Négyzet 1:1'],['9:16','Story 9:16'],['16:9','Fekvő 16:9'],['3:2','Fekvő 3:2']].map(([v,l])=>({v,l})),
+      qOpts:seg(S.gen.q,[['fast','Gyors'],['pro','Pro']],v=>this.setGen({q:v})).map(o=>({...o,tip:o.label==='Pro'?'Nano Banana Pro, 2K, kb. 50 Ft/kép':'Nano Banana, kb. 15 Ft/kép'})),
+      generate:this.generate,genOp:S.gen.busy?.6:1,genLabel:S.gen.busy?'Készül...':'Kép generálása',genMsg:S.gen.msg||(S.gen.q==='pro'?'Pro: jobb minőség és címke, kb. 50 Ft/kép.':'Gyors: kb. 15 Ft/kép. A kész kép a csapat közös képtárába kerül.'),genMsgCol:S.gen.err?'#e8907a':'var(--fg3)',
+      usersOpen:S.usersOpen,closeUsers:this.closeUsers,stop:e=>e.stopPropagation(),uLimit:S.uLimit,
+      userRows:S.users.map(u=>({name:u.name||'—',email:u.email,role:u.root?'főadmin':(u.role==='admin'?'admin':'felhasználó'),used:(u.used||0)+' kép',op:u.root?.35:1,delLabel:this._delPending===u.email?'Biztos?':'Törlés',
+        edit:()=>{if(u.root)return;this.setState({uForm:{email:u.email,name:u.name||'',password:'',role:u.role==='admin'?'admin':'user'},uEdit:true,uMsg:''});},del:()=>{if(!u.root)this.delUser(u);}})),
+      uForm:S.uForm,uFormTitle:S.uEdit?'Felhasználó szerkesztése':'Új felhasználó',uPwPh:S.uEdit?'Új jelszó (nem kötelező)':'Jelszó (min. 8 karakter)',
+      onUEmail:e=>this.setUF({email:e.target.value}),onUName:e=>this.setUF({name:e.target.value}),onUPw:e=>this.setUF({password:e.target.value}),onURole:e=>this.setUF({role:e.target.value}),
+      saveUser:this.saveUser,resetUForm:this.resetUForm,uMsg:S.uMsg,uMsgCol:S.uErr?'#e8907a':'var(--fg2)',
       locked:!S.authed,unlocked:S.authed,pw:S.pw,pwErr:S.pwErr,onPw:e=>this.setState({pw:e.target.value,pwErr:''}),onLogin:this.onLogin,
       logoUi:LOGOS.plain,
       undoCol:this.past.length?'var(--fg)':'var(--fg3)',redoCol:this.future.length?'var(--fg)':'var(--fg3)',undo:this.undo,redo:this.redo,
@@ -849,7 +975,7 @@ class Component extends DCLogic {
       ctaChips:CTAS.map(([a,b])=>{const on=S.copy.cta===a&&S.copy.ctaS===b;return {label:a||'Gomb nélkül',bg:on?'var(--fg)':'transparent',fg:on?'#0a1222':'var(--fg2)',bd:on?'var(--fg)':'var(--line)',pick:()=>this.setState(s=>({copy:{...s.copy,cta:a,ctaS:b}}))};}),
       copy:S.copy,subPh:TAG[S.product]||'',onEyebrow:e=>this.setCopy('eyebrow',e.target.value),onHead:e=>this.setCopy('head',e.target.value),onSub:e=>this.setCopy('sub',e.target.value),onCta:e=>this.setCopy('cta',e.target.value),onCtaS:e=>this.setCopy('ctaS',e.target.value),
       photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickPhoto(id)})),
-      pfOpts:seg(S.pf,[['prod','Ehhez a termékhez ('+matchIds.length+')'],['all','Összes ('+PHOTOS.length+')']],v=>this.setState({pf:v})),
+      pfOpts:seg(S.pf,[['prod','Ehhez a termékhez ('+(matchIds.length+libMatch.length)+')'],['all','Összes ('+(PHOTOS.length+libIds.length)+')']],v=>this.setState({pf:v})),
       poOpts:seg(S.prodOff?'off':'on',[['on','Termékfotó rajta'],['off','Levéve']],v=>{this._th={};this.setState({prodOff:v==='off'});}),
       poNote:S.prodOff?'A termékfotó le van véve, csak a háttérkép látszik. Visszarakhatod.':'Ha a háttérképen már látszik a csomagolás, a termékfotót le is veheted.',
       photoHint:photoIds.length?'Termékváltáskor a kép is vált. Ugyanarra a termékre újra kattintva a következő hozzá illő képet kapod. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
