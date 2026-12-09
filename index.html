@@ -605,7 +605,7 @@ function layoutFor(style,sz){
 }
 
 class Component extends DCLogic {
-  state={authed:false,pw:'',pwErr:'',style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:photosFor('esl15')[0]||PHOTOS[0][0],prodOff:!!PHOTOS[0][4],pf:'prod',mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
+  state={authed:false,pw:'',pwErr:'',style:'A',size:kOf(SIZES[0]),layouts:{},sel:[],copy:{...DEF_COPY},product:'esl15',theme:'auto',logoVar:'plain',photo:photosFor('esl15')[0]||PHOTOS[0][0],prodOff:false,pf:'prod',mode:'main',overview:false,safe:true,fmt:'png',shadow:true,busy:false,uploads:[]};
   past=[];future=[];imgs={};masks={};avail={w:900,h:600};guides=[];drag=null;_def={};hk=null;ht=0;loading={};
   mctx=document.createElement('canvas').getContext('2d');
   areaRef=el=>{if(el&&el!==this.areaEl){this.areaEl=el;if(this.ro)this.ro.disconnect();this.ro=new ResizeObserver(()=>this.measure());this.ro.observe(el);this.measure();}};
@@ -619,7 +619,7 @@ class Component extends DCLogic {
     this.setState({authed:au,
       style:STYLES.some(s=>s.id===sv.style)?sv.style:'A',size:SIZES.some(s=>kOf(s)===sv.size)?sv.size:kOf(SIZES[0]),layouts:sv.layouts||{},
       copy:(()=>{const c={...DEF_COPY,...(sv.copy||{})};if(/magyar tejb/i.test(c.sub||''))c.sub='';if(c.eyebrow==='A világ finomabb Tőle')c.eyebrow=DEF_COPY.eyebrow;return c;})(),product:META[sv.product]?sv.product:'esl15',theme:sv.theme||'auto',logoVar:sv.logoVar==='slogan'?'slogan':'plain',
-      photo:okP(sv.photo)?sv.photo:this.state.photo,prodOff:typeof sv.prodOff==='boolean'?sv.prodOff:!!(META[okP(sv.photo)?sv.photo:this.state.photo]||{}).pk,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
+      photo:okP(sv.photo)?sv.photo:this.state.photo,prodOff:sv.prodHide===true,shadow:sv.shadow!==false,fmt:sv.fmt==='jpg'?'jpg':'png',uploads:up
     });
     this.onKey=e=>this.keyDown(e);window.addEventListener('keydown',this.onKey);
     const ph0=okP(sv.photo)?sv.photo:this.state.photo;Object.keys(META).forEach(id=>{if(META[id].kind!=='photo'||id===ph0)this.ensureImg(id);});
@@ -628,7 +628,7 @@ class Component extends DCLogic {
   componentWillUnmount(){window.removeEventListener('keydown',this.onKey);if(this.ro)this.ro.disconnect();}
   componentDidUpdate(){this.paintStage();this.persist();}
   ensureImg(id){const m=META[id];if(!m||this.imgs[id]||this.loading[id])return;this.loading[id]=1;const im=new Image();im.onload=()=>{this.imgs[id]=im;if(m.kind!=='photo')this.makeMask(id);this.loaded=(this.loaded||0)+1;this._th={};this.forceUpdate();};im.onerror=()=>{this.loading[id]=0;};im.src=m.src;}
-  persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt,S.prodOff];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt,prodOff:S.prodOff}));}catch(e){}},300);}
+  persist(){const S=this.state,sig=[S.layouts,S.style,S.size,S.copy,S.product,S.theme,S.logoVar,S.photo,S.shadow,S.fmt,S.prodOff];if(this._psig&&sig.every((v,i)=>v===this._psig[i]))return;this._psig=sig;clearTimeout(this._pt);this._pt=setTimeout(()=>{try{localStorage.setItem(LS,JSON.stringify({layouts:S.layouts,style:S.style,size:S.size,copy:S.copy,product:S.product,theme:S.theme,logoVar:S.logoVar,photo:S.photo,shadow:S.shadow,fmt:S.fmt,prodHide:S.prodOff}));}catch(e){}},300);}
   measure(){if(!this.areaEl)return;const r=this.areaEl.getBoundingClientRect();if(Math.abs(r.width-this.avail.w)>1||Math.abs(r.height-this.avail.h)>1){this.avail={w:r.width,h:r.height};this.forceUpdate();}}
   sz(){return SIZES.find(s=>kOf(s)===this.state.size)||SIZES[0];}
   defFor(key,st){st=st||this.state.style;const ck=st+'|'+key;if(!this._def[ck])this._def[ck]=layoutFor(st,SIZES.find(s=>kOf(s)===key));return this._def[ck];}
@@ -782,9 +782,9 @@ class Component extends DCLogic {
     if(one&&one.t==='img'&&one.ref!=='LOGO'&&one.ref!=='PRODUCT'&&META[one.ref]&&META[one.ref].kind==='prod'){this.edit(Ls=>Ls.map(l=>l.id===one.id?{...l,ref:id}:l));return;}
     const m=photosFor(id),cur=this.state.photo;let ph=cur;
     if(m.length){if(id===this.state.product){const i=m.indexOf(cur);ph=m[(i+1)%m.length];}else ph=m[0];}
-    this.ensureImg(ph);this._th={};this.setState({product:id,photo:ph,prodOff:!!(META[ph]||{}).pk});
+    this.ensureImg(ph);this._th={};this.setState({product:id,photo:ph});
   }
-  pickPhoto(id){this.ensureImg(id);this._th={};this.setState({photo:id,prodOff:!!(META[id]||{}).pk});}
+  pickPhoto(id){this.ensureImg(id);this._th={};this.setState({photo:id});}
   onUpload=e=>{const files=[...(e.target.files||[])];e.target.value='';files.forEach(f=>this.readFile(f));};
   readFile(file){if(!file)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.9),id='u'+Math.random().toString(36).slice(2,8),name=(file.name||'Feltöltött kép').replace(/\.[^.]+$/,'');META[id]={src,name,kind:'photo'};this.ensureImg(id);this.setState(s=>{const up=[...s.uploads,{id,name,src}];try{localStorage.setItem(LSU,JSON.stringify(up.slice(-6)));}catch(err){}return {uploads:up,photo:id};});};im.src=fr.result;};fr.readAsDataURL(file);}
   download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
@@ -844,7 +844,7 @@ class Component extends DCLogic {
       photoTiles:photoIds.map(id=>({src:META[id].th||META[id].src,name:META[id].name,ring:S.photo===id?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickPhoto(id)})),
       pfOpts:seg(S.pf,[['prod','Ehhez a termékhez ('+matchIds.length+')'],['all','Összes ('+PHOTOS.length+')']],v=>this.setState({pf:v})),
       poOpts:seg(S.prodOff?'off':'on',[['on','Termékfotó rajta'],['off','Levéve']],v=>{this._th={};this.setState({prodOff:v==='off'});}),
-      poNote:S.prodOff?'A kiválasztott kép már mutatja a csomagolást, ezért a külön termékfotó le van véve. Visszarakhatod.':'',
+      poNote:S.prodOff?'A termékfotó le van véve, csak a háttérkép látszik. Visszarakhatod.':'Ha a háttérképen már látszik a csomagolás, a termékfotót le is veheted.',
       photoHint:photoIds.length?'Termékváltáskor a kép is vált. Ugyanarra a termékre újra kattintva a következő hozzá illő képet kapod. A kivágást méretenként a képet húzva állítod.':'Tölts fel egy képet (pl. OpenArt export), vagy húzd be a gombbal.',onUpload:this.onUpload,
       modeOpts:seg(S.mode,[['main','Fő termék cseréje'],['add','Új hozzáadása']],v=>this.setState({mode:v})),
       prodTiles:PRODS.map(p=>({src:META[p[0]].src,name:p[1],ring:S.product===p[0]?'2px solid var(--acc)':'2px solid transparent',pick:()=>this.pickProduct(p[0])})),
