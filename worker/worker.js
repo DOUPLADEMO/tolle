@@ -22,7 +22,8 @@ const ASPECTS = ["1:1", "4:5", "3:4", "2:3", "9:16", "16:9", "3:2", "4:3", "5:4"
 
 const BRAND =
   "Photorealistic lifestyle and food photography for Tolle, a Hungarian dairy brand (milk and Trappista cheese). " +
-  "Warm natural daylight, appetizing and honest, modern Hungarian home kitchen or a bright modern shop, " +
+  "Warm natural daylight, appetizing and honest, modern but homey Hungarian home kitchen (warm natural oak wood surfaces, pale muted sage green cabinets, cream and off-white walls, a small plant, very subtle gold detail), not minimalist, not rustic, no old-fashioned items such as enamel pots or checkered cloth, or a bright modern shop, outdoor picnic or wine-festival scenes are welcome, " +
+  "soft non-saturated palette: off-white, cream, beige, pale sage green, deep navy and light blue only as small accents, " +
   "editorial quality, natural colors, shallow depth of field. " +
   "Strictly no text, captions, watermarks or extra logos added to the image. No children in the image. " +
   "Keep some calm, uncluttered space where advertising text can later be placed. ";
