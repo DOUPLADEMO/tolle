@@ -11,4 +11,5 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `support.js` – a Claude Design komponens-runtime
 - `assets/termek/` – csomagolásfotók, `assets/kepek/` – lifestyle/receptképek (OpenArt, Nano Banana Pro)
 - `wireframe/` – a tolle.hu átmeneti (max. 1 hónapos) oldalának wireframe-je: https://tolle.douplademo.com/wireframe/ (statikus HTML, noindex)
+- `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával: https://tolle.douplademo.com/wireframe/design/
 - `CNAME` – egyedi domain a GitHub Pages-hez
