@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>tolle.hu átmeneti oldal · wireframe · DOUPLA</title>
+<link rel="icon" href="tolle_logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C1C1A}a:hover{color:#5E5E5A}
+@media (max-width:640px){.nav-links{display:none !important}}
+</style>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+.wf-notes{position:fixed; right:16px; bottom:16px; z-index:50; font-family:Inter,system-ui,sans-serif; max-width:min(380px, calc(100vw - 32px))}
+.wf-notes summary{list-style:none; cursor:pointer; margin-left:auto; width:max-content; padding:12px 18px; min-height:44px; background:#FFE45C; color:#1C1C1A; border:1px solid #1C1C1A; border-radius:999px; font-size:14px; font-weight:600}
+.wf-notes summary::-webkit-details-marker{display:none}
+.wf-panel{margin-bottom:10px; padding:18px; background:#FFFFFF; border:1px solid #1C1C1A; border-radius:10px; max-height:70vh; overflow:auto; box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.wf-notes[open]{display:flex; flex-direction:column-reverse}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: #FFFFFF; color: #1C1C1A; font-family: Inter, system-ui, sans-serif">
+
+<header style="border-bottom: 1px solid #D6D6D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<img src="tolle_logo.png" alt="Tolle" style="height: 48px; width: auto; display: block">
+<nav style="display: flex; align-items: center; gap: 28px; font-size: 15px">
+<div class="nav-links" style="display: flex; align-items: center; gap: 28px">
+<a href="#termekek" style="text-decoration: none">Termékek</a>
+<a href="#rolunk" style="text-decoration: none">Rólunk</a>
+<a href="#kapcsolat" style="text-decoration: none">Kapcsolat</a>
+<span style="color: #5E5E5A; font-size: 14px">HU · EN · RO</span>
+</div>
+<a href="#feliratkozas" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #1C1C1A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 6px">Feliratkozom</a>
+</nav>
+</div>
+</header>
+
+<section id="feliratkozas" style="background: #F1F1EF">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #B9B9B4; border-radius: 999px; font-size: 13px; font-weight: 500; color: #3F3F3C">A tolle.hu hamarosan megújul</span>
+<h1 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Hamarosan kibonthatod az új Tolle csomagolást.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F3F3C">Új csomagolás, a jól megszokott Tolle minőség. Iratkozz fel, és elsőként szólunk, amikor az új doboz megérkezik a boltokba és elkészül az új weboldal.</p>
+<form onsubmit="return false" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
+<label for="email" style="font-size: 14px; font-weight: 600">E-mail-cím</label>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<input id="email" type="email" placeholder="nev@pelda.hu" style="flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid #8A8A85; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 16px; box-sizing: border-box">
+<button type="button" style="flex: 0 0 auto; height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: #1C1C1A; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Feliratkozom</button>
+</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #3F3F3C">
+<input type="checkbox" style="width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto">
+<span>Hozzájárulok, hogy a TOLNATEJ Zrt. hírlevelet és marketingcélú e-maileket küldjön. Az <a href="#">adatkezelési tájékoztatót</a> elolvastam.</span>
+</label>
+</form>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #E2E2DE; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3F3F3C">Teaser videó · 15 mp · HU/EN/RO</div>
+</div>
+</div>
+</section>
+
+<section id="rolunk">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Rólunk</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F3F3C">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. Magyarország legnagyobb félkemény sajtgyártója vagyunk, és az ország kevés, 100%-ban magyar tulajdonú tejipari vállalatának egyike. Most a csomagolásunk újul meg, a termékeink maradnak a megszokottak.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px">
+<div style="font-size: 24px; font-weight: 700">Szekszárd</div>
+<div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">itt készül a Tolle</div>
+</div>
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px">
+<div style="font-size: 24px; font-weight: 700">#1</div>
+<div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">félkemény sajtgyártó itthon</div>
+</div>
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px">
+<div style="font-size: 24px; font-weight: 700">100%</div>
+<div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">magyar tulajdon</div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 4 / 3; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3F3F3C">Fotó: üzem, gazdák vagy új csomagolás</div>
+</div>
+</div>
+</section>
+
+<section id="termekek" style="border-top: 1px solid #D6D6D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Termékeink</h2>
+<p style="margin: 0; font-size: 17px; color: #3F3F3C">A teljes Tolle kínálat egy helyen.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #1C1C1A; color: #FFFFFF; border: 1px solid #1C1C1A">Összes</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Tej és kakaó</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">UHT termékek</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Sajtok</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Tejföl, kefir, joghurt</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Túró, túródesszert</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Sajtkrémek, cikkelyes sajtok</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Vaj, vajkrémek</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Laktózmentes</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Tolle fitt</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Tolle gasztro</button>
+
+<button type="button" style="min-height: 36px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; background: #FFFFFF; color: #1C1C1A; border: 1px solid #B9B9B4">Porított termékek</button>
+
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px">
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Sajtok</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Tolle füst ízű trappista sajt</div>
+<div style="font-size: 13px; color: #5E5E5A">kb. 1,5 kg</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Tejföl, kefir, joghurt</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Tolle tejföl 20%</div>
+<div style="font-size: 13px; color: #5E5E5A">5 kg vödör</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Laktózmentes</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Tolle laktózmentes reszelt trappista</div>
+<div style="font-size: 13px; color: #5E5E5A">185 g</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+<a href="#termekek" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1C1C1A">
+<div style="width: 100%; aspect-ratio: 1 / 1; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5E5E5A">Termékkép</div>
+<div style="font-size: 12px; color: #5E5E5A">Kategória</div>
+<div style="font-size: 15px; font-weight: 600; line-height: 1.35">Termék neve</div>
+<div style="font-size: 13px; color: #5E5E5A">Kiszerelés</div>
+</a>
+
+</div>
+<button type="button" style="align-self: center; min-height: 48px; padding: 0 28px; border: 1px solid #1C1C1A; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">További termékek</button>
+</div>
+</section>
+
+<section id="kapcsolat" style="background: #F1F1EF">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Kapcsolat</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3F3F3C">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26.<br>Postacím: Pf. 9.</p>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6">
+<div><div style="font-size: 13px; color: #5E5E5A">Telefon</div><a href="tel:+3674528240">74/528-240</a></div>
+<div><div style="font-size: 13px; color: #5E5E5A">E-mail</div><a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; padding: 20px; border: 1px dashed #8A8A85; border-radius: 6px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
+<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #8A4B00">OPCIONÁLIS</span>
+<div style="font-size: 16px; font-weight: 600">Viszonteladóknak</div>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3F3F3C">Logisztikai adatok a termékekhez.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px"><a href="#">Letöltés (PDF)</a><a href="#">Letöltés (XLSX)</a></div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #D6D6D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; align-items: center; gap: 16px">
+<img src="tolle_logo.png" alt="Tolle" style="height: 40px; width: auto; display: block">
+<span style="font-size: 16px; font-weight: 600">A világ finomabb tőle.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
+<a href="#">Jognyilatkozat</a><a href="#">Cégadatok</a><a href="#">Adatkezelési tájékoztató</a><a href="#">Süti-beállítások</a><span style="color: #5E5E5A">HU · EN · RO</span>
+</div>
+<div style="flex: 1 1 100%; font-size: 13px; color: #5E5E5A">© 2026 TOLNATEJ Zrt. Minden jog fenntartva.</div>
+</div>
+</footer>
+
+</div>
+
+<details class="wf-notes">
+<summary>Wireframe · jegyzetek</summary>
+<div class="wf-panel"><ol style="margin: 0; padding: 0 0 0 0; list-style: none"><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">1. Hero + feliratkozás</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">A fő cél az e-mail-gyűjtés, ezért a feliratkozás az első képernyőn van. Jobb oldalon a 15 mp-es teaser (HU/EN/RO nyelvhez igazítva), némítva, automatikusan indul.</span></li><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">2. E-mail-gyűjtés</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">E-mail-cím + kötelező hozzájárulás (nem lehet előre bepipálva), double opt-in ajánlott. A lista a hírlevélküldő rendszerbe megy: [rendszer – egyeztetendő]. Az adatkezelési tájékoztató linkje kötelező.</span></li><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">3. Termékek</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">Mind a 43 termék kikerül, a mostani 11 kategória szerinti szűrővel. Kártyára kattintva egyszerű adatlap felugró ablakban: leírás, kiszerelés, összetevők, tápérték.</span></li><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">4. Kimarad</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">Képzések, Tejinárium, Karrier, Pályázatok. A régi URL-ek 301-es átirányítással a főoldalra mutassanak. Kérdés: ha van futó EU-s támogatású projekt, a pályázati infó legalább lábléc-linkként maradjon.</span></li><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">5. Kérdés az ügyfélnek</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">Kell-e a viszonteladói logisztikai adatlap letöltése (PDF/XLSX)? Ha nem, a blokk törölhető.</span></li><li style="margin: 0 0 14px"><strong style="display:block; font-size: 13px; margin-bottom: 2px">6. Lábléc + jogi</strong><span style="font-size: 13px; line-height: 1.5; color: #3F3F3C">Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező). EN és RO változat ugyanezzel a szerkezettel.</span></li></ol>
+<p style="margin: 4px 0 0; font-size: 12px; color: #5E5E5A">Átmeneti oldal, max. 1 hónapig. DOUPLA, 2026. december</p></div>
+</details>
+</body>
+</html>
