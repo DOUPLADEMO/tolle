@@ -11,5 +11,5 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `support.js` – a Claude Design komponens-runtime
 - `assets/termek/` – csomagolásfotók, `assets/kepek/` – lifestyle/receptképek (OpenArt, Nano Banana Pro); m01–m20: 2026.12.10-i új mood (tölgy, zsályazöld, krém; piknik, bornap) a Vali-féle Pinterest-tábla alapján
 - `wireframe/` – a tolle.hu átmeneti (max. 1 hónapos) oldalának wireframe-je: https://tolle.douplademo.com/wireframe/ (statikus HTML, noindex)
-- `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával: https://tolle.douplademo.com/wireframe/design/
+- `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával, működő HU/EN/RO váltóval (?lang=en, ?lang=ro): https://tolle.douplademo.com/wireframe/design/ – 2026.12.17: ügyfél-visszajelzés átvezetve (hírlevél ki, karácsonyi teaser, régi honlap linkje, Rólunk bővítve)
 - `CNAME` – egyedi domain a GitHub Pages-hez

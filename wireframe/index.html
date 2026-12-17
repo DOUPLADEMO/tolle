@@ -26,6 +26,7 @@ html{scroll-behavior:smooth}
 <body>
 <div style="min-height: 100vh; background: #FFFFFF; color: #1C1C1A; font-family: Inter, system-ui, sans-serif">
 
+<div style="padding: 8px 16px; background: #D6D6D2; text-align: center; font-size: 13px; font-weight: 600; color: #3F3F3C">[Karácsonyi sáv] Kellemes ünnepeket kíván a Tolle!</div>
 <header style="border-bottom: 1px solid #D6D6D2">
 <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <img src="tolle_logo.png" alt="Tolle" style="height: 48px; width: auto; display: block">
@@ -34,55 +35,39 @@ html{scroll-behavior:smooth}
 <a href="#termekek" style="text-decoration: none">Termékek</a>
 <a href="#rolunk" style="text-decoration: none">Rólunk</a>
 <a href="#kapcsolat" style="text-decoration: none">Kapcsolat</a>
-<span style="color: #5E5E5A; font-size: 14px">HU · EN · RO</span>
 </div>
-<a href="#feliratkozas" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #1C1C1A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; border-radius: 6px">Feliratkozom</a>
+<span style="display: inline-flex; gap: 4px; padding: 2px; border: 1px solid #B9B9B4; border-radius: 999px; font-size: 13px; font-weight: 600"><span style="padding: 6px 10px; border-radius: 999px; background: #1C1C1A; color: #FFFFFF">HU</span><span style="padding: 6px 10px">EN</span><span style="padding: 6px 10px">RO</span></span>
 </nav>
 </div>
 </header>
 
-<section id="feliratkozas" style="background: #F1F1EF">
+<section id="bevezeto" style="background: #F1F1EF">
 <div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #B9B9B4; border-radius: 999px; font-size: 13px; font-weight: 500; color: #3F3F3C">A tolle.hu hamarosan megújul</span>
+<span style="align-self: flex-start; padding: 6px 12px; border: 1px solid #B9B9B4; border-radius: 999px; font-size: 13px; font-weight: 500; color: #3F3F3C">Megújul a Tolle</span>
 <h1 style="margin: 0; font-size: clamp(36px, 4.4vw, 56px); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em">Hamarosan kibonthatod.</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F3F3C">Új dobozban érkeznek a Tolle tejek és sajtok. Iratkozz fel, és elsőként szólunk, amikor megérkeznek a boltokba és elkészül az új weboldal.</p>
-<form onsubmit="return false" style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px">
-<label for="email" style="font-size: 14px; font-weight: 600">E-mail-cím</label>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<input id="email" type="email" placeholder="nev@pelda.hu" style="flex: 1 1 240px; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid #8A8A85; border-radius: 6px; background: #FFFFFF; font: inherit; font-size: 16px; box-sizing: border-box">
-<button type="button" style="flex: 0 0 auto; height: 52px; padding: 0 28px; border: 0; border-radius: 6px; background: #1C1C1A; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Feliratkozom</button>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3F3F3C">Új csomagolásban érkeznek a Tolle termékek. <strong style="color: #1C1C1A">A külső megújul, a megszokott Tolle minőség változatlan marad.</strong></p>
+<div style="padding: 18px 20px; background: #FFFFFF; border: 1px solid #D6D6D2; border-left: 4px solid #1C1C1A; border-radius: 6px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3F3F3C">Amíg elkészül az új honlapunk, bátran látogasd meg a régit. Ott találod a részletes termékadatokat és a kereskedelmi partnereknek szóló logisztikai információkat is.</p>
+<a href="https://archiv.tolle.hu" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #1C1C1A; border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none">Tovább a régi honlapra →</a>
 </div>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #3F3F3C">
-<input type="checkbox" style="width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto">
-<span>Hozzájárulok, hogy a TOLNATEJ Zrt. hírlevelet és marketingcélú e-maileket küldjön. Az <a href="#">adatkezelési tájékoztatót</a> elolvastam.</span>
-</label>
-</form>
 </div>
 <div style="flex: 1 1 420px; min-width: 0">
-<div style="width: 100%; aspect-ratio: 16 / 9; background: #E2E2DE; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3F3F3C">Teaser videó · 15 mp · HU/EN/RO</div>
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #E2E2DE; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3F3F3C">Karácsonyi teaser · 15 mp · HU/EN/RO<br>(poszter: a film utolsó kockája, packshot)</div>
 </div>
 </div>
 </section>
 
-<section id="rolunk">
-<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Rólunk</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F3F3C">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. A tej minden reggel Szekszárdra, a Keselyűsi útra érkezik, itt készülnek a Tolle termékek. A TOLNATEJ 100%-ban magyar tulajdonú cég.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px">
-<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px">
-<div style="font-size: 24px; font-weight: 700">Szekszárd</div>
-<div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">itt készül a Tolle</div>
-</div>
-<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px">
-<div style="font-size: 24px; font-weight: 700">100%</div>
-<div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">magyar tulajdon</div>
-</div>
-</div>
-</div>
-<div style="flex: 1 1 420px; min-width: 0">
-<div style="width: 100%; aspect-ratio: 4 / 3; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #3F3F3C">Fotó: valódi TOLNATEJ dolgozó vagy beszállító, névvel</div>
+<div style="padding: 10px 24px; background: #8A8A85; color: #FFFFFF; text-align: center; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">Új doboz. A jól megszokott Tolle minőség.</div>
+
+<section id="minoseg">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 13px; color: #5E5E5A; font-weight: 600; text-transform: uppercase; letter-spacing: .08em">Ami változik, és ami nem</div>
+<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">A doboz új. A minőség a megszokott.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 240px; padding: 20px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 18px; font-weight: 700">Ami új</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #3F3F3C">Friss, modern csomagolás a Tolle termékeken, hogy a polcon is könnyebb legyen ránk találni.</p></div>
+<div style="flex: 1 1 240px; padding: 20px; border: 2px solid #1C1C1A; border-radius: 6px"><div style="font-size: 18px; font-weight: 700">Ami marad</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #3F3F3C">A megszokott Tolle minőség. Ugyanaz a szekszárdi üzem, ugyanazok a szigorú minőségi és higiéniai előírások.</p></div>
+<div style="flex: 1 1 240px; padding: 20px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 18px; font-weight: 700">Hol találod?</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #3F3F3C">Ugyanott, ahol eddig: a megszokott boltok polcain, csak már az új dobozban.</p></div>
 </div>
 </div>
 </section>
@@ -213,6 +198,26 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
+<section id="rolunk" style="border-top: 1px solid #D6D6D2">
+<div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em">Rólunk</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F3F3C">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. Cégünk elődje 1955-ben alakult. Ma Magyarország legnagyobb félkeménysajt-gyártója vagyunk, és az ország kevés 100%-ban magyar tulajdonú tejfeldolgozójának egyike.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F3F3C">A Tolle név 2001 óta szerepel a termékeinken. Elsőként hoztuk a piacra a szeletelt ömlesztett sajtot, később érkezett az ESL tej és kakaó, a Light és a laktózmentes termékek és a Mini trappista.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3F3F3C">Amiben nem engedünk: jó alapanyag, szigorú minőség- és higiéniai ellenőrzés, IFS Food szerinti gyártás. Ezért marad a minőség akkor is, amikor a doboz megújul.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px">
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 24px; font-weight: 700">1955</div><div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">elődünk alapítása</div></div>
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 24px; font-weight: 700">~250 M liter</div><div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">feldolgozott tej évente</div></div>
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 24px; font-weight: 700">100%</div><div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">magyar tulajdon</div></div>
+<div style="flex: 1 1 140px; padding: 16px; border: 1px solid #D6D6D2; border-radius: 6px"><div style="font-size: 24px; font-weight: 700">IFS Food</div><div style="font-size: 14px; color: #5E5E5A; margin-top: 4px">szerinti gyártás</div></div>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<div style="width: 100%; aspect-ratio: 4 / 5; background: #F1F1EF; border: 1px dashed #B9B9B4; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; font-size: 14px; color: #3F3F3C">Valós üzemi fotó<br>(a Tolnatejtől kérjük: sajtüzem, gyártósor vagy a szekszárdi telephely)</div>
+</div>
+</div>
+</section>
+
 <section id="kapcsolat" style="background: #F1F1EF">
 <div style="max-width: 1200px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
@@ -222,12 +227,6 @@ html{scroll-behavior:smooth}
 <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.6">
 <div><div style="font-size: 13px; color: #5E5E5A">Telefon</div><a href="tel:+3674528240">74/528-240</a></div>
 <div><div style="font-size: 13px; color: #5E5E5A">E-mail</div><a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></div>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; padding: 20px; border: 1px dashed #8A8A85; border-radius: 6px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF">
-<span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #8A4B00">OPCIONÁLIS</span>
-<div style="font-size: 16px; font-weight: 600">Viszonteladóknak</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3F3F3C">Logisztikai adatok a termékekhez.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px"><a href="#">Letöltés (PDF)</a><a href="#">Letöltés (XLSX)</a></div>
 </div>
 </div>
 </section>
@@ -239,7 +238,7 @@ html{scroll-behavior:smooth}
 <span style="font-size: 16px; font-weight: 600">Tolle, a világ finomabb tőle.</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
-<a href="#">Jognyilatkozat</a><a href="#">Cégadatok</a><a href="#">Adatkezelési tájékoztató</a><a href="#">Süti-beállítások</a><span style="color: #5E5E5A">HU · EN · RO</span>
+<a href="https://archiv.tolle.hu">Régi honlap</a><a href="#">Jognyilatkozat</a><a href="#">Cégadatok</a><a href="#">Adatkezelési tájékoztató</a><a href="#">Süti-beállítások</a><span style="color: #5E5E5A">HU · EN · RO</span>
 </div>
 <div style="flex: 1 1 100%; font-size: 13px; color: #5E5E5A">© 2026 TOLNATEJ Zrt. Minden jog fenntartva.</div>
 </div>
@@ -249,8 +248,8 @@ html{scroll-behavior:smooth}
 
 <details class="wf-notes">
 <summary>Jegyzetek</summary>
-<div class="wf-panel"><ol style="margin:0;padding:0;list-style:none"><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">1. Hero + feliratkozás</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">A fő cél az e-mail-gyűjtés, ezért a feliratkozás az első képernyőn van. Jobb oldalon a 15 mp-es teaser (HU/EN/RO nyelvhez igazítva), némítva, automatikusan indul.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">2. E-mail-gyűjtés</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">E-mail-cím + kötelező hozzájárulás (nem lehet előre bepipálva), double opt-in ajánlott. A lista a hírlevélküldő rendszerbe megy: [rendszer – egyeztetendő]. Az adatkezelési tájékoztató linkje kötelező.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">3. Termékek</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Minden termék kikerül, a mostani 11 kategória szerinti szűrővel. Kártyára kattintva egyszerű adatlap felugró ablakban: leírás, kiszerelés, összetevők, tápérték.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">4. Kimarad</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Képzések, Tejinárium, Karrier, Pályázatok. A régi URL-ek 301-es átirányítással a főoldalra mutassanak. Kérdés: ha van futó EU-s támogatású projekt, a pályázati infó legalább lábléc-linkként maradjon.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">5. Kérdés az ügyfélnek</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Kell-e a viszonteladói logisztikai adatlap letöltése (PDF/XLSX)? Ha nem, a blokk törölhető.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">6. Lábléc + jogi</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező). EN és RO változat ugyanezzel a szerkezettel.</span></li></ol>
-<p style="margin:4px 0 0;font-size:12px;color:#5E5E5A">Átmeneti oldal, max. 1 hónapig. DOUPLA, 2026. december</p></div>
+<div class="wf-panel"><ol style="margin:0;padding:0;list-style:none"><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">1. Bevezető (2026.12.17. módosítva)</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Nincs hírlevél és e-mail-gyűjtés. A szöveg alatt a régi honlap linkje; az archív cím egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv), az IT-t Réka viszi. Jobb oldalon a karácsonyi teaser.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">2. Minőség-üzenet</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Bevezető, szalag és „Ami új / Ami marad” blokk. A csomagolás-szöveg minden Tolle termékre szól, nem csak tejre és sajtra.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">3. Termékek</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Minden termék kikerül, a mostani kategóriák szerinti szűrővel. Kártyára kattintva egyszerű adatlap: leírás, kiszerelés, összetevők, tápérték.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">4. Rólunk</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Bővítve cégtörténettel és értékekkel (forrás: tolle.hu Cégtörténet, Márka; Tolnatej ellenőrizze). Valós üzemi fotó kell.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">5. Kimarad</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Képzések, Tejinárium, Karrier, Pályázatok, logisztikai tábla (ez a régi honlapon érhető el). A régi URL-ek 301-gyel az archív oldal megfelelő aloldalára.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">6. Nyelvek + jogi</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">HU / EN / RO, ugyanezzel a szerkezettel. Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező).</span></li></ol>
+<p style="margin:4px 0 0;font-size:12px;color:#5E5E5A">Átmeneti oldal, max. 1 hónapig. A színes változat: <a href="design/">design/</a>. DOUPLA, 2026. december</p></div>
 </details>
 </body>
 </html>

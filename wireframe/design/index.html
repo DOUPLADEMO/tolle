@@ -9,362 +9,392 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4ECDF;color:#044381;font-family:Barlow,system-ui,sans-serif}
 a{color:#05488F}a:hover{color:#044381}
 h1,h2,h3{font-family:Bitter,Georgia,serif;letter-spacing:-0.01em}
+img{max-width:100%}
+.wrap{max-width:1280px;margin:0 auto;padding-left:24px;padding-right:24px}
 .pin{background-image:repeating-linear-gradient(90deg,rgba(147,113,31,.09) 0 1px,transparent 1px 7px)}
 .pin-s{background-image:repeating-linear-gradient(90deg,rgba(147,113,31,.16) 0 1px,transparent 1px 6px)}
 .ribbon{clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%)}
-.eyebrow{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6B5216}
+.eyebrow{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6B5216;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn-primary{background:#044381;color:#FBF6EE}.btn-primary:hover{background:#05488F;color:#FBF6EE}
+.btn-ghost{border:1px solid #044381;color:#044381;background:transparent}
+
+/* fejléc */
+.xbar{background:#D40612;color:#FBF6EE;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:10px}
+.xbar svg{flex:0 0 auto}
+header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;z-index:20}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.hdr nav{display:flex;align-items:center;gap:4px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;color:#044381;text-decoration:none}
+.lang{display:flex;margin-left:8px;padding:2px;border:1px solid #DCCBB0;border-radius:999px;font-size:12px;font-weight:600}
+.lang button{min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#044381;font:inherit;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#044381;color:#FBF6EE}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid #DCCBB0;overflow:hidden}
+.hero-in{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(64px,7vw,104px);position:relative}
+.hero-txt{flex:1 1 420px;min-width:0}
+.hero h1{margin:16px 0 0;font-size:clamp(40px,5vw,68px);line-height:1.05;font-weight:700}
+.lead{margin:20px 0 0;max-width:540px;font-size:20px;line-height:1.55}
+.lead strong{font-weight:700}
+.oldsite{margin-top:28px;max-width:540px;padding:20px 22px;background:#FBF6EE;border:1px solid #DCCBB0;border-left:4px solid #93711F;border-radius:10px}
+.oldsite p{margin:0 0 14px;font-size:16px;line-height:1.55;color:#3E4A6B}
+.hero-media{flex:1.15 1 500px;min-width:0}
+.teaser{position:relative;aspect-ratio:16/9;border:2px solid #93711F;border-radius:16px;overflow:hidden;background:#E8D9C2;box-shadow:0 24px 48px -24px rgba(4,67,129,.45)}
+.teaser img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border:3px solid #FBF6EE;border-radius:50%;background:#D40612;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tag{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:999px;background:#044381;color:#FBF6EE;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 170px,rgba(255,255,255,.85) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50px 150px,rgba(255,255,255,.9) 50%,transparent 51%);background-size:200px 200px;animation:snow 14s linear infinite;opacity:.75}
+@keyframes snow{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,30px 200px}}
+@media (prefers-reduced-motion:reduce){.snow{animation:none}}
+
+/* minőség */
+.quality{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(48px,5vw,72px)}
+.quality h2{margin:8px 0 0;font-size:clamp(32px,3.4vw,46px);line-height:1.1;font-weight:700;max-width:760px}
+.qgrid{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.qcard{background:#FBF6EE;border:1px solid #DCCBB0;border-radius:12px;padding:24px}
+.qcard h3{margin:10px 0 8px;font-size:22px;font-weight:700}
+.qcard p{margin:0;font-size:16px;line-height:1.55;color:#3E4A6B}
+.qcard.keep{background:#044381;border-color:#044381;color:#FBF6EE}
+.qcard.keep p{color:#E8D9C2}
+.qicon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F4ECDF;border:1.5px solid #93711F}
+.qcard.keep .qicon{background:#FBF6EE}
+
+/* termékek */
+.products{background:#FBF6EE;border-top:1px solid #DCCBB0;border-bottom:1px solid #DCCBB0}
+.products .wrap{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);display:flex;flex-direction:column;gap:28px}
+.products h2{margin:8px 0 0;font-size:clamp(32px,3.4vw,44px);line-height:1.1;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#FBF6EE;color:#044381;border:1px solid #B89F73}
+.chips button[aria-pressed="true"]{background:#044381;color:#FBF6EE;border-color:#044381}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-@media (max-width:900px){.nav-links{display:none !important}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.chips{flex-wrap:nowrap !important;overflow-x:auto;margin-right:-24px;padding-right:24px;padding-bottom:4px}.chips button{flex:0 0 auto;white-space:nowrap}}
-</style>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-.wf-notes{position:fixed;right:16px;bottom:16px;z-index:50;font-family:Inter,Barlow,system-ui,sans-serif;max-width:min(380px,calc(100vw - 32px))}
+.pcard{display:flex;flex-direction:column;overflow:hidden;border:1px solid #DCCBB0;border-radius:10px;background:#FBF6EE;color:#044381;text-decoration:none}
+.pimg{position:relative;aspect-ratio:4/5;overflow:hidden}
+.pimg img{position:absolute;left:10%;top:8%;width:80%;height:84%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(4,67,129,.22))}
+.fat{position:absolute;right:10px;bottom:10px;width:62px;height:62px;border-radius:50%;border:1.5px solid #93711F;background:#FBF6EE;box-shadow:inset 0 0 0 3px #FBF6EE,inset 0 0 0 4px #93711F;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.fat span:first-child{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#6B5216}
+.fat span:last-child{margin-top:3px;font-family:Bitter,Georgia,serif;font-size:15px;font-weight:700;color:#044381}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.pcat{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B5216}
+.pbody h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.psub{font-size:14px;color:#3E4A6B}
+.empty{grid-column:1/-1;padding:32px;text-align:center;border:1px dashed #B89F73;border-radius:10px;color:#3E4A6B}
+
+/* rólunk */
+.about{background:#044381;color:#FBF6EE}
+.about .wrap{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:56px}
+.about-txt{flex:1.1 1 460px;min-width:0}
+.about h2{margin:10px 0 0;font-size:clamp(36px,4vw,52px);line-height:1.08;font-weight:700}
+.about p{margin:18px 0 0;max-width:580px;font-size:18px;line-height:1.6}
+.stats{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.stats div{border-top:1px solid rgba(251,246,238,.4);padding-top:14px}
+.stats dt{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:38px;font-weight:700;line-height:1}
+.stats dd{margin:6px 0 0;font-size:14px;color:#E8D9C2}
+.about-photo{flex:1 1 400px;min-width:0}
+.ph{aspect-ratio:4/5;border:2px dashed #E8D9C2;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(251,246,238,.06) 0 14px,transparent 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;color:#E8D9C2}
+.ph strong{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#FBF6EE}
+.ph span{font-size:15px;line-height:1.5;max-width:300px}
+
+/* kapcsolat */
+.contact .wrap{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);display:flex;flex-wrap:wrap;gap:40px}
+.contact h2{margin:8px 0 16px;font-size:clamp(32px,3.4vw,44px);line-height:1.1;font-weight:700}
+
+footer{background:#044381;color:#FBF6EE}
+footer a{color:#FBF6EE}
+
+@media (max-width:900px){
+ .nav-links{display:none}
+ .qgrid{grid-template-columns:1fr}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;padding-bottom:4px}
+ .chips button{flex:0 0 auto;white-space:nowrap}
+ .hero-in{gap:36px}
+ .lead{font-size:18px}
+ .xbar{font-size:13px}
+}
+
+/* jegyzetek */
+.wf-notes{position:fixed;right:16px;bottom:16px;z-index:50;font-family:Inter,Barlow,system-ui,sans-serif;max-width:min(400px,calc(100vw - 32px))}
 .wf-notes summary{list-style:none;cursor:pointer;margin-left:auto;width:max-content;padding:12px 18px;min-height:44px;background:#FFE45C;color:#1C1C1A;border:1px solid #1C1C1A;border-radius:999px;font-size:14px;font-weight:600}
 .wf-notes summary::-webkit-details-marker{display:none}
 .wf-panel{margin-bottom:10px;padding:18px;background:#FFFFFF;color:#1C1C1A;border:1px solid #1C1C1A;border-radius:10px;max-height:70vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.wf-panel li{margin:0 0 14px}.wf-panel strong{display:block;font-size:13px;margin-bottom:2px}.wf-panel li span{font-size:13px;line-height:1.5;color:#3F3F3C}
 .wf-notes[open]{display:flex;flex-direction:column-reverse}
+.new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#D40612;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;vertical-align:1px}
 </style>
 </head>
 <body>
-<div style="min-height: 100vh; background-color: #F4ECDF; color: #044381; font-family: Barlow, system-ui, sans-serif">
 
-<header style="background-color: #FBF6EE; border-bottom: 1px solid #DCCBB0">
-<div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<img src="../tolle_logo.png" alt="Tolle" style="height: 52px; width: auto; display: block">
-<nav style="display: flex; align-items: center; gap: 8px">
-<div class="nav-links" style="display: flex; align-items: center; gap: 4px">
-<a href="#termekek" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; color: #044381; text-decoration: none">Termékek</a>
-<a href="#rolunk" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; color: #044381; text-decoration: none">Rólunk</a>
-<a href="#kapcsolat" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; color: #044381; text-decoration: none">Kapcsolat</a>
-<div role="group" aria-label="Nyelv" style="display: flex; margin: 0 12px 0 8px; padding: 2px; border: 1px solid #DCCBB0; border-radius: 999px; font-size: 12px; font-weight: 600">
-<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background-color: #044381; color: #FBF6EE; font: inherit">HU</button>
-<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background-color: transparent; color: #044381; font: inherit">EN</button>
-<button type="button" style="min-height: 32px; padding: 0 10px; border: 0; border-radius: 999px; background-color: transparent; color: #044381; font: inherit">RO</button>
+<!-- Karácsonyi elemek: .xmas-only (január elején törölhetők) -->
+<div class="xbar xmas-only" role="note">
+ <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
+ <span data-t="xbar">Kellemes ünnepeket kíván a Tolle!</span>
+ <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
 </div>
-</div>
-<a href="#feliratkozas" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 6px; background-color: #044381; color: #FBF6EE; font-weight: 600; text-decoration: none">Feliratkozom</a>
-</nav>
-</div>
+
+<header>
+ <div class="wrap hdr">
+  <img src="../tolle_logo.png" alt="Tolle" style="height:52px;width:auto;display:block">
+  <nav aria-label="Fő menü">
+   <div class="nav-links">
+    <a href="#termekek" data-t="navProducts">Termékek</a>
+    <a href="#rolunk" data-t="navAbout">Rólunk</a>
+    <a href="#kapcsolat" data-t="navContact">Kapcsolat</a>
+   </div>
+   <div class="lang" role="group" aria-label="Nyelv / Language / Limbă">
+    <button type="button" data-lang="hu" aria-pressed="true">HU</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+   </div>
+  </nav>
+ </div>
 </header>
 
-<section id="feliratkozas" class="pin" style="background-color: #F4ECDF; border-bottom: 1px solid #DCCBB0">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px clamp(64px, 7vw, 104px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1 1 440px; min-width: 0">
-<p class="eyebrow" style="margin: 0">A tolle.hu hamarosan megújul</p>
-<h1 style="margin: 16px 0 0; font-size: clamp(40px, 5vw, 68px); line-height: 1.05; font-weight: 700; color: #044381">Hamarosan kibonthatod.</h1>
-<p style="margin: 20px 0 0; max-width: 520px; font-size: 20px; line-height: 1.55; color: #044381">Új dobozban érkeznek a Tolle tejek és sajtok. Iratkozz fel, és elsőként szólunk, amikor megérkeznek a boltokba.</p>
-<form onsubmit="return false" style="margin-top: 28px; max-width: 540px; padding: 24px; background-color: #FBF6EE; border: 1px solid #DCCBB0; border-radius: 12px; display: flex; flex-direction: column; gap: 12px">
-<label for="email2" style="font-size: 15px; font-weight: 600">E-mail-cím</label>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<input id="email2" type="email" placeholder="nev@pelda.hu" style="flex: 1 1 220px; min-width: 0; height: 52px; padding: 0 16px; border: 1px solid #B89F73; border-radius: 6px; background-color: #FFFDF9; color: #044381; font: inherit; font-size: 16px; box-sizing: border-box">
-<button type="button" style="flex: 0 0 auto; height: 52px; padding: 0 26px; border: 0; border-radius: 6px; background-color: #044381; color: #FBF6EE; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Feliratkozom</button>
-</div>
-<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #3E4A6B">
-<input type="checkbox" style="width: 20px; height: 20px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #044381">
-<span>Hozzájárulok, hogy a TOLNATEJ Zrt. hírlevelet és marketingcélú e-maileket küldjön. Az <a href="#">adatkezelési tájékoztatót</a> elolvastam.</span>
-</label>
-</form>
-</div>
-<div style="flex: 1 1 480px; min-width: 0">
-<div style="position: relative; aspect-ratio: 16 / 9; border: 2px solid #93711F; border-radius: 16px; overflow: hidden; background-color: #E8D9C2; box-shadow: 0 24px 48px -24px rgba(4, 67, 129, 0.45)">
-<img src="../../assets/kepek/k01.jpg" alt="Tolle ESL tej az új dobozban, reggeli konyhapulton" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 62%">
-<span style="position: absolute; right: 14px; top: 14px; padding: 4px 10px; border-radius: 999px; background-color: rgba(4, 67, 129, 0.85); color: #FBF6EE; font-size: 12px; font-weight: 600">AI-val készült kép</span>
-<button type="button" aria-label="Teaser lejátszása" style="position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; margin: -40px 0 0 -40px; border: 3px solid #FBF6EE; border-radius: 50%; background-color: #D40612; display: flex; align-items: center; justify-content: center; cursor: pointer">
-<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"></path></svg>
-</button>
-<span style="position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 999px; background-color: #044381; color: #FBF6EE; font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase">Teaser · 15 mp</span>
-</div>
-</div>
-</div>
+<main>
+<section class="hero pin" aria-labelledby="h1">
+ <div class="wrap hero-in">
+  <div class="hero-txt">
+   <p class="eyebrow" data-t="eyebrow">Megújul a Tolle</p>
+   <h1 id="h1" data-t="h1">Hamarosan kibonthatod.</h1>
+   <p class="lead" data-t="lead">Új csomagolásban érkeznek a Tolle termékek. <strong>A külső megújul, a megszokott Tolle minőség változatlan marad.</strong></p>
+   <div class="oldsite">
+    <p data-t="oldsite">Amíg elkészül az új honlapunk, bátran látogasd meg a régit. Ott találod a részletes termékadatokat és a kereskedelmi partnereknek szóló logisztikai információkat is.</p>
+    <a class="btn btn-ghost" href="https://archiv.tolle.hu" data-href-note="archív cím egyeztetendő"><span data-t="oldsiteBtn">Tovább a régi honlapra</span>
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+   </div>
+  </div>
+  <div class="hero-media">
+   <div class="teaser">
+    <img src="../../assets/kepek/xmas_packshot.jpg" alt="Az új Tolle tejek és trappisták karácsonyi konyhában" data-t-alt="teaserAlt">
+    <div class="snow xmas-only" aria-hidden="true"></div>
+    <button type="button" class="play" aria-label="Teaser lejátszása" data-t-aria="play">
+     <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg>
+    </button>
+    <span class="tag" data-t="tag">Karácsonyi teaser · 15 mp</span>
+   </div>
+  </div>
+ </div>
 </section>
 
-<div class="ribbon" style="max-width: 720px; margin: -1px auto 0; padding: 10px 40px; background-color: #D40612; color: #FBF6EE; text-align: center; font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase">Hamarosan új dobozban a boltok polcain</div>
+<div class="ribbon" style="max-width:720px;margin:-1px auto 0;padding:10px 40px;background:#D40612;color:#FBF6EE;text-align:center;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase" data-t="ribbon">Új doboz. A jól megszokott Tolle minőség.</div>
 
-<section id="termekek" style="background-color: #FBF6EE; border-top: 1px solid #DCCBB0; border-bottom: 1px solid #DCCBB0; margin-top: 48px">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<div>
-<p class="eyebrow" style="margin: 0">Kínálat</p>
-<h2 style="margin: 8px 0 0; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; font-weight: 700">Termékeink</h2>
-</div>
-<div class="chips" style="display: flex; flex-wrap: wrap; gap: 8px">
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #044381; color: #FBF6EE; border: 1px solid #044381">Összes</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Új termékek</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Tej és kakaó</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">UHT termékek</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Sajtok</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Tejföl, kefir és joghurt</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Túró és túródesszert</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Ömlesztett sajtkrémek, cikkelyes sajtok</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Vaj, vajkrémek</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Laktózmentes</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Tolle fitt</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Tolle gasztro</button>
-
-<button type="button" style="min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background-color: #FBF6EE; color: #044381; border: 1px solid #B89F73">Porított termékek</button>
-
-</div>
-<div class="pgrid">
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #F6DEDB">
-<img src="../../assets/termek/esl28.webp" alt="Tolle ESL tej 2,8%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">2,8%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Tej és kakaó</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle ESL tej 2,8%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #DCE8F2">
-<img src="../../assets/termek/uht15.webp" alt="Tolle UHT tej 1,5%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">1,5%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">UHT termékek</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle UHT tej 1,5%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #EFE4D2">
-<img src="../../assets/termek/tnatur.webp" alt="Tolle Trappista" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Sajtok</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Trappista</h3>
-<span style="font-size: 14px; color: #3E4A6B">Zsíros, félkemény sajt</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #F6DEDB">
-<img src="../../assets/termek/mini300.webp" alt="Tolle Mini Trappista" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Sajtok</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Mini Trappista</h3>
-<span style="font-size: 14px; color: #3E4A6B">300 g</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #DCE8F2">
-<img src="../../assets/termek/esl15.webp" alt="Tolle ESL tej 1,5%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">1,5%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Tej és kakaó</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle ESL tej 1,5%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #F6DEDB">
-<img src="../../assets/termek/uht28.webp" alt="Tolle UHT tej 2,8%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">2,8%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">UHT termékek</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle UHT tej 2,8%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #EFE4D2">
-<img src="../../assets/termek/tfust.webp" alt="Tolle Trappista füst ízű" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Sajtok</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Trappista füst ízű</h3>
-<span style="font-size: 14px; color: #3E4A6B">Zsíros, félkemény sajt</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #DCE8F2">
-<img src="../../assets/termek/tlight.webp" alt="Tolle Trappista light" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Sajtok</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Trappista light</h3>
-<span style="font-size: 14px; color: #3E4A6B">Zsírszegény, félkemény sajt</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #EFE4D2">
-<img src="../../assets/termek/esl35.webp" alt="Tolle ESL tej 3,5%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">3,5%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Tej és kakaó</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle ESL tej 3,5%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #EFE4D2">
-<img src="../../assets/termek/uht35.webp" alt="Tolle UHT tej 3,5%" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-<div style="position: absolute; right: 10px; bottom: 10px; width: 62px; height: 62px; border-radius: 50%; border: 1.5px solid #93711F; background-color: #FBF6EE; box-shadow: inset 0 0 0 3px #FBF6EE, inset 0 0 0 4px #93711F; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.1em; color: #6B5216">ZSÍR</span>
-<span style="margin-top: 3px; font-family: Bitter, Georgia, serif; font-size: 15px; font-weight: 700; color: #044381">3,5%</span>
-</div>
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">UHT termékek</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle UHT tej 3,5%</h3>
-<span style="font-size: 14px; color: #3E4A6B">1 liter</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #F6DEDB">
-<img src="../../assets/termek/tlm.webp" alt="Tolle Trappista laktózmentes" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Laktózmentes</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Trappista laktózmentes</h3>
-<span style="font-size: 14px; color: #3E4A6B">Zsíros, félkemény sajt</span>
-</div>
-</a>
-
-<a href="#termekek" style="display: flex; flex-direction: column; overflow: hidden; border: 1px solid #DCCBB0; border-radius: 10px; background-color: #FBF6EE; color: #044381; text-decoration: none">
-<div class="pin-s" style="position: relative; aspect-ratio: 4 / 5; overflow: hidden; background-color: #DCE8F2">
-<img src="../../assets/termek/mini600.webp" alt="Tolle Mini Trappista" style="position: absolute; left: 10%; top: 8%; width: 80%; height: 84%; object-fit: contain; filter: drop-shadow(0 16px 18px rgba(4, 67, 129, 0.22))">
-
-</div>
-<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6B5216">Sajtok</span>
-<h3 style="margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700">Tolle Mini Trappista</h3>
-<span style="font-size: 14px; color: #3E4A6B">600 g</span>
-</div>
-</a>
-
-</div>
-<a href="#termekek" style="align-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 26px; border: 1px solid #044381; border-radius: 6px; color: #044381; font-weight: 600; text-decoration: none">Teljes kínálat
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
+<section class="quality wrap" aria-labelledby="hq">
+ <p class="eyebrow" data-t="qEyebrow">Ami változik, és ami nem</p>
+ <h2 id="hq" data-t="qTitle">A doboz új. A minőség a megszokott.</h2>
+ <div class="qgrid">
+  <div class="qcard">
+   <div class="qicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#044381" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l3-4h4l3 4v14H7z"/><path d="M7 7h10"/></svg></div>
+   <h3 data-t="q1t">Ami új</h3>
+   <p data-t="q1p">Friss, modern csomagolás a Tolle termékeken, hogy a polcon is könnyebb legyen ránk találni.</p>
+  </div>
+  <div class="qcard keep">
+   <div class="qicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#044381" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+   <h3 data-t="q2t">Ami marad</h3>
+   <p data-t="q2p">A megszokott Tolle minőség. Ugyanaz a szekszárdi üzem, ugyanazok a szigorú minőségi és higiéniai előírások.</p>
+  </div>
+  <div class="qcard">
+   <div class="qicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#044381" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6"/></svg></div>
+   <h3 data-t="q3t">Hol találod?</h3>
+   <p data-t="q3p">Ugyanott, ahol eddig: a megszokott boltok polcain, csak már az új dobozban.</p>
+  </div>
+ </div>
 </section>
 
-<section id="rolunk" style="background-color: #044381; color: #FBF6EE">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 7vw, 104px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
-<div style="flex: 1.1 1 440px; min-width: 0">
-<p class="eyebrow" style="margin: 0; color: #E8D9C2">Rólunk</p>
-<h2 style="margin: 10px 0 0; font-size: clamp(36px, 4vw, 52px); line-height: 1.08; font-weight: 700">Szekszárd, minden reggel</h2>
-<p style="margin: 20px 0 0; max-width: 540px; font-size: 18px; line-height: 1.6">A tej minden reggel Szekszárdra, a Keselyűsi útra érkezik. Itt vesszük át, itt készítjük el, és a nevünket adjuk hozzá.</p>
-<dl style="margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
-<div style="border-top: 1px solid rgba(251, 246, 238, 0.4); padding-top: 14px"><dd style="margin: 0; font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 40px; font-weight: 700; line-height: 1">Szekszárd</dd><dd style="margin: 6px 0 0; font-size: 14px">Keselyűsi út 26.</dd></div>
-<div style="border-top: 1px solid rgba(251, 246, 238, 0.4); padding-top: 14px"><dd style="margin: 0; font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 40px; font-weight: 700; line-height: 1">100%</dd><dd style="margin: 6px 0 0; font-size: 14px">magyar tulajdon</dd></div>
-</dl>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; position: relative">
-<img src="../../assets/kepek/k04.jpg" alt="Tolle trappista az új dobozban, vágódeszkán" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 14px; border: 2px solid #93711F">
-<span style="position: absolute; left: 14px; bottom: 14px; padding: 4px 10px; border-radius: 999px; background-color: rgba(4, 67, 129, 0.85); color: #FBF6EE; font-size: 12px; font-weight: 600">AI-val készült kép</span>
-</div>
-</div>
+<section id="termekek" class="products" aria-labelledby="hp">
+ <div class="wrap">
+  <div>
+   <p class="eyebrow" data-t="pEyebrow">Kínálat</p>
+   <h2 id="hp" data-t="pTitle">Termékeink</h2>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Kategóriák"></div>
+  <div class="pgrid" id="pgrid"></div>
+ </div>
 </section>
 
-<section id="kapcsolat" class="pin" style="background-color: #F4ECDF">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6vw, 88px) 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px">
-<div style="flex: 1 1 260px; min-width: 0">
-<p class="eyebrow" style="margin: 0">Elérhetőség</p>
-<h2 style="margin: 8px 0 16px; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; font-weight: 700">Kapcsolat</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.65">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26.<br>Postacím: Pf. 9.</p>
-</div>
-<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; font-size: 17px">
-<div><div class="eyebrow" style="font-size: 13px">Telefon</div><a href="tel:+3674528240" style="font-weight: 600">74/528-240</a></div>
-<div><div class="eyebrow" style="font-size: 13px">E-mail</div><a href="mailto:info@tolnatej.hu" style="font-weight: 600">info@tolnatej.hu</a></div>
-</div>
-<div style="flex: 1 1 340px; min-width: 0; padding: 24px; border: 2px solid #D40612; border-radius: 12px; background-color: #F6DEDB; display: flex; flex-direction: column; gap: 8px">
-<span style="align-self: flex-start; padding: 3px 10px; border: 1px dashed #A8050E; border-radius: 999px; font-family: 'Barlow Condensed', Barlow, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #A8050E">OPCIONÁLIS</span>
-<h3 style="margin: 4px 0 0; font-size: 24px; font-weight: 700">Kereskedelmi partnereinknek</h3>
-<p style="margin: 0; font-family: Bitter, Georgia, serif; font-size: 18px; font-weight: 600; color: #A8050E">Megújult külső. A megszokott minőség.</p>
-<p style="margin: 0; font-size: 15px; line-height: 1.5">Logisztikai adatok a termékekhez.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px">
-<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 6px; background-color: #D40612; color: #FBF6EE; font-weight: 600; text-decoration: none">Letöltés (PDF)</a>
-<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 6px; border: 1px solid #A8050E; color: #A8050E; font-weight: 600; text-decoration: none">Letöltés (XLSX)</a>
-</div>
-</div>
-</div>
+<section id="rolunk" class="about" aria-labelledby="ha">
+ <div class="wrap">
+  <div class="about-txt">
+   <p class="eyebrow" style="color:#E8D9C2" data-t="aEyebrow">Rólunk</p>
+   <h2 id="ha" data-t="aTitle">Szekszárdról, 1955 óta</h2>
+   <p data-t="a1">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. Cégünk elődje 1955-ben alakult. Ma Magyarország legnagyobb félkeménysajt-gyártója vagyunk, és az ország kevés 100%-ban magyar tulajdonú tejfeldolgozójának egyike.</p>
+   <p data-t="a2">A Tolle név 2001 óta szerepel a termékeinken. Elsőként hoztuk a piacra a szeletelt ömlesztett sajtot, később érkezett az ESL tej és kakaó, a Light és a laktózmentes termékek és a Mini trappista.</p>
+   <p data-t="a3">Amiben nem engedünk: jó alapanyag, szigorú minőség- és higiéniai ellenőrzés, IFS Food szerinti gyártás. Ezért marad a minőség akkor is, amikor a doboz megújul.</p>
+   <dl class="stats">
+    <div><dt>1955</dt><dd data-t="s1">elődünk alapítása</dd></div>
+    <div><dt data-t="s2v">~250 M liter</dt><dd data-t="s2">feldolgozott tej évente</dd></div>
+    <div><dt>100%</dt><dd data-t="s3">magyar tulajdon</dd></div>
+    <div><dt>IFS Food</dt><dd data-t="s4">szerinti gyártás</dd></div>
+   </dl>
+  </div>
+  <div class="about-photo">
+   <div class="ph">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FBF6EE" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>
+    <strong>Valós üzemi fotó</strong>
+    <span>A Tolnatejtől kérjük, pl. sajtüzem, gyártósor vagy a szekszárdi telephely. Ide nem AI-kép kerül.</span>
+   </div>
+  </div>
+ </div>
 </section>
 
-<footer style="background-color: #044381; color: #FBF6EE">
-<div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 32px; box-sizing: border-box">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding-bottom: 36px; border-bottom: 1px solid rgba(251, 246, 238, 0.25)">
-<img src="../tolle_logo.png" alt="Tolle" style="height: 64px; width: auto; display: block">
-<p style="margin: 0; font-family: Bitter, Georgia, serif; font-size: clamp(28px, 3vw, 44px); font-weight: 700; line-height: 1.15">Tolle, a világ finomabb tőle.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-top: 32px; font-size: 15px; line-height: 1.7">
-<p style="margin: 0">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26. · Pf. 9.<br>Tel.: <a href="tel:+3674528240" style="color: #FBF6EE">74/528-240</a> · <a href="mailto:info@tolnatej.hu" style="color: #FBF6EE">info@tolnatej.hu</a></p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-content: flex-start; max-width: 560px">
-<a href="#" style="color: #FBF6EE">Jognyilatkozat</a><a href="#" style="color: #FBF6EE">Cégadatok</a><a href="#" style="color: #FBF6EE">Adatkezelési tájékoztató</a><a href="#" style="color: #FBF6EE">Süti-beállítások</a><span>HU · EN · RO</span>
-</div>
-</div>
-<p style="margin: 32px 0 0; padding-top: 20px; border-top: 1px solid rgba(251, 246, 238, 0.25); font-size: 14px">© 2026 TOLNATEJ Zrt. · Szekszárd</p>
-</div>
+<section id="kapcsolat" class="contact pin" aria-labelledby="hc">
+ <div class="wrap">
+  <div style="flex:1 1 300px;min-width:0">
+   <p class="eyebrow" data-t="cEyebrow">Elérhetőség</p>
+   <h2 id="hc" data-t="cTitle">Kapcsolat</h2>
+   <p style="margin:0;font-size:17px;line-height:1.65">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26.<br><span data-t="cPost">Postacím: Pf. 9.</span></p>
+  </div>
+  <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;font-size:17px">
+   <div><div class="eyebrow" style="font-size:13px" data-t="cPhone">Telefon</div><a href="tel:+3674528240" style="font-weight:600">74/528-240</a></div>
+   <div><div class="eyebrow" style="font-size:13px">E-mail</div><a href="mailto:info@tolnatej.hu" style="font-weight:600">info@tolnatej.hu</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap" style="padding-top:56px;padding-bottom:32px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-bottom:36px;border-bottom:1px solid rgba(251,246,238,.25)">
+   <img src="../tolle_logo.png" alt="Tolle" style="height:64px;width:auto;display:block">
+   <p style="margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.15">Tolle, a világ finomabb tőle.</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
+   <p style="margin:0">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26. · Pf. 9.<br>Tel.: <a href="tel:+3674528240">74/528-240</a> · <a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></p>
+   <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-content:flex-start;max-width:600px">
+    <a href="https://archiv.tolle.hu" data-t="fOld">Régi honlap</a><a href="#" data-t="fLegal">Jognyilatkozat</a><a href="#" data-t="fCompany">Cégadatok</a><a href="#" data-t="fPrivacy">Adatkezelési tájékoztató</a><a href="#" data-t="fCookie">Süti-beállítások</a>
+   </div>
+  </div>
+  <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(251,246,238,.25);font-size:14px">© 2026 TOLNATEJ Zrt. · Szekszárd</p>
+ </div>
 </footer>
-
-</div>
 
 <details class="wf-notes">
 <summary>Jegyzetek</summary>
-<div class="wf-panel"><ol style="margin:0;padding:0;list-style:none"><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">1. Hero + feliratkozás</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">A fő cél az e-mail-gyűjtés, ezért a feliratkozás az első képernyőn van. Jobb oldalon a 15 mp-es teaser (HU/EN/RO nyelvhez igazítva), némítva, automatikusan indul.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">2. E-mail-gyűjtés</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">E-mail-cím + kötelező hozzájárulás (nem lehet előre bepipálva), double opt-in ajánlott. A lista a hírlevélküldő rendszerbe megy: [rendszer – egyeztetendő]. Az adatkezelési tájékoztató linkje kötelező.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">3. Termékek</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Minden termék kikerül, a mostani 11 kategória szerinti szűrővel. Kártyára kattintva egyszerű adatlap felugró ablakban: leírás, kiszerelés, összetevők, tápérték.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">4. Kimarad</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Képzések, Tejinárium, Karrier, Pályázatok. A régi URL-ek 301-es átirányítással a főoldalra mutassanak. Kérdés: ha van futó EU-s támogatású projekt, a pályázati infó legalább lábléc-linkként maradjon.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">5. Kérdés az ügyfélnek</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Kell-e a viszonteladói logisztikai adatlap letöltése (PDF/XLSX)? Ha nem, a blokk törölhető.</span></li><li style="margin:0 0 14px"><strong style="display:block;font-size:13px;margin-bottom:2px">6. Lábléc + jogi</strong><span style="font-size:13px;line-height:1.5;color:#3F3F3C">Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező). EN és RO változat ugyanezzel a szerkezettel.</span></li></ol>
+<div class="wf-panel">
+<p style="margin:0 0 14px;font-size:12px;color:#5E5E5A">2026.12.17. – az ügyfél visszajelzései átvezetve (<span class="new">ÚJ</span> = változott)</p>
+<ol style="margin:0;padding:0;list-style:none">
+<li><strong>1. Karácsonyi megjelenés <span class="new">ÚJ</span></strong><span>Piros ünnepi sáv, karácsonyi packshot, finom hóesés a teaseren (mozgáscsökkentés-beállításnál áll). Minden karácsonyi elem .xmas-only osztályú, január elején egy sorral kikapcsolható, a szöveg marad.</span></li>
+<li><strong>2. Teaser <span class="new">ÚJ</span></strong><span>Poszterkép a karácsonyi film utolsó kockája (packshot). 15 mp, nyelvenként külön fájl (HU/EN/RO), kattintásra hanggal indul.</span></li>
+<li><strong>3. Hírlevél kikerült <span class="new">ÚJ</span></strong><span>Nincs e-mail-gyűjtés és feliratkozás-gomb. Nincs hozzájárulási checkbox sem.</span></li>
+<li><strong>4. Régi honlap linkje <span class="new">ÚJ</span></strong><span>A bevezető szöveg alatt és a láblécben. A logisztikai adatok ott maradnak, ezen az oldalon nincs logisztikai tábla. A régi oldal archív címe egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv), az IT-t Réka viszi.</span></li>
+<li><strong>5. Minőség-üzenet <span class="new">ÚJ</span></strong><span>A bevezetőben, a piros szalagon és egy külön „Ami új / Ami marad” blokkban. A csomagolás-szöveg minden Tolle termékre szól, nem csak tejre és sajtra.</span></li>
+<li><strong>6. Termékek</strong><span>Minden termék kikerül, a mostani kategóriák szerinti szűrővel (a demóban működik). Kártyára kattintva egyszerű adatlap: leírás, kiszerelés, összetevők, tápérték.</span></li>
+<li><strong>7. Rólunk <span class="new">ÚJ</span></strong><span>Bővítve cégtörténettel és értékekkel; az adatok a mostani tolle.hu Cégtörténet és Márka oldaláról vannak (1955, ~250 M liter/év, IFS Food, 2001). Tolnatej ellenőrizze. Valós üzemi fotót kérünk.</span></li>
+<li><strong>8. Nyelvek <span class="new">ÚJ</span></strong><span>HU / EN / RO kapcsoló működik (?lang=en, ?lang=ro is). A román szöveget anyanyelvi lektor nézze át. A szlogen minden nyelven magyarul marad – egyeztetendő.</span></li>
+<li><strong>9. Kimarad</strong><span>Képzések, Tejinárium, Karrier, Pályázatok. A régi URL-ek 301-gyel az archív oldal megfelelő aloldalára mutassanak. Ha van futó EU-s pályázat, a kötelező infó legalább lábléc-linkként maradjon.</span></li>
+<li><strong>10. Lábléc + jogi</strong><span>Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező).</span></li>
+</ol>
 <p style="margin:4px 0 0;font-size:12px;color:#5E5E5A">Átmeneti oldal, max. 1 hónapig. DOUPLA, 2026. december</p></div>
 </details>
+
+<script>
+(function(){
+var T={
+ en:{
+  xbar:"Happy holidays from Tolle!",navProducts:"Products",navAbout:"About us",navContact:"Contact",
+  eyebrow:"Tolle has a new look",h1:"Coming soon. Ready to unwrap.",
+  lead:"Tolle products are arriving in new packaging. <strong>The look is new; the Tolle quality you know stays exactly the same.</strong>",
+  oldsite:"Until our new website is ready, feel free to visit the old one. You'll find detailed product information there, as well as logistics information for our trade partners.",
+  oldsiteBtn:"Go to the old website",teaserAlt:"The new Tolle milks and Trappista cheeses in a Christmas kitchen",play:"Play teaser",tag:"Christmas teaser · 15 sec",
+  ribbon:"New box. The Tolle quality you know.",
+  qEyebrow:"What changes, and what doesn't",qTitle:"The box is new. The quality is the one you know.",
+  q1t:"What's new",q1p:"Fresh, modern packaging on Tolle products, so we're easier to spot on the shelf.",
+  q2t:"What stays",q2p:"The Tolle quality you know. The same plant in Szekszárd, the same strict quality and hygiene standards.",
+  q3t:"Where to find us",q3p:"Same place as always: on the shelves of the shops you know, just in the new box.",
+  pEyebrow:"Range",pTitle:"Our products",
+  aEyebrow:"About us",aTitle:"From Szekszárd, since 1955",
+  a1:"Tolle products are made by TOLNATEJ Zrt. in Szekszárd, Hungary. Our predecessor company was founded in 1955. Today we are Hungary's largest producer of semi-hard cheese, and one of the few dairy processors in the country that is 100% Hungarian-owned.",
+  a2:"The Tolle name has been on our products since 2001. We were the first to bring sliced processed cheese to the market, followed by ESL milk and cocoa, our Light and lactose-free products, and Mini Trappista.",
+  a3:"What we never compromise on: good raw materials, strict quality and hygiene controls, and production to the IFS Food standard. That's why the quality stays the same when the box changes.",
+  s1:"our predecessor founded",s2v:"~250 M litres",s2:"of milk processed each year",s3:"Hungarian-owned",s4:"certified production",
+  cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
+  fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
+  fat:"FAT",empty:"New products are coming soon in this category."
+ },
+ ro:{
+  xbar:"Sărbători fericite de la Tolle!",navProducts:"Produse",navAbout:"Despre noi",navContact:"Contact",
+  eyebrow:"Tolle se înnoiește",h1:"În curând, gata de despachetat.",
+  lead:"Produsele Tolle sosesc într-un ambalaj nou. <strong>Aspectul se schimbă, calitatea Tolle pe care o cunoști rămâne neschimbată.</strong>",
+  oldsite:"Până când noul nostru site este gata, te invităm să vizitezi site-ul vechi. Acolo găsești informații detaliate despre produse, precum și informațiile logistice pentru partenerii comerciali.",
+  oldsiteBtn:"Mergi la site-ul vechi",teaserAlt:"Noile produse Tolle, lapte și brânză Trappista, într-o bucătărie de Crăciun",play:"Pornește teaserul",tag:"Teaser de Crăciun · 15 sec",
+  ribbon:"Ambalaj nou. Aceeași calitate Tolle.",
+  qEyebrow:"Ce se schimbă și ce rămâne",qTitle:"Ambalajul e nou. Calitatea e cea cunoscută.",
+  q1t:"Ce e nou",q1p:"Un ambalaj nou și modern pentru produsele Tolle, ca să ne găsești mai ușor pe raft.",
+  q2t:"Ce rămâne",q2p:"Calitatea Tolle pe care o cunoști. Aceeași fabrică din Szekszárd, aceleași standarde stricte de calitate și igienă.",
+  q3t:"Unde ne găsești",q3p:"Tot acolo unde ne găseai și până acum: pe rafturile magazinelor obișnuite, doar în ambalajul nou.",
+  pEyebrow:"Gama",pTitle:"Produsele noastre",
+  aEyebrow:"Despre noi",aTitle:"Din Szekszárd, din 1955",
+  a1:"Produsele Tolle sunt realizate de TOLNATEJ Zrt. din Szekszárd, Ungaria. Compania predecesoare a fost înființată în 1955. Astăzi suntem cel mai mare producător de brânză semitare din Ungaria și una dintre puținele companii de procesare a laptelui din țară cu capital 100% maghiar.",
+  a2:"Numele Tolle apare pe produsele noastre din 2001. Am fost primii care au adus pe piață brânza topită feliată, iar apoi au urmat laptele și cacaua ESL, produsele Light și cele fără lactoză, precum și Mini Trappista.",
+  a3:"La ce nu renunțăm niciodată: materii prime bune, controale stricte de calitate și igienă, producție conform standardului IFS Food. De aceea calitatea rămâne aceeași și atunci când ambalajul se schimbă.",
+  s1:"înființarea predecesorului",s2v:"~250 mil. litri",s2:"de lapte procesat anual",s3:"capital maghiar",s4:"producție certificată",
+  cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
+  fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
+  fat:"GRĂSIME",empty:"În curând, produse noi în această categorie."
+ }
+};
+var HU={fat:"ZSÍR",empty:"Ebben a kategóriában hamarosan érkeznek a termékek."};
+var CATS=[
+ ["all","Összes","All","Toate"],["new","Új termékek","New products","Produse noi"],["milk","Tej és kakaó","Milk and cocoa","Lapte și cacao"],
+ ["uht","UHT termékek","UHT products","Produse UHT"],["cheese","Sajtok","Cheeses","Brânzeturi"],["sour","Tejföl, kefir és joghurt","Sour cream, kefir and yoghurt","Smântână, chefir și iaurt"],
+ ["curd","Túró és túródesszert","Cottage cheese and desserts","Brânză de vaci și deserturi"],["spread","Ömlesztett sajtkrémek, cikkelyes sajtok","Processed cheese spreads and wedges","Brânză topită tartinabilă și triunghiuri"],
+ ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt"],
+ ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro"],["powder","Porított termékek","Powdered products","Produse sub formă de pudră"]
+];
+var SUB={l1:["1 liter","1 litre","1 litru"],semi:["Zsíros, félkemény sajt","Full-fat semi-hard cheese","Brânză semitare grasă"],light:["Zsírszegény, félkemény sajt","Reduced-fat semi-hard cheese","Brânză semitare cu grăsime redusă"]};
+var P=[
+ {img:"esl28",cat:"milk",bg:"#F6DEDB",fat:"2,8",n:["Tolle ESL tej 2,8%","Tolle ESL milk 2.8%","Lapte Tolle ESL 2,8%"],s:SUB.l1},
+ {img:"uht15",cat:"uht",bg:"#DCE8F2",fat:"1,5",n:["Tolle UHT tej 1,5%","Tolle UHT milk 1.5%","Lapte Tolle UHT 1,5%"],s:SUB.l1},
+ {img:"tnatur",cat:"cheese",bg:"#EFE4D2",n:["Tolle Trappista","Tolle Trappista","Tolle Trappista"],s:SUB.semi},
+ {img:"mini300",cat:"cheese",bg:"#F6DEDB",n:["Tolle Mini Trappista","Tolle Mini Trappista","Tolle Mini Trappista"],s:["300 g","300 g","300 g"]},
+ {img:"esl15",cat:"milk",bg:"#DCE8F2",fat:"1,5",n:["Tolle ESL tej 1,5%","Tolle ESL milk 1.5%","Lapte Tolle ESL 1,5%"],s:SUB.l1},
+ {img:"uht28",cat:"uht",bg:"#F6DEDB",fat:"2,8",n:["Tolle UHT tej 2,8%","Tolle UHT milk 2.8%","Lapte Tolle UHT 2,8%"],s:SUB.l1},
+ {img:"tfust",cat:"cheese",bg:"#EFE4D2",n:["Tolle Trappista füst ízű","Tolle Trappista, smoke flavoured","Tolle Trappista cu aromă de fum"],s:SUB.semi},
+ {img:"tlight",cat:"cheese",bg:"#DCE8F2",n:["Tolle Trappista light","Tolle Trappista light","Tolle Trappista light"],s:SUB.light},
+ {img:"esl35",cat:"milk",bg:"#EFE4D2",fat:"3,5",n:["Tolle ESL tej 3,5%","Tolle ESL milk 3.5%","Lapte Tolle ESL 3,5%"],s:SUB.l1},
+ {img:"uht35",cat:"uht",bg:"#EFE4D2",fat:"3,5",n:["Tolle UHT tej 3,5%","Tolle UHT milk 3.5%","Lapte Tolle UHT 3,5%"],s:SUB.l1},
+ {img:"tlm",cat:"lf",bg:"#F6DEDB",n:["Tolle Trappista laktózmentes","Tolle Trappista, lactose-free","Tolle Trappista fără lactoză"],s:SUB.semi},
+ {img:"mini600",cat:"cheese",bg:"#DCE8F2",n:["Tolle Mini Trappista","Tolle Mini Trappista","Tolle Mini Trappista"],s:["600 g","600 g","600 g"]}
+];
+var LI={hu:0,en:1,ro:2}, lang="hu", cat="all";
+var huText={}, huAlt={}, huAria={};
+document.querySelectorAll("[data-t]").forEach(function(el){huText[el.dataset.t]=el.innerHTML});
+document.querySelectorAll("[data-t-alt]").forEach(function(el){huAlt[el.dataset.tAlt]=el.alt});
+document.querySelectorAll("[data-t-aria]").forEach(function(el){huAria[el.dataset.tAria]=el.getAttribute("aria-label")});
+function tr(k){return lang==="hu"?(huText[k]||huAlt[k]||huAria[k]||HU[k]):T[lang][k]}
+function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1+LI[lang]];return k}
+function renderChips(){
+ var h="";CATS.forEach(function(c){h+='<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1+LI[lang]]+'</button>'});
+ var box=document.getElementById("chips");box.innerHTML=h;
+ box.querySelectorAll("button").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;renderChips();renderProducts()}});
+}
+function renderProducts(){
+ var i=LI[lang],h="";
+ P.filter(function(p){return cat==="all"||p.cat===cat}).forEach(function(p){
+  var fat=p.fat?'<div class="fat"><span>'+tr("fat")+'</span><span>'+(lang==="en"?p.fat.replace(",","."):p.fat)+'%</span></div>':"";
+  h+='<a class="pcard" href="#termekek"><div class="pimg pin-s" style="background-color:'+p.bg+'"><img src="../../assets/termek/'+p.img+'.webp" alt="'+p.n[i]+'">'+fat+'</div><div class="pbody"><span class="pcat">'+catName(p.cat)+'</span><h3>'+p.n[i]+'</h3><span class="psub">'+p.s[i]+'</span></div></a>';
+ });
+ document.getElementById("pgrid").innerHTML=h||'<div class="empty">'+tr("empty")+'</div>';
+}
+function setLang(l){
+ if(!LI.hasOwnProperty(l))l="hu";lang=l;
+ document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(function(el){var v=tr(el.dataset.t);if(v!=null)el.innerHTML=v});
+ document.querySelectorAll("[data-t-alt]").forEach(function(el){el.alt=tr(el.dataset.tAlt)});
+ document.querySelectorAll("[data-t-aria]").forEach(function(el){el.setAttribute("aria-label",tr(el.dataset.tAria))});
+ document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+ renderChips();renderProducts();
+ try{var u=new URL(location.href);if(l==="hu")u.searchParams.delete("lang");else u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+setLang(q||"hu");
+})();
+</script>
 </body>
 </html>
