@@ -13,6 +13,8 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `wireframe/` – a tolle.hu átmeneti (max. 1 hónapos) oldalának wireframe-je: https://tolle.douplademo.com/wireframe/ (statikus HTML, noindex)
 - `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával, működő HU/EN/RO váltóval (?lang=en, ?lang=ro): https://tolle.douplademo.com/wireframe/design/ – 2026.12.17: ügyfél-visszajelzés átvezetve (hírlevél ki, karácsonyi teaser, régi honlap linkje, Rólunk bővítve)
 - `wireframe/design/jogi.html` – Cégadatok, Jognyilatkozat, Adatkezelési tájékoztató, Sütik (TERVEZET, jogi átnézés alatt)
+- `assets/termek/thumb/` (640 px-es, a rácsban ezek töltődnek) és `assets/termek/full/` (eredeti felbontás): 43 db 3D termékmakett WebP-ben (q85, átlátszóság marad), a 2026.12.17-i PNG-zipből
+- `wireframe/design/termekek.js` (43 termék: név HU/EN/RO, kategória, zsír%, 24 px-es előnézet) és `wireframe/design/lazyimg.js` (lazy loader: elmosott előnézet → kiélesedés, IntersectionObserver, max. 3 párhuzamos letöltés)
 - `wireframe/fonts/` – saját tárhelyről töltött betűtípusok (Barlow, Barlow Condensed, Bitter; Google Fonts nélkül)
 - `assets/kepek/xmas_packshot.jpg` – a karácsonyi film utolsó kockája (hero háttér); `assets/kepek/tolnatej_uzem.jpg` – a szekszárdi telephely légifotója a tolle.hu-ról (szekhaz.jpg), Topaz Standard (Low Resolution V2) hű nagyítással, 3:1 kivágás
 - `CNAME` – egyedi domain a GitHub Pages-hez
@@ -23,7 +25,7 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - Régi honlap: link a bevezetőben és a láblécben, nyelvenként (`/`, `/en/`, `/ro/`). Az archív cím egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv) – IT: Réka. A régi URL-ek 301-gyel az archív megfelelő aloldalára.
 - Videó: első látogatáskor 1,2 mp után egyszer magától felugrik (localStorage: tolle_vm_seen), utána a hero piros gombjával és a videóblokkal nyitható. Felugró ablakban nyílik (hero piros gomb + a „Nézd meg ünnepi videónkat!” blokk), nyelvenként külön YouTube-videó; az azonosítókat a `design/index.html` `YT` változójába kell írni. Az ablakban először a hozzájárulást kéri, utána tölti be a YouTube-ot (youtube-nocookie); bezáráskor leáll. Azonosító nélkül „A videó hamarosan érkezik.” jelenik meg.
 - Süti-beállítások: ablak a láblécből (és `./#sutik`); csak localStorage, követő süti nincs.
-- Termékek: a demóban 12 termék. Kérdés az ügyfélnek: teljes kínálat vagy csak az új csomagolású termékek (+ a lista, mely termékek kapnak új dobozt).
+- Termékek: a demóban 43 termék (a nevek és kategóriák a csomagolás feliratából és a fájlnevekből készültek, az ügyfél hagyja jóvá; az „Új termékek” szűrő még üres). Kérdés az ügyfélnek: teljes kínálat vagy csak az új csomagolású termékek (+ a lista, mely termékek kapnak új dobozt).
 - Rólunk: adatok a tolle.hu Cégtörténet/Márka oldaláról (1955, ~250 M liter/év, IFS Food, 2001) – Tolnatej ellenőrizze.
 - Jogi oldal: hiányzó adatok sárgával (tárhelyszolgáltató, DPO, megőrzési idők, hatálybalépés). Átnézi: Lőrincz Vera.
 - Nyelvek: HU/EN/RO; a román szöveget anyanyelvi lektor nézze át; a szlogen minden nyelven magyar – egyeztetendő. A jogi oldal egyelőre csak magyarul van.

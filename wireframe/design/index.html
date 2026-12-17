@@ -84,7 +84,15 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .pcard{display:flex;flex-direction:column;overflow:hidden;border:1px solid #DCCBB0;border-radius:10px;background:#FBF6EE;color:#044381;text-decoration:none}
 .pimg{position:relative;aspect-ratio:4/5;overflow:hidden}
-.pimg img{position:absolute;left:10%;top:8%;width:80%;height:84%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(4,67,129,.22))}
+.pimg img{position:absolute;left:10%;top:8%;width:80%;height:84%;object-fit:contain;filter:blur(0) drop-shadow(0 16px 18px rgba(4,67,129,.22));transition:filter .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.pimg.wide img{left:4%;width:92%}
+/* lazy betöltés: elmosott előnézet, csillogó fénysáv, majd kiélesedés */
+.lz-wait img{filter:blur(12px) drop-shadow(0 16px 18px rgba(4,67,129,.22));transform:scale(1.04)}
+.lz-wait::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-100%);animation:lzs 1.5s ease-in-out infinite}
+@keyframes lzs{to{transform:translateX(100%)}}
+.lz-instant img{transition:none}
+.lz-err img{filter:blur(6px) drop-shadow(0 16px 18px rgba(4,67,129,.22));opacity:.7}
+@media (prefers-reduced-motion:reduce){.pimg img{transition:none}.lz-wait::after{animation:none;display:none}.lz-wait img{transform:none}}
 .fat{position:absolute;right:10px;bottom:10px;width:62px;height:62px;border-radius:50%;border:1.5px solid #93711F;background:#FBF6EE;box-shadow:inset 0 0 0 3px #FBF6EE,inset 0 0 0 4px #93711F;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .fat span:first-child{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:9px;font-weight:700;letter-spacing:.08em;color:#6B5216}
 .fat span:last-child{margin-top:3px;font-family:Bitter,Georgia,serif;font-size:15px;font-weight:700;color:#044381}
@@ -346,6 +354,8 @@ footer a{color:#FBF6EE}
  </div>
 </div>
 
+<script src="termekek.js"></script>
+<script src="lazyimg.js"></script>
 <script>
 (function(){
 var T={
@@ -410,21 +420,6 @@ var CATS=[
  ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt"],
  ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro"],["powder","Porított termékek","Powdered products","Produse sub formă de pudră"]
 ];
-var SUB={l1:["1 liter","1 litre","1 litru"],semi:["Zsíros, félkemény sajt","Full-fat semi-hard cheese","Brânză semitare grasă"],light:["Zsírszegény, félkemény sajt","Reduced-fat semi-hard cheese","Brânză semitare cu grăsime redusă"]};
-var P=[
- {img:"esl28",cat:"milk",bg:"#F6DEDB",fat:"2,8",n:["Tolle ESL tej 2,8%","Tolle ESL milk 2.8%","Lapte Tolle ESL 2,8%"],s:SUB.l1},
- {img:"uht15",cat:"uht",bg:"#DCE8F2",fat:"1,5",n:["Tolle UHT tej 1,5%","Tolle UHT milk 1.5%","Lapte Tolle UHT 1,5%"],s:SUB.l1},
- {img:"tnatur",cat:"cheese",bg:"#EFE4D2",n:["Tolle Trappista","Tolle Trappista","Tolle Trappista"],s:SUB.semi},
- {img:"mini300",cat:"cheese",bg:"#F6DEDB",n:["Tolle Mini Trappista","Tolle Mini Trappista","Tolle Mini Trappista"],s:["300 g","300 g","300 g"]},
- {img:"esl15",cat:"milk",bg:"#DCE8F2",fat:"1,5",n:["Tolle ESL tej 1,5%","Tolle ESL milk 1.5%","Lapte Tolle ESL 1,5%"],s:SUB.l1},
- {img:"uht28",cat:"uht",bg:"#F6DEDB",fat:"2,8",n:["Tolle UHT tej 2,8%","Tolle UHT milk 2.8%","Lapte Tolle UHT 2,8%"],s:SUB.l1},
- {img:"tfust",cat:"cheese",bg:"#EFE4D2",n:["Tolle Trappista füst ízű","Tolle Trappista, smoke flavoured","Tolle Trappista cu aromă de fum"],s:SUB.semi},
- {img:"tlight",cat:"cheese",bg:"#DCE8F2",n:["Tolle Trappista light","Tolle Trappista light","Tolle Trappista light"],s:SUB.light},
- {img:"esl35",cat:"milk",bg:"#EFE4D2",fat:"3,5",n:["Tolle ESL tej 3,5%","Tolle ESL milk 3.5%","Lapte Tolle ESL 3,5%"],s:SUB.l1},
- {img:"uht35",cat:"uht",bg:"#EFE4D2",fat:"3,5",n:["Tolle UHT tej 3,5%","Tolle UHT milk 3.5%","Lapte Tolle UHT 3,5%"],s:SUB.l1},
- {img:"tlm",cat:"lf",bg:"#F6DEDB",n:["Tolle Trappista laktózmentes","Tolle Trappista, lactose-free","Tolle Trappista fără lactoză"],s:SUB.semi},
- {img:"mini600",cat:"cheese",bg:"#DCE8F2",n:["Tolle Mini Trappista","Tolle Mini Trappista","Tolle Mini Trappista"],s:["600 g","600 g","600 g"]}
-];
 var LI={hu:0,en:1,ro:2}, lang="hu", cat="all";
 var huText={}, huAlt={}, huAria={};
 document.querySelectorAll("[data-t]").forEach(function(el){huText[el.dataset.t]=el.innerHTML});
@@ -441,9 +436,12 @@ function renderProducts(){
  var i=LI[lang],h="";
  P.filter(function(p){return cat==="all"||p.cat===cat}).forEach(function(p){
   var fat=p.fat?'<div class="fat"><span>'+tr("fat")+'</span><span>'+(lang==="en"?p.fat.replace(",","."):p.fat)+'%</span></div>':"";
-  h+='<a class="pcard" href="#termekek"><div class="pimg pin-s" style="background-color:'+p.bg+'"><img src="../../assets/termek/'+p.img+'.webp" alt="'+p.n[i]+'">'+fat+'</div><div class="pbody"><span class="pcat">'+catName(p.cat)+'</span><h3>'+p.n[i]+'</h3><span class="psub">'+p.s[i]+'</span></div></a>';
+  var sub=p.s[i]?'<span class="psub">'+p.s[i]+'</span>':"";
+  h+='<a class="pcard" href="#termekek"><div class="pimg lz lz-wait'+(p.r>2?' wide':'')+'" style="background-color:'+p.bg+'"><img src="'+p.q+'" data-src="../../assets/termek/thumb/'+p.img+'.webp" alt="'+p.n[i]+'" decoding="async">'+fat+'</div><div class="pbody"><span class="pcat">'+catName(p.cat)+'</span><h3>'+p.n[i]+'</h3>'+sub+'</div></a>';
  });
- document.getElementById("pgrid").innerHTML=h||'<div class="empty">'+tr("empty")+'</div>';
+ var g=document.getElementById("pgrid");
+ g.innerHTML=h||'<div class="empty">'+tr("empty")+'</div>';
+ if(window.TolleLazy)TolleLazy.scan(g);
 }
 function setLang(l){
  if(!LI.hasOwnProperty(l))l="hu";lang=l;
