@@ -133,9 +133,6 @@ footer a{color:#FBF6EE}
  .oldsite .btn span{text-wrap:balance}
  .hero-txt{max-width:none}
  .hero-actions .btn{width:100%;justify-content:center;padding:10px 16px;line-height:1.3}
- .vm-box{aspect-ratio:auto;min-height:56.25vw}
- .vm-box:has(iframe){aspect-ratio:16/9;min-height:0}
- .vm-msg.show{position:relative;inset:auto;min-height:260px;font-size:15px;gap:12px;padding:20px}
 }
 
 /* süti-beállítások */
@@ -166,10 +163,19 @@ footer a{color:#FBF6EE}
 .vm-msg.show{display:flex}
 .vm-msg p{margin:0;max-width:520px}
 .vm-msg a{color:#FBF6EE}
+.vm-play{width:72px;height:72px;border-radius:50%;background:#D40612;border:3px solid #FBF6EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.vm-title{margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(26px,3.4vw,44px);line-height:1.1;color:#FBF6EE}
+.vm-msg p.vm-note{font-size:14px;color:#E8D9C2;max-width:480px}
 .vm-msg.consent{background:linear-gradient(rgba(3,34,78,.82),rgba(3,34,78,.82)),url(../../assets/kepek/xmas_packshot.jpg) center/cover}
 .btn-red{background:#D40612;color:#FBF6EE}.btn-red:hover{background:#B8050F;color:#FBF6EE}
 .btn-red .pl{width:26px;height:26px;border-radius:50%;background:#FBF6EE;display:inline-flex;align-items:center;justify-content:center;margin-left:-6px}
 .hero-actions{margin-top:28px}
+@media (max-width:900px){
+ .vm-box{aspect-ratio:auto;max-height:none}
+ .vm-box:has(iframe){aspect-ratio:16/9}
+ .vm-msg.show{position:relative;inset:auto;min-height:56.25vw;gap:12px;padding:28px 20px}
+ .vm-play{width:56px;height:56px}
+}
 </style>
 </head>
 <body>
@@ -318,8 +324,10 @@ footer a{color:#FBF6EE}
  <button type="button" class="vm-close" id="vmClose" aria-label="Bezárás" data-t-aria="close">×</button>
  <div class="vm-box">
   <div class="vm-msg consent" id="vmConsent">
-   <p data-t="ytConsent">A videó a YouTube-ról töltődik be. Lejátszáskor a Google adatot kaphat a böngésződről. Részletek az <a href="jogi.html#adatkezeles">adatkezelési tájékoztatóban</a>.</p>
-   <button type="button" class="btn btn-light" id="ytAllow" data-t="ytAllow">Engedélyezem és lejátszom</button>
+   <span class="vm-play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg></span>
+   <h2 class="vm-title" data-t="vTitle">Nézd meg ünnepi videónkat!</h2>
+   <p class="vm-note" data-t="ytConsent">A videó a YouTube-ról töltődik be. Lejátszáskor a Google adatot kaphat a böngésződről. Részletek az <a href="jogi.html#adatkezeles">adatkezelési tájékoztatóban</a>.</p>
+   <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="btn btn-light" id="ytAllow" data-t="ytAllow">Engedélyezem és lejátszom</button><button type="button" class="btn" id="ytLater" style="background:transparent;color:#FBF6EE;border:1px solid rgba(251,246,238,.6)" data-t="ytLater">Most nem</button></div>
   </div>
   <div class="vm-msg" id="vmSoon"><p data-t="vmSoon">A videó hamarosan érkezik.</p></div>
  </div>
@@ -329,7 +337,7 @@ footer a{color:#FBF6EE}
  <div class="ck-box">
   <h2 id="ckT" data-t="ckTitle">Süti-beállítások</h2>
   <p data-t="ckIntro">Ez az oldal nem használ követő vagy hirdetési sütiket. Csak azt tároljuk a böngésződben, amit itt beállítasz, és a beágyazott videó is csak a hozzájárulásoddal töltődik be.</p>
-  <div class="ck-row"><div><strong data-t="ckNecT">Szükséges</strong><p data-t="ckNecP">A nyelv és a süti-beállítás megjegyzése. Nem kapcsolható ki.</p></div><label class="sw"><input type="checkbox" checked disabled aria-label="Szükséges"><span></span></label></div>
+  <div class="ck-row"><div><strong data-t="ckNecT">Szükséges</strong><p data-t="ckNecP">A nyelv, a süti-beállítás és annak megjegyzése, hogy a videóablakot már láttad. Nem kapcsolható ki.</p></div><label class="sw"><input type="checkbox" checked disabled aria-label="Szükséges"><span></span></label></div>
   <div class="ck-row"><div><strong data-t="ckYtT">Beágyazott videó (YouTube)</strong><p data-t="ckYtP">A teaser lejátszásához a YouTube (Google Ireland Ltd.) tartalma töltődik be.</p></div><label class="sw"><input type="checkbox" id="ckYt" aria-label="YouTube"><span></span></label></div>
   <div class="ck-act">
    <button type="button" id="ckSave" style="background:transparent;color:#044381;border:1px solid #044381" data-t="ckSave">Mentés</button>
@@ -361,11 +369,11 @@ var T={
   cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
   fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
   fat:"FAT",empty:"New products are coming soon in this category.",
-  heroVideo:"Watch our holiday video",vmSoon:"The video is coming soon.",vmLabel:"Tolle holiday video",close:"Close",
+  heroVideo:"Watch our holiday video",ytLater:"Not now",vmSoon:"The video is coming soon.",vmLabel:"Tolle holiday video",close:"Close",
   plantAlt:"Aerial photo of the TOLNATEJ Zrt. site in Szekszárd",plantCap:"The TOLNATEJ site in Szekszárd, Keselyűsi út 26.",plantCredit:"Photo: TOLNATEJ Zrt.",
   ytConsent:"The video is loaded from YouTube. When it plays, Google may receive data about your browser. See our <a href=\"jogi.html#adatkezeles\">privacy notice</a> (in Hungarian) for details.",ytAllow:"Allow and play",
   ckTitle:"Cookie settings",ckIntro:"This site uses no tracking or advertising cookies. We only store what you set here in your browser, and the embedded video loads only with your consent.",
-  ckNecT:"Necessary",ckNecP:"Remembers your language and cookie choice. Always on.",ckYtT:"Embedded video (YouTube)",ckYtP:"Playing the teaser loads content from YouTube (Google Ireland Ltd.).",ckSave:"Save",ckAll:"Accept all"
+  ckNecT:"Necessary",ckNecP:"Remembers your language, your cookie choice and that you have seen the video window. Always on.",ckYtT:"Embedded video (YouTube)",ckYtP:"Playing the teaser loads content from YouTube (Google Ireland Ltd.).",ckSave:"Save",ckAll:"Accept all"
  },
  ro:{
   xbar:"Sărbători fericite de la Tolle!",navProducts:"Produse",navAbout:"Despre noi",navContact:"Contact",
@@ -387,11 +395,11 @@ var T={
   cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
   fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
   fat:"GRĂSIME",empty:"În curând, produse noi în această categorie.",
-  heroVideo:"Urmărește videoclipul de sărbători",vmSoon:"Videoclipul vine în curând.",vmLabel:"Videoclipul de sărbători Tolle",close:"Închide",
+  heroVideo:"Urmărește videoclipul de sărbători",ytLater:"Nu acum",vmSoon:"Videoclipul vine în curând.",vmLabel:"Videoclipul de sărbători Tolle",close:"Închide",
   plantAlt:"Fotografie aeriană a sediului TOLNATEJ Zrt. din Szekszárd",plantCap:"Sediul TOLNATEJ din Szekszárd, Keselyűsi út 26.",plantCredit:"Foto: TOLNATEJ Zrt.",
   ytConsent:"Videoclipul se încarcă de pe YouTube. La redare, Google poate primi date despre browserul tău. Detalii în <a href=\"jogi.html#adatkezeles\">nota de informare</a> (în limba maghiară).",ytAllow:"Permit și redau",
   ckTitle:"Setări cookie",ckIntro:"Acest site nu folosește cookie-uri de urmărire sau de publicitate. Stocăm în browserul tău doar ce setezi aici, iar videoclipul încorporat se încarcă numai cu acordul tău.",
-  ckNecT:"Necesare",ckNecP:"Rețin limba și opțiunea privind cookie-urile. Mereu active.",ckYtT:"Videoclip încorporat (YouTube)",ckYtP:"Redarea teaserului încarcă conținut de pe YouTube (Google Ireland Ltd.).",ckSave:"Salvează",ckAll:"Accept toate"
+  ckNecT:"Necesare",ckNecP:"Rețin limba, opțiunea privind cookie-urile și faptul că ai văzut deja fereastra video. Mereu active.",ckYtT:"Videoclip încorporat (YouTube)",ckYtP:"Redarea teaserului încarcă conținut de pe YouTube (Google Ireland Ltd.).",ckSave:"Salvează",ckAll:"Accept toate"
  }
 };
 var HU={fat:"ZSÍR",empty:"Ebben a kategóriában hamarosan érkeznek a termékek."};
@@ -471,7 +479,8 @@ function playYT(){
 }
 function openVideo(){
  vmLast=document.activeElement;vm.classList.add("open");document.body.style.overflow="hidden";
- if(!ytId())vmShow("vmSoon");else if(ytOk())playYT();else vmShow("vmConsent");
+ if(!ytOk())vmShow("vmConsent");else playYT();
+ store.set("tolle_vm_seen","1");
  document.getElementById("vmClose").focus();
 }
 function closeVideo(){
@@ -484,6 +493,9 @@ document.getElementById("vmClose").addEventListener("click",closeVideo);
 vm.addEventListener("click",function(e){if(e.target===vm)closeVideo()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vm.classList.contains("open"))closeVideo()});
 document.getElementById("ytAllow").addEventListener("click",function(){store.set("tolle_ck_yt","1");playYT()});
+document.getElementById("ytLater").addEventListener("click",closeVideo);
+// első látogatáskor egyszer magától felugrik
+if(store.get("tolle_vm_seen")!=="1"&&location.hash!=="#sutik"){setTimeout(function(){if(!document.querySelector(".ck.open"))openVideo()},1200)}
 var ck=document.getElementById("ck"),ckYt=document.getElementById("ckYt"),lastFocus=null;
 function openCk(e){if(e)e.preventDefault();lastFocus=document.activeElement;ckYt.checked=ytOk();ck.classList.add("open");document.getElementById("ckSave").focus()}
 function closeCk(){ck.classList.remove("open");if(lastFocus)lastFocus.focus()}
