@@ -43,8 +43,9 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 .hero h1{margin:16px 0 0;font-size:clamp(42px,5.2vw,72px);line-height:1.04;font-weight:700;color:#FBF6EE;text-wrap:balance}
 .lead{margin:20px 0 0;font-size:20px;line-height:1.55;color:#F4ECDF}
 .lead strong{font-weight:700;color:#FFFFFF}
-.oldsite{margin-top:28px;padding:18px 20px;background:rgba(251,246,238,.1);border:1px solid rgba(251,246,238,.28);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.oldsite p{margin:0 0 14px;font-size:16px;line-height:1.55;color:#F4ECDF}
+.oldsite{margin-top:28px;max-width:560px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 12px 12px 20px;background:rgba(251,246,238,.1);border:1px solid rgba(251,246,238,.28);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.oldsite p{margin:0;font-size:16px;line-height:1.4;color:#F4ECDF}
+.oldsite .btn{min-height:44px;padding:0 18px}
 .btn-light{background:#FBF6EE;color:#044381}.btn-light:hover{background:#FFFFFF;color:#044381}
 .snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 170px,rgba(255,255,255,.85) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50px 150px,rgba(255,255,255,.9) 50%,transparent 51%);background-size:220px 220px;animation:snow 16s linear infinite;opacity:.55}
 @keyframes snow{to{background-position:30px 220px,30px 220px,30px 220px,30px 220px,30px 220px}}
@@ -184,7 +185,7 @@ footer a{color:#FBF6EE}
    <h1 id="h1" data-t="h1">A Tolle csomagolása megújult.</h1>
    <p class="lead" data-t="lead">Termékeink ugyanazzal a gondossággal készülnek, mint eddig.</strong></p>
    <div class="oldsite">
-    <p data-t="oldsite">Oldalunk jelenleg fejlesztés alatt áll. Régi honlapunkat itt éred el:</p>
+    <p data-t="oldsite">Oldalunk fejlesztés alatt áll.</p>
     <a class="btn btn-light oldlink" href="https://archiv.tolle.hu"><span data-t="oldsiteBtn">Régi honlap</span>
      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
@@ -318,7 +319,7 @@ var T={
   xbar:"Happy holidays from Tolle!",navProducts:"Products",navAbout:"About us",navContact:"Contact",
   eyebrow:"Happy holidays!",h1:"Tolle has new packaging.",
   lead:"Our products are made with the same care as before.",
-  oldsite:"Our website is currently under development. You can reach our old website here:",
+  oldsite:"Our website is under development.",
   oldsiteBtn:"Old website",teaserAlt:"The new Tolle milks and Trappista cheeses in a Christmas kitchen",play:"Play teaser",tag:"Christmas teaser · 15 sec",
   ribbon:"New box, the same care.",vEyebrow:"Video",vTitle:"Watch our holiday video!",
   qEyebrow:"What changes, and what doesn't",qTitle:"The box is new, the care is the same.",
@@ -343,7 +344,7 @@ var T={
   xbar:"Sărbători fericite de la Tolle!",navProducts:"Produse",navAbout:"Despre noi",navContact:"Contact",
   eyebrow:"Sărbători fericite!",h1:"Ambalajul Tolle s-a înnoit.",
   lead:"Produsele noastre sunt făcute cu aceeași grijă ca până acum.",
-  oldsite:"Site-ul nostru este în curs de dezvoltare. Site-ul vechi îl găsești aici:",
+  oldsite:"Site-ul nostru este în curs de dezvoltare.",
   oldsiteBtn:"Site-ul vechi",teaserAlt:"Noile produse Tolle, lapte și brânză Trappista, într-o bucătărie de Crăciun",play:"Pornește teaserul",tag:"Teaser de Crăciun · 15 sec",
   ribbon:"Ambalaj nou, aceeași grijă.",vEyebrow:"Video",vTitle:"Urmărește videoclipul nostru de sărbători!",
   qEyebrow:"Ce se schimbă și ce rămâne",qTitle:"Ambalajul e nou, grija e aceeași.",
