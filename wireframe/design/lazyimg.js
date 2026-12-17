@@ -1,11 +1,11 @@
 /* Tolle lazy képbetöltő
-   - minden kép előbb egy 24 px-es, beágyazott WebP előnézettel (LQIP) jelenik meg, elmosva, csillogó "töltő" fénysávval
+   - minden kártyán előbb egy 24 px-es, beágyazott WebP előnézet (LQIP, nagyításkor magától lágy) látszik csillogó fénysávval; a valódi kép egyből megjelenik fölötte, az előnézet elhalványul
    - IntersectionObserver: a képet már a látótér előtt ~350 px-szel elkezdi tölteni (adattakarékos módban csak a látótérben)
    - legfeljebb 3 kép töltődik egyszerre; ha a kártya kigördül, mielőtt sorra kerülne, nem tölt feleslegesen
-   - decode() után cserél, így a kép nem akad be; az elmosás lassan oldódik, soronként lépcsőzve
+   - decode() után cserél, így a kép nem akad be; az előnézet soronként lépcsőzve halványul el (szűrőt nem animálunk: iOS-en fehér négyzetet és villogást okozott)
    - újrarenderelésnél (nyelv- vagy kategóriaváltás) az már betöltött kép azonnal, animáció nélkül jelenik meg
    - hiba esetén egyszer újrapróbálja, majd a böngésző "online" eseményére
-   Használat: a kártya `.lz.lz-wait` elem, benne <img src="LQIP" data-src="valódi kép">; renderelés után TolleLazy.scan(tároló) */
+   Használat: a kártya `.lz.lz-wait` elem, benne <img class="lq" src="LQIP"><img class="hi" data-src="valódi kép">; renderelés után TolleLazy.scan(tároló) */
 (function (w) {
   var MAX = 3, queue = [], active = 0, done = {}, watched = [], io = null;
   var saveData = false;
