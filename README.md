@@ -18,6 +18,7 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `CNAME` – egyedi domain a GitHub Pages-hez
 
 ## Átmeneti oldal – belső jegyzetek (2026.12.17.)
+- GVH: „a minőség változatlan” típusú abszolút állítás nincs az oldalon; helyette gondosság + ellenőrizhető tények (szekszárdi üzem, IFS Food). Erősebb állítás csak a Tolnatej írásos megerősítésével.
 - Hero: teljes szélességű karácsonyi packshot, sötétkék átmenettel, hóeséssel (`.xmas-only`, januárban kikapcsolható). Hírlevél és e-mail-gyűjtés nincs.
 - Régi honlap: link a bevezetőben és a láblécben, nyelvenként (`/`, `/en/`, `/ro/`). Az archív cím egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv) – IT: Réka. A régi URL-ek 301-gyel az archív megfelelő aloldalára.
 - Teaser: YouTube-beágyazás, nyelvenként külön videó. Az azonosítókat a `design/index.html` `YT` változójába kell írni. Csak hozzájárulás után töltődik be (youtube-nocookie).
