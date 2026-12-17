@@ -38,9 +38,9 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,34,78,.94) 0%,rgba(4,52,108,.82) 30%,rgba(4,52,108,.35) 52%,rgba(4,52,108,0) 66%)}
 .hero-in{position:relative;width:100%;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
-.hero-txt{max-width:560px}
+.hero-txt{max-width:620px}.hero-txt .lead,.hero-txt .oldsite{max-width:560px}
 .hero .eyebrow{color:#E8D9C2}
-.hero h1{margin:16px 0 0;font-size:clamp(42px,5.2vw,72px);line-height:1.04;font-weight:700;color:#FBF6EE}
+.hero h1{margin:16px 0 0;font-size:clamp(42px,5.2vw,72px);line-height:1.04;font-weight:700;color:#FBF6EE;text-wrap:balance}
 .lead{margin:20px 0 0;font-size:20px;line-height:1.55;color:#F4ECDF}
 .lead strong{font-weight:700;color:#FFFFFF}
 .oldsite{margin-top:28px;padding:18px 20px;background:rgba(251,246,238,.1);border:1px solid rgba(251,246,238,.28);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -125,7 +125,7 @@ footer a{color:#FBF6EE}
  .hero-bg{position:relative;height:auto;aspect-ratio:4/3;object-position:78% 60%}
  .hero{flex-direction:column;align-items:stretch}
  .hero-shade{background:linear-gradient(180deg,rgba(4,52,108,0) 18%,rgba(3,34,78,.97) 38%)}
- .hero-in{margin-top:-90px;padding-top:0}
+ .hero-in{margin-top:-56px;padding-top:0}
  .lead{font-size:18px}
 }
 
@@ -180,8 +180,8 @@ footer a{color:#FBF6EE}
  <div class="snow xmas-only" aria-hidden="true"></div>
  <div class="wrap hero-in">
   <div class="hero-txt">
-   <p class="eyebrow" data-t="eyebrow">Kellemes ünnepeket · Megújul a Tolle</p>
-   <h1 id="h1" data-t="h1">Hamarosan kibonthatod.</h1>
+   <p class="eyebrow" data-t="eyebrow">Kellemes ünnepeket kívánunk!</p>
+   <h1 id="h1" data-t="h1">Hamarosan új külsőben a Tolle.</h1>
    <p class="lead" data-t="lead">Új csomagolásban érkeznek a Tolle termékek. <strong>A külső megújul, a megszokott Tolle minőség változatlan marad.</strong></p>
    <div class="oldsite">
     <p data-t="oldsite">Amíg elkészül az új honlapunk, bátran látogasd meg a régit. Ott találod a részletes termékadatokat és a kereskedelmi partnereknek szóló logisztikai információkat is.</p>
@@ -316,7 +316,7 @@ footer a{color:#FBF6EE}
 var T={
  en:{
   xbar:"Happy holidays from Tolle!",navProducts:"Products",navAbout:"About us",navContact:"Contact",
-  eyebrow:"Happy holidays · Tolle has a new look",h1:"Coming soon. Ready to unwrap.",
+  eyebrow:"Happy holidays!",h1:"Tolle is getting a new look.",
   lead:"Tolle products are arriving in new packaging. <strong>The look is new; the Tolle quality you know stays exactly the same.</strong>",
   oldsite:"Until our new website is ready, feel free to visit the old one. You'll find detailed product information there, as well as logistics information for our trade partners.",
   oldsiteBtn:"Go to the old website",teaserAlt:"The new Tolle milks and Trappista cheeses in a Christmas kitchen",play:"Play teaser",tag:"Christmas teaser · 15 sec",
@@ -341,7 +341,7 @@ var T={
  },
  ro:{
   xbar:"Sărbători fericite de la Tolle!",navProducts:"Produse",navAbout:"Despre noi",navContact:"Contact",
-  eyebrow:"Sărbători fericite · Tolle se înnoiește",h1:"În curând, gata de despachetat.",
+  eyebrow:"Sărbători fericite!",h1:"Tolle se înnoiește în curând.",
   lead:"Produsele Tolle sosesc într-un ambalaj nou. <strong>Aspectul se schimbă, calitatea Tolle pe care o cunoști rămâne neschimbată.</strong>",
   oldsite:"Până când noul nostru site este gata, te invităm să vizitezi site-ul vechi. Acolo găsești informații detaliate despre produse, precum și informațiile logistice pentru partenerii comerciali.",
   oldsiteBtn:"Mergi la site-ul vechi",teaserAlt:"Noile produse Tolle, lapte și brânză Trappista, într-o bucătărie de Crăciun",play:"Pornește teaserul",tag:"Teaser de Crăciun · 15 sec",
