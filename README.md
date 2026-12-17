@@ -14,7 +14,7 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával, működő HU/EN/RO váltóval (?lang=en, ?lang=ro): https://tolle.douplademo.com/wireframe/design/ – 2026.12.17: ügyfél-visszajelzés átvezetve (hírlevél ki, karácsonyi teaser, régi honlap linkje, Rólunk bővítve)
 - `wireframe/design/jogi.html` – Cégadatok, Jognyilatkozat, Adatkezelési tájékoztató, Sütik (TERVEZET, jogi átnézés alatt)
 - `assets/termek/thumb/` (640 px-es, a rácsban ezek töltődnek) és `assets/termek/full/` (eredeti felbontás): 43 db 3D termékmakett WebP-ben (q85, átlátszóság marad), a 2026.12.17-i PNG-zipből
-- `wireframe/design/termekek.js` (43 termék: név HU/EN/RO, kategória, zsír%, 24 px-es előnézet) és `wireframe/design/lazyimg.js` (lazy loader: elmosott előnézet → kiélesedés, IntersectionObserver, max. 3 párhuzamos letöltés)
+- `wireframe/design/termekek.js` (43 termék: név HU/EN/RO, kategória, zsír%, 24 px-es előnézet) és `wireframe/design/lazyimg.js` (lazy loader: elmosott előnézet → kiélesedés, IntersectionObserver, max. 3 párhuzamos letöltés); a kártyára kattintva nagyító nyílik az eredeti felbontású képpel (nyilak, Esc, fókusz-kezelés; a `index.html` végén)
 - `wireframe/fonts/` – saját tárhelyről töltött betűtípusok (Barlow, Barlow Condensed, Bitter; Google Fonts nélkül)
 - `assets/kepek/xmas_packshot.jpg` – a karácsonyi film utolsó kockája (hero háttér); `assets/kepek/tolnatej_uzem.jpg` – a szekszárdi telephely légifotója a tolle.hu-ról (szekhaz.jpg), Topaz Standard (Low Resolution V2) hű nagyítással, 3:1 kivágás
 - `CNAME` – egyedi domain a GitHub Pages-hez
