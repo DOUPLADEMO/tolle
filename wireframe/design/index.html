@@ -19,7 +19,7 @@ img{max-width:100%}
 .pin-s{background-image:repeating-linear-gradient(90deg,rgba(147,113,31,.16) 0 1px,transparent 1px 6px)}
 .ribbon{clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%,16px 50%)}
 .eyebrow{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6B5216;margin:0}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn{font-family:inherit;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
 .btn-primary{background:#044381;color:#FBF6EE}.btn-primary:hover{background:#05488F;color:#FBF6EE}
 .btn-ghost{border:1px solid #044381;color:#044381;background:transparent}
 
@@ -131,6 +131,11 @@ footer a{color:#FBF6EE}
  .oldsite .btn{width:100%;justify-content:space-between;padding:10px 14px;font-size:15px;line-height:1.3;text-align:left}
  .oldsite .btn svg{flex:0 0 auto}
  .oldsite .btn span{text-wrap:balance}
+ .hero-txt{max-width:none}
+ .hero-actions .btn{width:100%;justify-content:center;padding:10px 16px;line-height:1.3}
+ .vm-box{aspect-ratio:auto;min-height:56.25vw}
+ .vm-box:has(iframe){aspect-ratio:16/9;min-height:0}
+ .vm-msg.show{position:relative;inset:auto;min-height:260px;font-size:15px;gap:12px;padding:20px}
 }
 
 /* süti-beállítások */
@@ -151,10 +156,20 @@ footer a{color:#FBF6EE}
 .sw input:focus-visible+span{outline:3px solid #D40612;outline-offset:2px}
 .ck-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
 .ck-act button{min-height:46px;padding:0 20px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
-.yt-consent{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(3,34,78,.88);color:#FBF6EE;font-size:15px;line-height:1.5}
-.yt-consent.show{display:flex}
-.yt-consent p{margin:0;max-width:460px}
-.yt-consent a{color:#FBF6EE}
+/* videó popup */
+.vm{position:fixed;inset:0;z-index:70;background:rgba(2,20,48,.86);display:none;align-items:center;justify-content:center;padding:clamp(12px,4vw,48px)}
+.vm.open{display:flex}
+.vm-box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;max-height:calc(100vh - 96px);background:#06306A;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.vm-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vm-close{position:absolute;top:16px;right:16px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#FBF6EE;color:#044381;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vm-msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#FBF6EE;font-size:16px;line-height:1.55}
+.vm-msg.show{display:flex}
+.vm-msg p{margin:0;max-width:520px}
+.vm-msg a{color:#FBF6EE}
+.vm-msg.consent{background:linear-gradient(rgba(3,34,78,.82),rgba(3,34,78,.82)),url(../../assets/kepek/xmas_packshot.jpg) center/cover}
+.btn-red{background:#D40612;color:#FBF6EE}.btn-red:hover{background:#B8050F;color:#FBF6EE}
+.btn-red .pl{width:26px;height:26px;border-radius:50%;background:#FBF6EE;display:inline-flex;align-items:center;justify-content:center;margin-left:-6px}
+.hero-actions{margin-top:28px}
 </style>
 </head>
 <body>
@@ -187,6 +202,7 @@ footer a{color:#FBF6EE}
    <p class="eyebrow" data-t="eyebrow">Kellemes ünnepeket kívánunk!</p>
    <h1 id="h1" data-t="h1">A Tolle termékek csomagolása megújult.</h1>
    <p class="lead" data-t="lead">Kedvenc Tolle termékeidet hamarosan új csomagolásban találod meg a boltok polcain. A megszokott Tolle minőségre ezután is számíthatsz.</strong></p>
+   <div class="hero-actions"><button type="button" class="btn btn-red" id="heroVideo"><span class="pl"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#D40612"/></svg></span><span data-t="heroVideo">Nézd meg ünnepi videónkat</span></button></div>
    <div class="oldsite">
     <p data-t="oldsite">Weboldalunk még fejlesztés alatt áll.</p>
     <a class="btn btn-light oldlink" href="https://archiv.tolle.hu"><span data-t="oldsiteBtn">A honlap korábbi verzióját itt éred el</span>
@@ -205,10 +221,6 @@ footer a{color:#FBF6EE}
  <div class="yt" id="yt">
   <img src="../../assets/kepek/k26.jpg" alt="" style="object-position:center 40%">
   <button type="button" aria-label="Teaser lejátszása" data-t-aria="play"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg></span></button>
-  <div class="yt-consent" id="ytConsent" role="dialog" aria-live="polite">
-   <p data-t="ytConsent">A videó a YouTube-ról töltődik be. Lejátszáskor a Google adatot kaphat a böngésződről. Részletek az <a href="jogi.html#adatkezeles">adatkezelési tájékoztatóban</a>.</p>
-   <button type="button" class="btn btn-light" id="ytAllow" data-t="ytAllow">Engedélyezem és lejátszom</button>
-  </div>
   <span class="ph-note" id="ytnote">[YouTube-videó helye – a feltöltés után kerül be]</span>
  </div>
 </section>
@@ -302,6 +314,17 @@ footer a{color:#FBF6EE}
 </footer>
 
 
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-label="Tolle ünnepi videó" data-t-aria="vmLabel">
+ <button type="button" class="vm-close" id="vmClose" aria-label="Bezárás" data-t-aria="close">×</button>
+ <div class="vm-box">
+  <div class="vm-msg consent" id="vmConsent">
+   <p data-t="ytConsent">A videó a YouTube-ról töltődik be. Lejátszáskor a Google adatot kaphat a böngésződről. Részletek az <a href="jogi.html#adatkezeles">adatkezelési tájékoztatóban</a>.</p>
+   <button type="button" class="btn btn-light" id="ytAllow" data-t="ytAllow">Engedélyezem és lejátszom</button>
+  </div>
+  <div class="vm-msg" id="vmSoon"><p data-t="vmSoon">A videó hamarosan érkezik.</p></div>
+ </div>
+</div>
+
 <div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT">
  <div class="ck-box">
   <h2 id="ckT" data-t="ckTitle">Süti-beállítások</h2>
@@ -338,6 +361,7 @@ var T={
   cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
   fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
   fat:"FAT",empty:"New products are coming soon in this category.",
+  heroVideo:"Watch our holiday video",vmSoon:"The video is coming soon.",vmLabel:"Tolle holiday video",close:"Close",
   plantAlt:"Aerial photo of the TOLNATEJ Zrt. site in Szekszárd",plantCap:"The TOLNATEJ site in Szekszárd, Keselyűsi út 26.",plantCredit:"Photo: TOLNATEJ Zrt.",
   ytConsent:"The video is loaded from YouTube. When it plays, Google may receive data about your browser. See our <a href=\"jogi.html#adatkezeles\">privacy notice</a> (in Hungarian) for details.",ytAllow:"Allow and play",
   ckTitle:"Cookie settings",ckIntro:"This site uses no tracking or advertising cookies. We only store what you set here in your browser, and the embedded video loads only with your consent.",
@@ -363,6 +387,7 @@ var T={
   cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
   fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
   fat:"GRĂSIME",empty:"În curând, produse noi în această categorie.",
+  heroVideo:"Urmărește videoclipul de sărbători",vmSoon:"Videoclipul vine în curând.",vmLabel:"Videoclipul de sărbători Tolle",close:"Închide",
   plantAlt:"Fotografie aeriană a sediului TOLNATEJ Zrt. din Szekszárd",plantCap:"Sediul TOLNATEJ din Szekszárd, Keselyűsi út 26.",plantCredit:"Foto: TOLNATEJ Zrt.",
   ytConsent:"Videoclipul se încarcă de pe YouTube. La redare, Google poate primi date despre browserul tău. Detalii în <a href=\"jogi.html#adatkezeles\">nota de informare</a> (în limba maghiară).",ytAllow:"Permit și redau",
   ckTitle:"Setări cookie",ckIntro:"Acest site nu folosește cookie-uri de urmărire sau de publicitate. Stocăm în browserul tău doar ce setezi aici, iar videoclipul încorporat se încarcă numai cu acordul tău.",
@@ -430,23 +455,34 @@ var YT={hu:"",en:"",ro:""};
 function ytId(){return YT[lang]||YT.hu}
 window.setupYT=setupYT;function setupYT(){
  var box=document.getElementById("yt"),id=ytId(),img=box.querySelector("img"),note=document.getElementById("ytnote");
- var old=box.querySelector("iframe");if(old){old.remove();box.querySelector("button").style.display="";img.style.display=""}
  if(id){img.src="https://i.ytimg.com/vi/"+id+"/maxresdefault.jpg";img.style.objectPosition="center";if(note)note.style.display="none"}
 }
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function ytOk(){return store.get("tolle_ck_yt")==="1"}
+var vm=document.getElementById("vm"),vmBox=vm.querySelector(".vm-box"),vmLast=null;
+function vmShow(which){["vmConsent","vmSoon"].forEach(function(k){document.getElementById(k).classList.toggle("show",k===which)})}
 function playYT(){
- var id=ytId(),box=document.getElementById("yt");if(!id)return;
- document.getElementById("ytConsent").classList.remove("show");
+ var id=ytId();if(!id){vmShow("vmSoon");return}
+ vmShow(null);
  var f=document.createElement("iframe");
  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl="+lang;
- f.title="Tolle teaser";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
- box.appendChild(f);box.querySelector("button").style.display="none";box.querySelector("img").style.display="none";
+ f.title="Tolle";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+ vmBox.appendChild(f);
 }
-document.querySelector("#yt button").addEventListener("click",function(){
- if(!ytId())return;
- if(ytOk())playYT();else document.getElementById("ytConsent").classList.add("show");
-});
+function openVideo(){
+ vmLast=document.activeElement;vm.classList.add("open");document.body.style.overflow="hidden";
+ if(!ytId())vmShow("vmSoon");else if(ytOk())playYT();else vmShow("vmConsent");
+ document.getElementById("vmClose").focus();
+}
+function closeVideo(){
+ var f=vmBox.querySelector("iframe");if(f)f.remove();
+ vm.classList.remove("open");document.body.style.overflow="";if(vmLast)vmLast.focus();
+}
+document.querySelector("#yt button").addEventListener("click",openVideo);
+document.getElementById("heroVideo").addEventListener("click",openVideo);
+document.getElementById("vmClose").addEventListener("click",closeVideo);
+vm.addEventListener("click",function(e){if(e.target===vm)closeVideo()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&vm.classList.contains("open"))closeVideo()});
 document.getElementById("ytAllow").addEventListener("click",function(){store.set("tolle_ck_yt","1");playYT()});
 var ck=document.getElementById("ck"),ckYt=document.getElementById("ckYt"),lastFocus=null;
 function openCk(e){if(e)e.preventDefault();lastFocus=document.activeElement;ckYt.checked=ytOk();ck.classList.add("open");document.getElementById("ckSave").focus()}
