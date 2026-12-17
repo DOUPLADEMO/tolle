@@ -12,4 +12,17 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `assets/termek/` – csomagolásfotók, `assets/kepek/` – lifestyle/receptképek (OpenArt, Nano Banana Pro); m01–m20: 2026.12.10-i új mood (tölgy, zsályazöld, krém; piknik, bornap) a Vali-féle Pinterest-tábla alapján
 - `wireframe/` – a tolle.hu átmeneti (max. 1 hónapos) oldalának wireframe-je: https://tolle.douplademo.com/wireframe/ (statikus HTML, noindex)
 - `wireframe/design/` – ugyanez a Tolle A (Lovable) új designjával, működő HU/EN/RO váltóval (?lang=en, ?lang=ro): https://tolle.douplademo.com/wireframe/design/ – 2026.12.17: ügyfél-visszajelzés átvezetve (hírlevél ki, karácsonyi teaser, régi honlap linkje, Rólunk bővítve)
+- `wireframe/design/jogi.html` – Cégadatok, Jognyilatkozat, Adatkezelési tájékoztató, Sütik (TERVEZET, jogi átnézés alatt)
+- `wireframe/fonts/` – saját tárhelyről töltött betűtípusok (Barlow, Barlow Condensed, Bitter; Google Fonts nélkül)
+- `assets/kepek/xmas_packshot.jpg` – a karácsonyi film utolsó kockája (hero háttér); `assets/kepek/tolnatej_uzem.jpg` – a szekszárdi telephely légifotója a tolle.hu-ról (szekhaz.jpg, 2× nagyítva, korrigálva, AI nélkül)
 - `CNAME` – egyedi domain a GitHub Pages-hez
+
+## Átmeneti oldal – belső jegyzetek (2026.12.17.)
+- Hero: teljes szélességű karácsonyi packshot, sötétkék átmenettel, hóeséssel (`.xmas-only`, januárban kikapcsolható). Hírlevél és e-mail-gyűjtés nincs.
+- Régi honlap: link a bevezetőben és a láblécben, nyelvenként (`/`, `/en/`, `/ro/`). Az archív cím egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv) – IT: Réka. A régi URL-ek 301-gyel az archív megfelelő aloldalára.
+- Teaser: YouTube-beágyazás, nyelvenként külön videó. Az azonosítókat a `design/index.html` `YT` változójába kell írni. Csak hozzájárulás után töltődik be (youtube-nocookie).
+- Süti-beállítások: ablak a láblécből (és `./#sutik`); csak localStorage, követő süti nincs.
+- Termékek: a demóban 12 termék. Kérdés az ügyfélnek: teljes kínálat vagy csak az új csomagolású termékek (+ a lista, mely termékek kapnak új dobozt).
+- Rólunk: adatok a tolle.hu Cégtörténet/Márka oldaláról (1955, ~250 M liter/év, IFS Food, 2001) – Tolnatej ellenőrizze.
+- Jogi oldal: hiányzó adatok sárgával (tárhelyszolgáltató, DPO, megőrzési idők, hatálybalépés). Átnézi: Lőrincz Vera.
+- Nyelvek: HU/EN/RO; a román szöveget anyanyelvi lektor nézze át; a szlogen minden nyelven magyar – egyeztetendő. A jogi oldal egyelőre csak magyarul van.

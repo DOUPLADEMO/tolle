@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tolle átmeneti oldal – Tolle A design · DOUPLA</title>
 <link rel="icon" href="../tolle_logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Bitter:wght@600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -25,8 +24,6 @@ img{max-width:100%}
 .btn-ghost{border:1px solid #044381;color:#044381;background:transparent}
 
 /* fejléc */
-.xbar{background:#D40612;color:#FBF6EE;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:10px}
-.xbar svg{flex:0 0 auto}
 header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;z-index:20}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .hdr nav{display:flex;align-items:center;gap:4px}
@@ -36,23 +33,33 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 .lang button{min-height:36px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#044381;font:inherit;cursor:pointer}
 .lang button[aria-pressed="true"]{background:#044381;color:#FBF6EE}
 
-/* hero */
-.hero{position:relative;border-bottom:1px solid #DCCBB0;overflow:hidden}
-.hero-in{display:flex;flex-wrap:wrap;align-items:center;gap:56px;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(64px,7vw,104px);position:relative}
-.hero-txt{flex:1 1 420px;min-width:0}
-.hero h1{margin:16px 0 0;font-size:clamp(40px,5vw,68px);line-height:1.05;font-weight:700}
-.lead{margin:20px 0 0;max-width:540px;font-size:20px;line-height:1.55}
-.lead strong{font-weight:700}
-.oldsite{margin-top:28px;max-width:540px;padding:20px 22px;background:#FBF6EE;border:1px solid #DCCBB0;border-left:4px solid #93711F;border-radius:10px}
-.oldsite p{margin:0 0 14px;font-size:16px;line-height:1.55;color:#3E4A6B}
-.hero-media{flex:1.15 1 500px;min-width:0}
-.teaser{position:relative;aspect-ratio:16/9;border:2px solid #93711F;border-radius:16px;overflow:hidden;background:#E8D9C2;box-shadow:0 24px 48px -24px rgba(4,67,129,.45)}
-.teaser img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.play{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border:3px solid #FBF6EE;border-radius:50%;background:#D40612;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.tag{position:absolute;left:16px;bottom:16px;padding:6px 12px;border-radius:999px;background:#044381;color:#FBF6EE;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 170px,rgba(255,255,255,.85) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50px 150px,rgba(255,255,255,.9) 50%,transparent 51%);background-size:200px 200px;animation:snow 14s linear infinite;opacity:.75}
-@keyframes snow{to{background-position:30px 200px,30px 200px,30px 200px,30px 200px,30px 200px}}
+/* hero – teljes szélességű karácsonyi packshot */
+.hero{position:relative;overflow:hidden;background:#06306A;color:#FBF6EE;min-height:clamp(560px,46vw,760px);display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 55%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,34,78,.94) 0%,rgba(4,52,108,.82) 30%,rgba(4,52,108,.35) 52%,rgba(4,52,108,0) 66%)}
+.hero-in{position:relative;width:100%;padding-top:clamp(56px,6vw,96px);padding-bottom:clamp(56px,6vw,96px)}
+.hero-txt{max-width:560px}
+.hero .eyebrow{color:#E8D9C2}
+.hero h1{margin:16px 0 0;font-size:clamp(42px,5.2vw,72px);line-height:1.04;font-weight:700;color:#FBF6EE}
+.lead{margin:20px 0 0;font-size:20px;line-height:1.55;color:#F4ECDF}
+.lead strong{font-weight:700;color:#FFFFFF}
+.oldsite{margin-top:28px;padding:18px 20px;background:rgba(251,246,238,.1);border:1px solid rgba(251,246,238,.28);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.oldsite p{margin:0 0 14px;font-size:16px;line-height:1.55;color:#F4ECDF}
+.btn-light{background:#FBF6EE;color:#044381}.btn-light:hover{background:#FFFFFF;color:#044381}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(3px 3px at 160px 60px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(2px 2px at 130px 170px,rgba(255,255,255,.85) 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50px 150px,rgba(255,255,255,.9) 50%,transparent 51%);background-size:220px 220px;animation:snow 16s linear infinite;opacity:.55}
+@keyframes snow{to{background-position:30px 220px,30px 220px,30px 220px,30px 220px,30px 220px}}
 @media (prefers-reduced-motion:reduce){.snow{animation:none}}
+
+/* teaser – YouTube beágyazás, kattintásra töltődik */
+.video{padding-top:clamp(48px,5vw,72px);padding-bottom:clamp(40px,4vw,56px)}
+.video-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.video-head h2{margin:8px 0 0;font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:700}
+.yt{position:relative;aspect-ratio:16/9;max-width:1040px;margin:0 auto;border-radius:16px;overflow:hidden;background:#06306A;box-shadow:0 30px 60px -30px rgba(4,67,129,.55);outline:1px solid #DCCBB0}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.yt button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:linear-gradient(180deg,rgba(4,52,108,0) 55%,rgba(3,34,78,.55));cursor:pointer;display:flex;align-items:center;justify-content:center}
+.yt .play{width:84px;height:84px;border-radius:50%;background:#D40612;border:3px solid #FBF6EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .15s}
+.yt button:hover .play{transform:scale(1.06)}
+.yt .ph-note{position:absolute;left:16px;bottom:14px;color:#FBF6EE;font-size:13px;font-weight:600;opacity:.9}
 
 /* minőség */
 .quality{padding-top:clamp(56px,6vw,88px);padding-bottom:clamp(48px,5vw,72px)}
@@ -88,18 +95,18 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 
 /* rólunk */
 .about{background:#044381;color:#FBF6EE}
-.about .wrap{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:56px}
-.about-txt{flex:1.1 1 460px;min-width:0}
+.about .wrap{padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.about-grid{display:flex;flex-wrap:wrap;align-items:flex-end;gap:40px 64px}
+.about-txt{flex:1.4 1 520px;min-width:0}
 .about h2{margin:10px 0 0;font-size:clamp(36px,4vw,52px);line-height:1.08;font-weight:700}
-.about p{margin:18px 0 0;max-width:580px;font-size:18px;line-height:1.6}
-.stats{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.about p{margin:18px 0 0;max-width:640px;font-size:18px;line-height:1.6}
+.stats{flex:1 1 340px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .stats div{border-top:1px solid rgba(251,246,238,.4);padding-top:14px}
 .stats dt{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:38px;font-weight:700;line-height:1}
 .stats dd{margin:6px 0 0;font-size:14px;color:#E8D9C2}
-.about-photo{flex:1 1 400px;min-width:0}
-.ph{aspect-ratio:4/5;border:2px dashed #E8D9C2;border-radius:14px;background:repeating-linear-gradient(135deg,rgba(251,246,238,.06) 0 14px,transparent 14px 28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:32px;color:#E8D9C2}
-.ph strong{font-family:'Barlow Condensed',Barlow,sans-serif;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#FBF6EE}
-.ph span{font-size:15px;line-height:1.5;max-width:300px}
+.plant{margin:48px 0 0;position:relative}
+.plant img{display:block;width:100%;aspect-ratio:1668/540;object-fit:cover;border-radius:14px;border:2px solid #93711F}
+.plant figcaption{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:14px;color:#E8D9C2}
 
 /* kapcsolat */
 .contact .wrap{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);display:flex;flex-wrap:wrap;gap:40px}
@@ -114,29 +121,39 @@ footer a{color:#FBF6EE}
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;padding-bottom:4px}
  .chips button{flex:0 0 auto;white-space:nowrap}
- .hero-in{gap:36px}
+ .hero{min-height:0;align-items:flex-end}
+ .hero-bg{position:relative;height:auto;aspect-ratio:4/3;object-position:78% 60%}
+ .hero{flex-direction:column;align-items:stretch}
+ .hero-shade{background:linear-gradient(180deg,rgba(4,52,108,0) 18%,rgba(3,34,78,.97) 38%)}
+ .hero-in{margin-top:-90px;padding-top:0}
  .lead{font-size:18px}
- .xbar{font-size:13px}
 }
 
-/* jegyzetek */
-.wf-notes{position:fixed;right:16px;bottom:16px;z-index:50;font-family:Inter,Barlow,system-ui,sans-serif;max-width:min(400px,calc(100vw - 32px))}
-.wf-notes summary{list-style:none;cursor:pointer;margin-left:auto;width:max-content;padding:12px 18px;min-height:44px;background:#FFE45C;color:#1C1C1A;border:1px solid #1C1C1A;border-radius:999px;font-size:14px;font-weight:600}
-.wf-notes summary::-webkit-details-marker{display:none}
-.wf-panel{margin-bottom:10px;padding:18px;background:#FFFFFF;color:#1C1C1A;border:1px solid #1C1C1A;border-radius:10px;max-height:70vh;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-.wf-panel li{margin:0 0 14px}.wf-panel strong{display:block;font-size:13px;margin-bottom:2px}.wf-panel li span{font-size:13px;line-height:1.5;color:#3F3F3C}
-.wf-notes[open]{display:flex;flex-direction:column-reverse}
-.new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;background:#D40612;color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;vertical-align:1px}
+/* süti-beállítások */
+.ck{position:fixed;inset:0;z-index:60;background:rgba(3,34,78,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.ck.open{display:flex}
+.ck-box{width:min(520px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#FBF6EE;color:#044381;border-radius:14px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.ck-box h2{margin:0 0 8px;font-size:26px}
+.ck-box p{margin:0;font-size:15px;line-height:1.55;color:#3E4A6B}
+.ck-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:16px 0;border-top:1px solid #DCCBB0}
+.ck-row:first-of-type{margin-top:16px}
+.ck-row strong{display:block;font-size:16px;margin-bottom:4px}
+.sw{position:relative;flex:0 0 auto;width:52px;height:30px;margin-top:2px}
+.sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#B89F73;transition:background .15s;pointer-events:none}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#FFF;transition:transform .15s}
+.sw input:checked+span{background:#044381}.sw input:checked+span::after{transform:translateX(22px)}
+.sw input:disabled+span{opacity:.6}
+.sw input:focus-visible+span{outline:3px solid #D40612;outline-offset:2px}
+.ck-act{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:8px}
+.ck-act button{min-height:46px;padding:0 20px;border-radius:6px;font:inherit;font-weight:600;cursor:pointer}
+.yt-consent{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:rgba(3,34,78,.88);color:#FBF6EE;font-size:15px;line-height:1.5}
+.yt-consent.show{display:flex}
+.yt-consent p{margin:0;max-width:460px}
+.yt-consent a{color:#FBF6EE}
 </style>
 </head>
 <body>
-
-<!-- Karácsonyi elemek: .xmas-only (január elején törölhetők) -->
-<div class="xbar xmas-only" role="note">
- <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
- <span data-t="xbar">Kellemes ünnepeket kíván a Tolle!</span>
- <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FBF6EE" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>
-</div>
 
 <header>
  <div class="wrap hdr">
@@ -157,32 +174,40 @@ footer a{color:#FBF6EE}
 </header>
 
 <main>
-<section class="hero pin" aria-labelledby="h1">
+<section class="hero" aria-labelledby="h1">
+ <img class="hero-bg" src="../../assets/kepek/xmas_packshot.jpg" alt="Az új Tolle tejek és trappisták karácsonyi konyhában" data-t-alt="teaserAlt">
+ <div class="hero-shade" aria-hidden="true"></div>
+ <div class="snow xmas-only" aria-hidden="true"></div>
  <div class="wrap hero-in">
   <div class="hero-txt">
-   <p class="eyebrow" data-t="eyebrow">Megújul a Tolle</p>
+   <p class="eyebrow" data-t="eyebrow">Kellemes ünnepeket · Megújul a Tolle</p>
    <h1 id="h1" data-t="h1">Hamarosan kibonthatod.</h1>
    <p class="lead" data-t="lead">Új csomagolásban érkeznek a Tolle termékek. <strong>A külső megújul, a megszokott Tolle minőség változatlan marad.</strong></p>
    <div class="oldsite">
     <p data-t="oldsite">Amíg elkészül az új honlapunk, bátran látogasd meg a régit. Ott találod a részletes termékadatokat és a kereskedelmi partnereknek szóló logisztikai információkat is.</p>
-    <a class="btn btn-ghost" href="https://archiv.tolle.hu" data-href-note="archív cím egyeztetendő"><span data-t="oldsiteBtn">Tovább a régi honlapra</span>
+    <a class="btn btn-light oldlink" href="https://archiv.tolle.hu"><span data-t="oldsiteBtn">Tovább a régi honlapra</span>
      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-   </div>
-  </div>
-  <div class="hero-media">
-   <div class="teaser">
-    <img src="../../assets/kepek/xmas_packshot.jpg" alt="Az új Tolle tejek és trappisták karácsonyi konyhában" data-t-alt="teaserAlt">
-    <div class="snow xmas-only" aria-hidden="true"></div>
-    <button type="button" class="play" aria-label="Teaser lejátszása" data-t-aria="play">
-     <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg>
-    </button>
-    <span class="tag" data-t="tag">Karácsonyi teaser · 15 mp</span>
    </div>
   </div>
  </div>
 </section>
 
 <div class="ribbon" style="max-width:720px;margin:-1px auto 0;padding:10px 40px;background:#D40612;color:#FBF6EE;text-align:center;font-family:'Barlow Condensed',Barlow,sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase" data-t="ribbon">Új doboz. A jól megszokott Tolle minőség.</div>
+
+<section class="video wrap" aria-labelledby="hv">
+ <div class="video-head" style="max-width:1040px;margin-left:auto;margin-right:auto">
+  <div><p class="eyebrow" data-t="vEyebrow">Teaser</p><h2 id="hv" data-t="vTitle">Nézd meg, mi készül</h2></div>
+ </div>
+ <div class="yt" id="yt">
+  <img src="../../assets/kepek/k26.jpg" alt="" style="object-position:center 40%">
+  <button type="button" aria-label="Teaser lejátszása" data-t-aria="play"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg></span></button>
+  <div class="yt-consent" id="ytConsent" role="dialog" aria-live="polite">
+   <p data-t="ytConsent">A videó a YouTube-ról töltődik be. Lejátszáskor a Google adatot kaphat a böngésződről. Részletek az <a href="jogi.html#adatkezeles">adatkezelési tájékoztatóban</a>.</p>
+   <button type="button" class="btn btn-light" id="ytAllow" data-t="ytAllow">Engedélyezem és lejátszom</button>
+  </div>
+  <span class="ph-note" id="ytnote">[YouTube-videó helye – a feltöltés után kerül be]</span>
+ </div>
+</section>
 
 <section class="quality wrap" aria-labelledby="hq">
  <p class="eyebrow" data-t="qEyebrow">Ami változik, és ami nem</p>
@@ -219,12 +244,14 @@ footer a{color:#FBF6EE}
 
 <section id="rolunk" class="about" aria-labelledby="ha">
  <div class="wrap">
-  <div class="about-txt">
-   <p class="eyebrow" style="color:#E8D9C2" data-t="aEyebrow">Rólunk</p>
-   <h2 id="ha" data-t="aTitle">Szekszárdról, 1955 óta</h2>
-   <p data-t="a1">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. Cégünk elődje 1955-ben alakult. Ma Magyarország legnagyobb félkeménysajt-gyártója vagyunk, és az ország kevés 100%-ban magyar tulajdonú tejfeldolgozójának egyike.</p>
-   <p data-t="a2">A Tolle név 2001 óta szerepel a termékeinken. Elsőként hoztuk a piacra a szeletelt ömlesztett sajtot, később érkezett az ESL tej és kakaó, a Light és a laktózmentes termékek és a Mini trappista.</p>
-   <p data-t="a3">Amiben nem engedünk: jó alapanyag, szigorú minőség- és higiéniai ellenőrzés, IFS Food szerinti gyártás. Ezért marad a minőség akkor is, amikor a doboz megújul.</p>
+  <div class="about-grid">
+   <div class="about-txt">
+    <p class="eyebrow" style="color:#E8D9C2" data-t="aEyebrow">Rólunk</p>
+    <h2 id="ha" data-t="aTitle">Szekszárdról, 1955 óta</h2>
+    <p data-t="a1">A Tolle termékeket a szekszárdi TOLNATEJ Zrt. készíti. Cégünk elődje 1955-ben alakult. Ma Magyarország legnagyobb félkeménysajt-gyártója vagyunk, és az ország kevés 100%-ban magyar tulajdonú tejfeldolgozójának egyike.</p>
+    <p data-t="a2">A Tolle név 2001 óta szerepel a termékeinken. Elsőként hoztuk a piacra a szeletelt ömlesztett sajtot, később érkezett az ESL tej és kakaó, a Light és a laktózmentes termékek és a Mini trappista.</p>
+    <p data-t="a3">Amiben nem engedünk: jó alapanyag, szigorú minőség- és higiéniai ellenőrzés, IFS Food szerinti gyártás. Ezért marad a minőség akkor is, amikor a doboz megújul.</p>
+   </div>
    <dl class="stats">
     <div><dt>1955</dt><dd data-t="s1">elődünk alapítása</dd></div>
     <div><dt data-t="s2v">~250 M liter</dt><dd data-t="s2">feldolgozott tej évente</dd></div>
@@ -232,13 +259,10 @@ footer a{color:#FBF6EE}
     <div><dt>IFS Food</dt><dd data-t="s4">szerinti gyártás</dd></div>
    </dl>
   </div>
-  <div class="about-photo">
-   <div class="ph">
-    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FBF6EE" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M7 17h2M12 17h2M17 17h1"/></svg>
-    <strong>Valós üzemi fotó</strong>
-    <span>A Tolnatejtől kérjük, pl. sajtüzem, gyártósor vagy a szekszárdi telephely. Ide nem AI-kép kerül.</span>
-   </div>
-  </div>
+  <figure class="plant">
+   <img src="../../assets/kepek/tolnatej_uzem.jpg" alt="A TOLNATEJ Zrt. szekszárdi telephelye légifelvételen" data-t-alt="plantAlt" width="1668" height="540">
+   <figcaption><span data-t="plantCap">A TOLNATEJ szekszárdi telephelye, Keselyűsi út 26.</span><span data-t="plantCredit">Fotó: TOLNATEJ Zrt.</span></figcaption>
+  </figure>
  </div>
 </section>
 
@@ -266,42 +290,37 @@ footer a{color:#FBF6EE}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
    <p style="margin:0">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26. · Pf. 9.<br>Tel.: <a href="tel:+3674528240">74/528-240</a> · <a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></p>
    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-content:flex-start;max-width:600px">
-    <a href="https://archiv.tolle.hu" data-t="fOld">Régi honlap</a><a href="#" data-t="fLegal">Jognyilatkozat</a><a href="#" data-t="fCompany">Cégadatok</a><a href="#" data-t="fPrivacy">Adatkezelési tájékoztató</a><a href="#" data-t="fCookie">Süti-beállítások</a>
+    <a href="https://archiv.tolle.hu" class="oldlink" data-t="fOld">Régi honlap</a><a href="jogi.html#jognyilatkozat" data-t="fLegal">Jognyilatkozat</a><a href="jogi.html#cegadatok" data-t="fCompany">Cégadatok</a><a href="jogi.html#adatkezeles" data-t="fPrivacy">Adatkezelési tájékoztató</a><a href="#" id="cookieOpen" data-t="fCookie">Süti-beállítások</a>
    </div>
   </div>
   <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(251,246,238,.25);font-size:14px">© 2026 TOLNATEJ Zrt. · Szekszárd</p>
  </div>
 </footer>
 
-<details class="wf-notes">
-<summary>Jegyzetek</summary>
-<div class="wf-panel">
-<p style="margin:0 0 14px;font-size:12px;color:#5E5E5A">2026.12.17. – az ügyfél visszajelzései átvezetve (<span class="new">ÚJ</span> = változott)</p>
-<ol style="margin:0;padding:0;list-style:none">
-<li><strong>1. Karácsonyi megjelenés <span class="new">ÚJ</span></strong><span>Piros ünnepi sáv, karácsonyi packshot, finom hóesés a teaseren (mozgáscsökkentés-beállításnál áll). Minden karácsonyi elem .xmas-only osztályú, január elején egy sorral kikapcsolható, a szöveg marad.</span></li>
-<li><strong>2. Teaser <span class="new">ÚJ</span></strong><span>Poszterkép a karácsonyi film utolsó kockája (packshot). 15 mp, nyelvenként külön fájl (HU/EN/RO), kattintásra hanggal indul.</span></li>
-<li><strong>3. Hírlevél kikerült <span class="new">ÚJ</span></strong><span>Nincs e-mail-gyűjtés és feliratkozás-gomb. Nincs hozzájárulási checkbox sem.</span></li>
-<li><strong>4. Régi honlap linkje <span class="new">ÚJ</span></strong><span>A bevezető szöveg alatt és a láblécben. A logisztikai adatok ott maradnak, ezen az oldalon nincs logisztikai tábla. A régi oldal archív címe egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv), az IT-t Réka viszi.</span></li>
-<li><strong>5. Minőség-üzenet <span class="new">ÚJ</span></strong><span>A bevezetőben, a piros szalagon és egy külön „Ami új / Ami marad” blokkban. A csomagolás-szöveg minden Tolle termékre szól, nem csak tejre és sajtra.</span></li>
-<li><strong>6. Termékek</strong><span>Minden termék kikerül, a mostani kategóriák szerinti szűrővel (a demóban működik). Kártyára kattintva egyszerű adatlap: leírás, kiszerelés, összetevők, tápérték.</span></li>
-<li><strong>7. Rólunk <span class="new">ÚJ</span></strong><span>Bővítve cégtörténettel és értékekkel; az adatok a mostani tolle.hu Cégtörténet és Márka oldaláról vannak (1955, ~250 M liter/év, IFS Food, 2001). Tolnatej ellenőrizze. Valós üzemi fotót kérünk.</span></li>
-<li><strong>8. Nyelvek <span class="new">ÚJ</span></strong><span>HU / EN / RO kapcsoló működik (?lang=en, ?lang=ro is). A román szöveget anyanyelvi lektor nézze át. A szlogen minden nyelven magyarul marad – egyeztetendő.</span></li>
-<li><strong>9. Kimarad</strong><span>Képzések, Tejinárium, Karrier, Pályázatok. A régi URL-ek 301-gyel az archív oldal megfelelő aloldalára mutassanak. Ha van futó EU-s pályázat, a kötelező infó legalább lábléc-linkként maradjon.</span></li>
-<li><strong>10. Lábléc + jogi</strong><span>Jognyilatkozat, Cégadatok, Adatkezelési tájékoztató, süti-beállítások (süti-banner kötelező).</span></li>
-</ol>
-<p style="margin:4px 0 0;font-size:12px;color:#5E5E5A">Átmeneti oldal, max. 1 hónapig. DOUPLA, 2026. december</p></div>
-</details>
+
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT">
+ <div class="ck-box">
+  <h2 id="ckT" data-t="ckTitle">Süti-beállítások</h2>
+  <p data-t="ckIntro">Ez az oldal nem használ követő vagy hirdetési sütiket. Csak azt tároljuk a böngésződben, amit itt beállítasz, és a beágyazott videó is csak a hozzájárulásoddal töltődik be.</p>
+  <div class="ck-row"><div><strong data-t="ckNecT">Szükséges</strong><p data-t="ckNecP">A nyelv és a süti-beállítás megjegyzése. Nem kapcsolható ki.</p></div><label class="sw"><input type="checkbox" checked disabled aria-label="Szükséges"><span></span></label></div>
+  <div class="ck-row"><div><strong data-t="ckYtT">Beágyazott videó (YouTube)</strong><p data-t="ckYtP">A teaser lejátszásához a YouTube (Google Ireland Ltd.) tartalma töltődik be.</p></div><label class="sw"><input type="checkbox" id="ckYt" aria-label="YouTube"><span></span></label></div>
+  <div class="ck-act">
+   <button type="button" id="ckSave" style="background:transparent;color:#044381;border:1px solid #044381" data-t="ckSave">Mentés</button>
+   <button type="button" id="ckAll" style="background:#044381;color:#FBF6EE;border:0" data-t="ckAll">Mindet elfogadom</button>
+  </div>
+ </div>
+</div>
 
 <script>
 (function(){
 var T={
  en:{
   xbar:"Happy holidays from Tolle!",navProducts:"Products",navAbout:"About us",navContact:"Contact",
-  eyebrow:"Tolle has a new look",h1:"Coming soon. Ready to unwrap.",
+  eyebrow:"Happy holidays · Tolle has a new look",h1:"Coming soon. Ready to unwrap.",
   lead:"Tolle products are arriving in new packaging. <strong>The look is new; the Tolle quality you know stays exactly the same.</strong>",
   oldsite:"Until our new website is ready, feel free to visit the old one. You'll find detailed product information there, as well as logistics information for our trade partners.",
   oldsiteBtn:"Go to the old website",teaserAlt:"The new Tolle milks and Trappista cheeses in a Christmas kitchen",play:"Play teaser",tag:"Christmas teaser · 15 sec",
-  ribbon:"New box. The Tolle quality you know.",
+  ribbon:"New box. The Tolle quality you know.",vEyebrow:"Teaser",vTitle:"See what's coming",
   qEyebrow:"What changes, and what doesn't",qTitle:"The box is new. The quality is the one you know.",
   q1t:"What's new",q1p:"Fresh, modern packaging on Tolle products, so we're easier to spot on the shelf.",
   q2t:"What stays",q2p:"The Tolle quality you know. The same plant in Szekszárd, the same strict quality and hygiene standards.",
@@ -314,15 +333,19 @@ var T={
   s1:"our predecessor founded",s2v:"~250 M litres",s2:"of milk processed each year",s3:"Hungarian-owned",s4:"certified production",
   cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
   fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
-  fat:"FAT",empty:"New products are coming soon in this category."
+  fat:"FAT",empty:"New products are coming soon in this category.",
+  plantAlt:"Aerial photo of the TOLNATEJ Zrt. site in Szekszárd",plantCap:"The TOLNATEJ site in Szekszárd, Keselyűsi út 26.",plantCredit:"Photo: TOLNATEJ Zrt.",
+  ytConsent:"The video is loaded from YouTube. When it plays, Google may receive data about your browser. See our <a href=\"jogi.html#adatkezeles\">privacy notice</a> (in Hungarian) for details.",ytAllow:"Allow and play",
+  ckTitle:"Cookie settings",ckIntro:"This site uses no tracking or advertising cookies. We only store what you set here in your browser, and the embedded video loads only with your consent.",
+  ckNecT:"Necessary",ckNecP:"Remembers your language and cookie choice. Always on.",ckYtT:"Embedded video (YouTube)",ckYtP:"Playing the teaser loads content from YouTube (Google Ireland Ltd.).",ckSave:"Save",ckAll:"Accept all"
  },
  ro:{
   xbar:"Sărbători fericite de la Tolle!",navProducts:"Produse",navAbout:"Despre noi",navContact:"Contact",
-  eyebrow:"Tolle se înnoiește",h1:"În curând, gata de despachetat.",
+  eyebrow:"Sărbători fericite · Tolle se înnoiește",h1:"În curând, gata de despachetat.",
   lead:"Produsele Tolle sosesc într-un ambalaj nou. <strong>Aspectul se schimbă, calitatea Tolle pe care o cunoști rămâne neschimbată.</strong>",
   oldsite:"Până când noul nostru site este gata, te invităm să vizitezi site-ul vechi. Acolo găsești informații detaliate despre produse, precum și informațiile logistice pentru partenerii comerciali.",
   oldsiteBtn:"Mergi la site-ul vechi",teaserAlt:"Noile produse Tolle, lapte și brânză Trappista, într-o bucătărie de Crăciun",play:"Pornește teaserul",tag:"Teaser de Crăciun · 15 sec",
-  ribbon:"Ambalaj nou. Aceeași calitate Tolle.",
+  ribbon:"Ambalaj nou. Aceeași calitate Tolle.",vEyebrow:"Teaser",vTitle:"Vezi ce pregătim",
   qEyebrow:"Ce se schimbă și ce rămâne",qTitle:"Ambalajul e nou. Calitatea e cea cunoscută.",
   q1t:"Ce e nou",q1p:"Un ambalaj nou și modern pentru produsele Tolle, ca să ne găsești mai ușor pe raft.",
   q2t:"Ce rămâne",q2p:"Calitatea Tolle pe care o cunoști. Aceeași fabrică din Szekszárd, aceleași standarde stricte de calitate și igienă.",
@@ -335,7 +358,11 @@ var T={
   s1:"înființarea predecesorului",s2v:"~250 mil. litri",s2:"de lapte procesat anual",s3:"capital maghiar",s4:"producție certificată",
   cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
   fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
-  fat:"GRĂSIME",empty:"În curând, produse noi în această categorie."
+  fat:"GRĂSIME",empty:"În curând, produse noi în această categorie.",
+  plantAlt:"Fotografie aeriană a sediului TOLNATEJ Zrt. din Szekszárd",plantCap:"Sediul TOLNATEJ din Szekszárd, Keselyűsi út 26.",plantCredit:"Foto: TOLNATEJ Zrt.",
+  ytConsent:"Videoclipul se încarcă de pe YouTube. La redare, Google poate primi date despre browserul tău. Detalii în <a href=\"jogi.html#adatkezeles\">nota de informare</a> (în limba maghiară).",ytAllow:"Permit și redau",
+  ckTitle:"Setări cookie",ckIntro:"Acest site nu folosește cookie-uri de urmărire sau de publicitate. Stocăm în browserul tău doar ce setezi aici, iar videoclipul încorporat se încarcă numai cu acordul tău.",
+  ckNecT:"Necesare",ckNecP:"Rețin limba și opțiunea privind cookie-urile. Mereu active.",ckYtT:"Videoclip încorporat (YouTube)",ckYtP:"Redarea teaserului încarcă conținut de pe YouTube (Google Ireland Ltd.).",ckSave:"Salvează",ckAll:"Accept toate"
  }
 };
 var HU={fat:"ZSÍR",empty:"Ebben a kategóriában hamarosan érkeznek a termékek."};
@@ -388,12 +415,47 @@ function setLang(l){
  document.querySelectorAll("[data-t-alt]").forEach(function(el){el.alt=tr(el.dataset.tAlt)});
  document.querySelectorAll("[data-t-aria]").forEach(function(el){el.setAttribute("aria-label",tr(el.dataset.tAria))});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
- renderChips();renderProducts();
+ renderChips();renderProducts();if(window.setupYT)setupYT();
+ var OLD="https://archiv.tolle.hu"+(l==="hu"?"/":"/"+l+"/");
+ document.querySelectorAll(".oldlink").forEach(function(a){a.href=OLD});
+ try{localStorage.setItem("tolle_lang",l)}catch(e){}
  try{var u=new URL(location.href);if(l==="hu")u.searchParams.delete("lang");else u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
 }
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
+// YouTube: a feltöltés után ide kerülnek a videó-azonosítók nyelvenként (pl. "dQw4w9WgXcQ")
+var YT={hu:"",en:"",ro:""};
+function ytId(){return YT[lang]||YT.hu}
+window.setupYT=setupYT;function setupYT(){
+ var box=document.getElementById("yt"),id=ytId(),img=box.querySelector("img"),note=document.getElementById("ytnote");
+ var old=box.querySelector("iframe");if(old){old.remove();box.querySelector("button").style.display="";img.style.display=""}
+ if(id){img.src="https://i.ytimg.com/vi/"+id+"/maxresdefault.jpg";img.style.objectPosition="center";if(note)note.style.display="none"}
+}
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function ytOk(){return store.get("tolle_ck_yt")==="1"}
+function playYT(){
+ var id=ytId(),box=document.getElementById("yt");if(!id)return;
+ document.getElementById("ytConsent").classList.remove("show");
+ var f=document.createElement("iframe");
+ f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&modestbranding=1&playsinline=1&hl="+lang;
+ f.title="Tolle teaser";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+ box.appendChild(f);box.querySelector("button").style.display="none";box.querySelector("img").style.display="none";
+}
+document.querySelector("#yt button").addEventListener("click",function(){
+ if(!ytId())return;
+ if(ytOk())playYT();else document.getElementById("ytConsent").classList.add("show");
+});
+document.getElementById("ytAllow").addEventListener("click",function(){store.set("tolle_ck_yt","1");playYT()});
+var ck=document.getElementById("ck"),ckYt=document.getElementById("ckYt"),lastFocus=null;
+function openCk(e){if(e)e.preventDefault();lastFocus=document.activeElement;ckYt.checked=ytOk();ck.classList.add("open");document.getElementById("ckSave").focus()}
+function closeCk(){ck.classList.remove("open");if(lastFocus)lastFocus.focus()}
+document.getElementById("cookieOpen").addEventListener("click",openCk);
+document.getElementById("ckSave").addEventListener("click",function(){store.set("tolle_ck_yt",ckYt.checked?"1":"0");closeCk()});
+document.getElementById("ckAll").addEventListener("click",function(){store.set("tolle_ck_yt","1");closeCk()});
+ck.addEventListener("click",function(e){if(e.target===ck)closeCk()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ck.classList.contains("open"))closeCk()});
+if(location.hash==="#sutik")openCk();document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.lang)}});
 var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
-setLang(q||"hu");
+var saved=null;try{saved=localStorage.getItem("tolle_lang")}catch(e){}
+setLang(q||saved||"hu");
 })();
 </script>
 </body>
