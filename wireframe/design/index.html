@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tolle átmeneti oldal – Tolle A design · DOUPLA</title>
-<link rel="icon" href="../tolle_logo.png">
+<link rel="icon" href="../tolle_logo.svg" type="image/svg+xml"><link rel="icon" href="../tolle_logo.png" type="image/png">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 *{box-sizing:border-box}
@@ -210,7 +210,7 @@ footer a{color:#FBF6EE}
 
 <header>
  <div class="wrap hdr">
-  <img src="../tolle_logo.png" alt="Tolle" style="height:52px;width:auto;display:block">
+  <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop"><img src="../tolle_logo.svg" alt="Tolle" width="92" height="52" style="height:52px;width:auto;display:block"></a>
   <nav aria-label="Fő menü">
    <div class="nav-links">
     <a href="#termekek" data-t="navProducts">Termékek</a>
@@ -334,7 +334,7 @@ footer a{color:#FBF6EE}
 <footer>
  <div class="wrap" style="padding-top:56px;padding-bottom:32px">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-bottom:36px;border-bottom:1px solid rgba(251,246,238,.25)">
-   <img src="../tolle_logo.png" alt="Tolle" style="height:64px;width:auto;display:block">
+   <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop2"><img src="../tolle_logo.svg" alt="Tolle" width="114" height="64" style="height:64px;width:auto;display:block"></a>
    <p style="margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.15" id="slogan" data-t="fSlogan">Tolle, a világ finomabb tőle.</p>
   </div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
@@ -397,7 +397,7 @@ var T={
   a3:"What we never compromise on: good raw materials, strict quality and hygiene controls, and production to the IFS Food standard. The new packaging doesn't change any of this.",
   s1:"our predecessor founded",s2v:"~250 M litres",s2:"of milk processed each year",s3:"Hungarian-owned",s4:"certified production",
   cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
-  fSlogan:"",fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
+  toTop:"Tolle – back to top",toTop2:"Tolle – back to top",fSlogan:"",fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
   fat:"FAT",empty:"New products are coming soon in this category.",
   heroVideo:"Watch our holiday video",ytLater:"Not now",vmSoon:"The video is coming soon.",vmLabel:"Tolle holiday video",close:"Close",
   plantAlt:"Aerial photo of the TOLNATEJ Zrt. site in Szekszárd",plantCap:"The TOLNATEJ site in Szekszárd, Keselyűsi út 26.",plantCredit:"Photo: TOLNATEJ Zrt.",
@@ -423,7 +423,7 @@ var T={
   a3:"La ce nu renunțăm niciodată: materii prime bune, controale stricte de calitate și igienă, producție conform standardului IFS Food. Noul ambalaj nu schimbă nimic din toate acestea.",
   s1:"înființarea predecesorului",s2v:"~250 mil. litri",s2:"de lapte procesat anual",s3:"capital maghiar",s4:"producție certificată",
   cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
-  fSlogan:"Tolle. Face lumea mai gustoasă.",fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
+  toTop:"Tolle – înapoi sus",toTop2:"Tolle – înapoi sus",fSlogan:"Tolle. Face lumea mai gustoasă.",fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
   fat:"GRĂSIME",empty:"În curând, produse noi în această categorie.",
   heroVideo:"Urmărește videoclipul de sărbători",ytLater:"Nu acum",vmSoon:"Videoclipul vine în curând.",vmLabel:"Videoclipul de sărbători Tolle",close:"Închide",
   plantAlt:"Fotografie aeriană a sediului TOLNATEJ Zrt. din Szekszárd",plantCap:"Sediul TOLNATEJ din Szekszárd, Keselyűsi út 26.",plantCredit:"Foto: TOLNATEJ Zrt.",
@@ -597,6 +597,15 @@ var q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
 var saved=null;try{saved=localStorage.getItem("tolle_lang")}catch(e){}
 setLang(q||saved||"hu");
 })();
+</script>
+<script>
+/* logó: kattintásra mindig az oldal tetejére görget */
+document.querySelectorAll(".totop").forEach(function(a){a.addEventListener("click",function(e){
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();
+ var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({top:0,behavior:rm?"auto":"smooth"});
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+})});
 </script>
 </body>
 </html>
