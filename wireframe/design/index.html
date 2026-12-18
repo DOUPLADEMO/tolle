@@ -79,7 +79,10 @@ header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;
 .products .wrap{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px);display:flex;flex-direction:column;gap:28px}
 .products h2{margin:8px 0 0;font-size:clamp(32px,3.4vw,44px);line-height:1.1;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#FBF6EE;color:#044381;border:1px solid #B89F73}
+.chips button,.chips a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;background:#FBF6EE;color:#044381;border:1px solid #B89F73;text-decoration:none}
+.chips a{border-style:dashed}
+.chips a:hover,.chips a:focus-visible{background:#044381;color:#FBF6EE;border-color:#044381}
+.chips a svg{width:12px;height:12px;flex:0 0 auto}
 .chips button[aria-pressed="true"]{background:#044381;color:#FBF6EE;border-color:#044381}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .pcard{display:flex;flex-direction:column;overflow:hidden;border:1px solid #DCCBB0;border-radius:10px;background:#FBF6EE;color:#044381;text-decoration:none}
@@ -146,7 +149,7 @@ footer a{color:#FBF6EE}
  .qgrid{grid-template-columns:1fr}
  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-24px;padding-right:24px;padding-bottom:4px}
- .chips button{flex:0 0 auto;white-space:nowrap}
+ .chips button,.chips a{flex:0 0 auto;white-space:nowrap}
  .hero{min-height:0;align-items:flex-end}
  .hero-bg{position:relative;height:auto;aspect-ratio:4/3;object-position:78% 60%}
  .hero{flex-direction:column;align-items:stretch}
@@ -431,11 +434,11 @@ var T={
 };
 var HU={fat:"ZSÍR",empty:"Ebben a kategóriában hamarosan érkeznek a termékek."};
 var CATS=[
- ["all","Összes","All","Toate"],["new","Új termékek","New products","Produse noi"],["milk","Tej és kakaó","Milk and cocoa","Lapte și cacao"],
+ ["all","Összes","All","Toate"],["milk","Tej és kakaó","Milk and cocoa","Lapte și cacao"],
  ["uht","UHT termékek","UHT products","Produse UHT"],["cheese","Sajtok","Cheeses","Brânzeturi"],["sour","Tejföl, kefir és joghurt","Sour cream, kefir and yoghurt","Smântână, chefir și iaurt"],
  ["curd","Túró és túródesszert","Cottage cheese and desserts","Brânză de vaci și deserturi"],["spread","Ömlesztett sajtkrémek, cikkelyes sajtok","Processed cheese spreads and wedges","Brânză topită tartinabilă și triunghiuri"],
- ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt"],
- ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro"],["powder","Porított termékek","Powdered products","Produse sub formă de pudră"]
+ ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt","category/tolle-fitt/"],
+ ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro","category/tolle-gasztro/gasztro/"],["powder","Porított termékek","Powdered products","Produse sub formă de pudră","category/poritott-termekek/"]
 ];
 var LI={hu:0,en:1,ro:2}, lang="hu", cat="all";
 var huText={}, huAlt={}, huAria={};
@@ -444,8 +447,18 @@ document.querySelectorAll("[data-t-alt]").forEach(function(el){huAlt[el.dataset.
 document.querySelectorAll("[data-t-aria]").forEach(function(el){huAria[el.dataset.tAria]=el.getAttribute("aria-label")});
 function tr(k){return lang==="hu"?(huText[k]||huAlt[k]||huAria[k]||HU[k]):T[lang][k]}
 function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1+LI[lang]];return k}
+/* csak a termékkel teli kategóriák szűrnek; az üres, archív úttal megadottak a régi oldal kategóriájára visznek, a többi üres kimarad */
+var ARCH="https://archiv.tolle.hu";
+var ARR='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+var ARCHT={hu:" (régi honlap, új lapon)",en:" (old website, opens in a new tab)",ro:" (site-ul vechi, filă nouă)"};
+function catCount(k){var n=0;for(var j=0;j<P.length;j++)if(P[j].cat===k)n++;return n}
 function renderChips(){
- var h="";CATS.forEach(function(c){h+='<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+c[1+LI[lang]]+'</button>'});
+ if(cat!=="all"&&!catCount(cat))cat="all";
+ var h="";CATS.forEach(function(c){
+  var name=c[1+LI[lang]];
+  if(c[0]==="all"||catCount(c[0]))h+='<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+name+'</button>';
+  else if(c[4])h+='<a class="oldcat" href="'+ARCH+(lang==="hu"?"/"+c[4]:"/"+lang+"/")+'" target="_blank" rel="noopener" aria-label="'+name+ARCHT[lang]+'">'+name+ARR+'</a>';
+ });
  var box=document.getElementById("chips");box.innerHTML=h;
  box.querySelectorAll("button").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;renderChips();renderProducts()}});
 }
