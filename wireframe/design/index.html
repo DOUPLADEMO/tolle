@@ -25,7 +25,10 @@ img{max-width:100%}
 
 /* fejléc */
 header{background:#FBF6EE;border-bottom:1px solid #DCCBB0;position:sticky;top:0;z-index:20}
-.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.totop{display:block;flex:0 0 auto}.totop img{display:block;width:auto}
+.hlogo{height:72px}.flogo{height:88px}
+@media (max-width:900px){.hlogo{height:60px}.flogo{height:72px}}
 .hdr nav{display:flex;align-items:center;gap:4px}
 .nav-links{display:flex;gap:4px}
 .nav-links a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-weight:600;color:#044381;text-decoration:none}
@@ -210,7 +213,7 @@ footer a{color:#FBF6EE}
 
 <header>
  <div class="wrap hdr">
-  <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop"><img src="../tolle_logo.svg" alt="Tolle" width="92" height="52" style="height:52px;width:auto;display:block"></a>
+  <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop"><img class="hlogo" src="../tolle_logo.svg" alt="Tolle" width="128" height="72"></a>
   <nav aria-label="Fő menü">
    <div class="nav-links">
     <a href="#termekek" data-t="navProducts">Termékek</a>
@@ -334,7 +337,7 @@ footer a{color:#FBF6EE}
 <footer>
  <div class="wrap" style="padding-top:56px;padding-bottom:32px">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-bottom:36px;border-bottom:1px solid rgba(251,246,238,.25)">
-   <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop2"><img src="../tolle_logo.svg" alt="Tolle" width="114" height="64" style="height:64px;width:auto;display:block"></a>
+   <a href="#" class="totop" aria-label="Tolle – az oldal tetejére" data-t-aria="toTop2"><img class="flogo" src="../tolle_logo.svg" alt="Tolle" width="156" height="88"></a>
    <p style="margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.15" id="slogan" data-t="fSlogan">Tolle, a világ finomabb tőle.</p>
   </div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
