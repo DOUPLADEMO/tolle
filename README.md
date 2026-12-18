@@ -17,6 +17,12 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `wireframe/design/termekek.js` (43 termék: név HU/EN/RO, kategória, zsír%, 24 px-es előnézet) és `wireframe/design/lazyimg.js` (lazy loader: elmosott előnézet → kiélesedés, IntersectionObserver, max. 3 párhuzamos letöltés); a kártyára kattintva nagyító nyílik az eredeti felbontású képpel (nyilak, Esc, fókusz-kezelés; a `index.html` végén)
 - `wireframe/fonts/` – saját tárhelyről töltött betűtípusok (Barlow, Barlow Condensed, Bitter; Google Fonts nélkül)
 - `assets/kepek/xmas_packshot.jpg` – a karácsonyi film utolsó kockája (hero háttér); `assets/kepek/tolnatej_uzem.jpg` – a szekszárdi telephely légifotója a tolle.hu-ról (szekhaz.jpg), Topaz Standard (Low Resolution V2) hű nagyítással, 3:1 kivágás
+- `hirlevel/karacsony-2026/` – karácsonyi hírlevél (2026.12.18.), Resend Broadcasthoz, feladó: info@tolnatej.hu
+  - `email.html` – a beküldendő levél (táblás, inline stílus, 600 px, mobilon egyhasábos; Outlook-feltételekkel). A képek abszolút URL-lel innen töltődnek: https://tolle.douplademo.com/hirlevel/karacsony-2026/img/
+  - `index.html` – nyilvános ügyfél-előnézet asztali/mobil váltóval: https://tolle.douplademo.com/hirlevel/karacsony-2026/ (noindex)
+  - YouTube-link: a két `href="x"` (videókép + gomb) cserélendő a teaser feltöltése után
+  - Leiratkozás: `{{{RESEND_UNSUBSCRIBE_URL}}}` (a Resend címzettenként tölti ki; Broadcast + Audience kell hozzá)
+  - Feltétel: a tolnatej.hu domaint hitelesíteni kell a Resendben (SPF/DKIM DNS-rekordok, Tolnatej IT)
 - `CNAME` – egyedi domain a GitHub Pages-hez
 
 ## Átmeneti oldal – belső jegyzetek (2026.12.17.)

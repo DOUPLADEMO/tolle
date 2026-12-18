@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tolle karácsonyi hírlevél – előnézet</title>
+<link rel="stylesheet" href="../../wireframe/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4ECDF;color:#044381;font-family:Barlow,system-ui,sans-serif}
+header{background:#044381;color:#FBF6EE}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.top{display:flex;align-items:center;gap:20px;padding:20px 0}
+.top img{height:56px;width:auto}
+.top h1{margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(22px,3vw,30px);line-height:1.15}
+.top p{margin:4px 0 0;font-size:15px;opacity:.85}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:28px 0 0;padding:18px 20px;background:#FBF6EE;border:1px solid #E3D6BF;border-radius:8px;font-size:15px;line-height:1.45}
+.meta dt{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B5216;font-size:14px;padding-top:1px}
+.meta dd{margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 16px}
+.tabs{display:inline-flex;background:#FBF6EE;border:1px solid #E3D6BF;border-radius:8px;padding:4px}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;color:#044381;padding:10px 18px;border-radius:6px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed="true"]{background:#044381;color:#FBF6EE}
+.bar a{color:#044381;font-weight:600}
+.stage{display:flex;justify-content:center;padding:28px 0 56px}
+.frame{background:#0E1527;border-radius:14px;box-shadow:0 18px 50px rgba(4,67,129,.18);overflow:hidden;transition:width .25s}
+.frame iframe{display:block;width:100%;height:1900px;border:0}
+.mobile{width:390px;border:10px solid #1b2333;border-radius:36px}
+.desktop{width:680px;max-width:100%}
+.note{font-size:14px;color:#6B5216;margin:0 0 8px}
+@media (max-width:720px){.mobile,.desktop{width:100%;border:0;border-radius:0}.tabs{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <img src="img/tolle-logo.png" alt="Tolle">
+  <div>
+   <h1>Karácsonyi hírlevél – előnézet</h1>
+   <p>Tolnatej · 2026. december · Készítette: DOUPLA</p>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <dl class="meta">
+  <dt>Feladó</dt><dd>Tolle &lt;info@tolnatej.hu&gt;</dd>
+  <dt>Tárgy</dt><dd>Kellemes ünnepeket kíván a Tolle!</dd>
+  <dt>Előszöveg</dt><dd>Köszönjük az idei közös munkát! Nézd meg ünnepi videónkat.</dd>
+  <dt>Videó</dt><dd>A YouTube-link a feltöltés után kerül a levélbe, addig a gombok nem visznek sehova.</dd>
+ </dl>
+ <div class="bar">
+  <div class="tabs" role="group" aria-label="Nézet">
+   <button type="button" data-v="desktop" aria-pressed="true">Asztali</button>
+   <button type="button" data-v="mobile" aria-pressed="false">Mobil</button>
+  </div>
+  <a href="email.html" target="_blank">A levél megnyitása külön lapon ↗</a>
+ </div>
+ <div class="stage">
+  <div class="frame desktop" id="frame"><iframe src="email.html" title="A hírlevél előnézete" id="ifr"></iframe></div>
+ </div>
+</main>
+<script>
+const f=document.getElementById('frame'),ifr=document.getElementById('ifr');
+function fit(){try{const d=ifr.contentDocument;ifr.style.height=d.documentElement.scrollHeight+'px'}catch(e){}}
+ifr.addEventListener('load',()=>{fit();setTimeout(fit,400);setTimeout(fit,1500)});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ f.className='frame '+b.dataset.v; setTimeout(fit,300);
+}));
+</script>
+</body>
+</html>
