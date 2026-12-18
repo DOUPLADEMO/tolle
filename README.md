@@ -35,3 +35,6 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - Rólunk: adatok a tolle.hu Cégtörténet/Márka oldaláról (1955, ~250 M liter/év, IFS Food, 2001) – Tolnatej ellenőrizze.
 - Jogi oldal: hiányzó adatok sárgával (tárhelyszolgáltató, DPO, megőrzési idők, hatálybalépés). Átnézi: Lőrincz Vera.
 - Nyelvek: HU/EN/RO; a román szöveget anyanyelvi lektor nézze át; a szlogen minden nyelven magyar – egyeztetendő. A jogi oldal egyelőre csak magyarul van.
+
+## Régi honlap linkjei (2026.12.18.)
+Az archiv.tolle.hu-nak még nincs DNS-rekordja, ezért minden régi-honlapos link (Régi honlap gombok, a Tolle fitt / Tolle gasztro / Porított termékek kategóriák HU/EN/RO-ban, a jogi oldal Tájékoztatók linkje) most a www.tolle.hu-ra mutat. Ha a tolle.hu átáll az új oldalra és a régi az archiv.tolle.hu-ra költözik: a `design/index.html`-ben az `ARCH` változót, a `design/jogi.html`-ben a Tájékoztatók linket kell átírni. Nyelvenkénti thumbnailek: `assets/kepek/xmas_thumb_{hu,en,ro}.jpg` (videóblokk és popup poszter).

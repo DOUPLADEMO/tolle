@@ -197,7 +197,7 @@ footer a{color:#FBF6EE}
 .vm-play{width:72px;height:72px;border-radius:50%;background:#D40612;border:3px solid #FBF6EE;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .vm-title{margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(26px,3.4vw,44px);line-height:1.1;color:#FBF6EE}
 .vm-msg p.vm-note{font-size:14px;color:#E8D9C2;max-width:480px}
-.vm-poster{position:absolute;inset:0;display:none;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#06306A url(../../assets/kepek/xmas_packshot.jpg) center/cover;align-items:center;justify-content:center}
+.vm-poster{position:absolute;inset:0;display:none;width:100%;height:100%;border:0;padding:0;margin:0;cursor:pointer;background:#06306A url(../../assets/kepek/xmas_thumb_hu.jpg) center/cover;align-items:center;justify-content:center}
 .vm-poster.show{display:flex}
 .vm-poster .vm-play{transition:transform .15s}.vm-poster:hover .vm-play{transform:scale(1.06)}
 .vm-poster:focus-visible{outline:3px solid #D40612;outline-offset:-3px}
@@ -254,7 +254,7 @@ footer a{color:#FBF6EE}
    <div class="hero-actions"><button type="button" class="btn btn-red" id="heroVideo"><span class="pl"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="#D40612"/></svg></span><span data-t="heroVideo">Nézd meg ünnepi videónkat</span></button></div>
    <div class="oldsite">
     <p data-t="oldsite">Weboldalunk még fejlesztés alatt áll.</p>
-    <a class="btn btn-light oldlink" href="https://archiv.tolle.hu"><span data-t="oldsiteBtn">A honlap korábbi verzióját itt éred el</span>
+    <a class="btn btn-light oldlink" href="https://www.tolle.hu/"><span data-t="oldsiteBtn">A honlap korábbi verzióját itt éred el</span>
      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
    </div>
   </div>
@@ -268,7 +268,7 @@ footer a{color:#FBF6EE}
   <div><p class="eyebrow" data-t="vEyebrow">Videó</p><h2 id="hv" data-t="vTitle">Nézd meg ünnepi videónkat!</h2></div>
  </div>
  <div class="yt" id="yt">
-  <img src="../../assets/kepek/k26.jpg" alt="" style="object-position:center 40%">
+  <img src="../../assets/kepek/xmas_thumb_hu.jpg" alt="" width="1600" height="900">
   <button type="button" aria-label="Teaser lejátszása" data-t-aria="play"><span class="play"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#FBF6EE"/></svg></span></button>
   <span class="ph-note" id="ytnote">[YouTube-videó helye – a feltöltés után kerül be]</span>
  </div>
@@ -355,7 +355,7 @@ footer a{color:#FBF6EE}
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
    <p style="margin:0">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26. · Pf. 9.<br>Tel.: <a href="tel:+3674528240">74/528-240</a> · <a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></p>
    <div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-content:flex-start;max-width:600px">
-    <a href="https://archiv.tolle.hu" class="oldlink" data-t="fOld">Régi honlap</a><a href="jogi.html#jognyilatkozat" data-t="fLegal">Jognyilatkozat</a><a href="jogi.html#cegadatok" data-t="fCompany">Cégadatok</a><a href="jogi.html#adatkezeles" data-t="fPrivacy">Adatkezelési tájékoztató</a><a href="#" id="cookieOpen" data-t="fCookie">Süti-beállítások</a>
+    <a href="https://www.tolle.hu/" class="oldlink" data-t="fOld">Régi honlap</a><a href="jogi.html#jognyilatkozat" data-t="fLegal">Jognyilatkozat</a><a href="jogi.html#cegadatok" data-t="fCompany">Cégadatok</a><a href="jogi.html#adatkezeles" data-t="fPrivacy">Adatkezelési tájékoztató</a><a href="#" id="cookieOpen" data-t="fCookie">Süti-beállítások</a>
    </div>
   </div>
   <p style="margin:32px 0 0;padding-top:20px;border-top:1px solid rgba(251,246,238,.25);font-size:14px">© 2026 TOLNATEJ Zrt. · Szekszárd</p>
@@ -452,8 +452,8 @@ var CATS=[
  ["all","Összes","All","Toate"],["milk","Tej és kakaó","Milk and cocoa","Lapte și cacao"],
  ["uht","UHT termékek","UHT products","Produse UHT"],["cheese","Sajtok","Cheeses","Brânzeturi"],["sour","Tejföl, kefir és joghurt","Sour cream, kefir and yoghurt","Smântână, chefir și iaurt"],
  ["curd","Túró és túródesszert","Cottage cheese and desserts","Brânză de vaci și deserturi"],["spread","Ömlesztett sajtkrémek, cikkelyes sajtok","Processed cheese spreads and wedges","Brânză topită tartinabilă și triunghiuri"],
- ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt","category/tolle-fitt/"],
- ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro","category/tolle-gasztro/gasztro/"],["powder","Porított termékek","Powdered products","Produse sub formă de pudră","category/poritott-termekek/"]
+ ["butter","Vaj, vajkrémek","Butter and butter spreads","Unt și creme de unt"],["lf","Laktózmentes","Lactose-free","Fără lactoză"],["fitt","Tolle fitt","Tolle fitt","Tolle fitt",["category/tolle-fitt/","en/category/tolle-fitt-en/","ro/category/tolle-fitt-ro/"]],
+ ["gastro","Tolle gasztro","Tolle gastro","Tolle gastro",["category/tolle-gasztro/gasztro/","en/category/tolle-gasztro-en/gasztro-en/","ro/category/tolle-horeca/"]],["powder","Porított termékek","Powdered products","Produse sub formă de pudră",["category/poritott-termekek/","en/category/demineralized-whey-powders/","ro/category/praf-de-zer-lapte-praf/"]]
 ];
 var LI={hu:0,en:1,ro:2}, lang="hu", cat="all";
 var huText={}, huAlt={}, huAria={};
@@ -463,7 +463,9 @@ document.querySelectorAll("[data-t-aria]").forEach(function(el){huAria[el.datase
 function tr(k){return lang==="hu"?(huText[k]||huAlt[k]||huAria[k]||HU[k]):T[lang][k]}
 function catName(k){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===k)return CATS[i][1+LI[lang]];return k}
 /* csak a termékkel teli kategóriák szűrnek; az üres, archív úttal megadottak a régi oldal kategóriájára visznek, a többi üres kimarad */
-var ARCH="https://archiv.tolle.hu";
+// a régi honlap címe: amíg az archiv.tolle.hu DNS-e nincs beállítva, a mostani tolle.hu-ra mutat.
+// Ha a tolle.hu átáll az új oldalra, ezt az egy sort kell "https://archiv.tolle.hu"-ra írni.
+var ARCH="https://www.tolle.hu";window.TOLLE_ARCH=ARCH;
 var ARR='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
 var ARCHT={hu:" (régi honlap, új lapon)",en:" (old website, opens in a new tab)",ro:" (site-ul vechi, filă nouă)"};
 function catCount(k){var n=0;for(var j=0;j<P.length;j++)if(P[j].cat===k)n++;return n}
@@ -472,7 +474,7 @@ function renderChips(){
  var h="";CATS.forEach(function(c){
   var name=c[1+LI[lang]];
   if(c[0]==="all"||catCount(c[0]))h+='<button type="button" data-cat="'+c[0]+'" aria-pressed="'+(c[0]===cat)+'">'+name+'</button>';
-  else if(c[4])h+='<a class="oldcat" href="'+ARCH+(lang==="hu"?"/"+c[4]:"/"+lang+"/")+'" target="_blank" rel="noopener" aria-label="'+name+ARCHT[lang]+'">'+name+ARR+'</a>';
+  else if(c[4])h+='<a class="oldcat" href="'+ARCH+"/"+c[4][LI[lang]]+'" target="_blank" rel="noopener" aria-label="'+name+ARCHT[lang]+'">'+name+ARR+'</a>';
  });
  var box=document.getElementById("chips");box.innerHTML=h;
  box.querySelectorAll("button").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;renderChips();renderProducts()}});
@@ -556,7 +558,7 @@ function setLang(l){
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
  var sg=document.getElementById("slogan");sg.hidden=!sg.textContent.trim();
  renderChips();renderProducts();if(window.setupYT)setupYT();
- var OLD="https://archiv.tolle.hu"+(l==="hu"?"/":"/"+l+"/");
+ var OLD=window.TOLLE_ARCH+(l==="hu"?"/":"/"+l+"/");
  document.querySelectorAll(".oldlink").forEach(function(a){a.href=OLD});
  try{localStorage.setItem("tolle_lang",l)}catch(e){}
  try{var u=new URL(location.href);if(l==="hu")u.searchParams.delete("lang");else u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
@@ -567,7 +569,11 @@ function ytId(){return YT[lang]||""}
 window.setupYT=setupYT;function setupYT(){
  var box=document.getElementById("yt"),id=ytId(),img=box.querySelector("img"),note=document.getElementById("ytnote");
  // a poszter a saját kép marad (hozzájárulás előtt nem kérünk le semmit a YouTube-tól)
- if(note)note.style.display=id?"none":""
+ if(note)note.style.display=id?"none":"";
+ // nyelvenkénti thumbnail a videóblokkban és a popup poszterén
+ var th="../../assets/kepek/xmas_thumb_"+(lang in YT?lang:"hu")+".jpg";
+ if(img&&img.getAttribute("src")!==th)img.src=th;
+ document.getElementById("vmPoster").style.backgroundImage="url("+th+")"
 }
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function ytOk(){return store.get("tolle_ck_yt")==="1"}
