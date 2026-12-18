@@ -335,7 +335,7 @@ footer a{color:#FBF6EE}
  <div class="wrap" style="padding-top:56px;padding-bottom:32px">
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-bottom:36px;border-bottom:1px solid rgba(251,246,238,.25)">
    <img src="../tolle_logo.png" alt="Tolle" style="height:64px;width:auto;display:block">
-   <p style="margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.15">Tolle, a világ finomabb tőle.</p>
+   <p style="margin:0;font-family:Bitter,Georgia,serif;font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.15" id="slogan" data-t="fSlogan">Tolle, a világ finomabb tőle.</p>
   </div>
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;padding-top:32px;font-size:15px;line-height:1.7">
    <p style="margin:0">TOLNATEJ Zrt.<br>7100 Szekszárd, Keselyűsi út 26. · Pf. 9.<br>Tel.: <a href="tel:+3674528240">74/528-240</a> · <a href="mailto:info@tolnatej.hu">info@tolnatej.hu</a></p>
@@ -397,7 +397,7 @@ var T={
   a3:"What we never compromise on: good raw materials, strict quality and hygiene controls, and production to the IFS Food standard. The new packaging doesn't change any of this.",
   s1:"our predecessor founded",s2v:"~250 M litres",s2:"of milk processed each year",s3:"Hungarian-owned",s4:"certified production",
   cEyebrow:"Get in touch",cTitle:"Contact",cPost:"Postal address: P.O. Box 9",cPhone:"Phone",
-  fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
+  fSlogan:"",fOld:"Old website",fLegal:"Legal notice",fCompany:"Company details",fPrivacy:"Privacy policy",fCookie:"Cookie settings",
   fat:"FAT",empty:"New products are coming soon in this category.",
   heroVideo:"Watch our holiday video",ytLater:"Not now",vmSoon:"The video is coming soon.",vmLabel:"Tolle holiday video",close:"Close",
   plantAlt:"Aerial photo of the TOLNATEJ Zrt. site in Szekszárd",plantCap:"The TOLNATEJ site in Szekszárd, Keselyűsi út 26.",plantCredit:"Photo: TOLNATEJ Zrt.",
@@ -423,7 +423,7 @@ var T={
   a3:"La ce nu renunțăm niciodată: materii prime bune, controale stricte de calitate și igienă, producție conform standardului IFS Food. Noul ambalaj nu schimbă nimic din toate acestea.",
   s1:"înființarea predecesorului",s2v:"~250 mil. litri",s2:"de lapte procesat anual",s3:"capital maghiar",s4:"producție certificată",
   cEyebrow:"Date de contact",cTitle:"Contact",cPost:"Adresă poștală: C.P. 9",cPhone:"Telefon",
-  fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
+  fSlogan:"Tolle. Face lumea mai gustoasă.",fOld:"Site-ul vechi",fLegal:"Mențiuni legale",fCompany:"Datele companiei",fPrivacy:"Politica de confidențialitate",fCookie:"Setări cookie",
   fat:"GRĂSIME",empty:"În curând, produse noi în această categorie.",
   heroVideo:"Urmărește videoclipul de sărbători",ytLater:"Nu acum",vmSoon:"Videoclipul vine în curând.",vmLabel:"Videoclipul de sărbători Tolle",close:"Închide",
   plantAlt:"Fotografie aeriană a sediului TOLNATEJ Zrt. din Szekszárd",plantCap:"Sediul TOLNATEJ din Szekszárd, Keselyűsi út 26.",plantCredit:"Foto: TOLNATEJ Zrt.",
@@ -539,6 +539,7 @@ function setLang(l){
  document.querySelectorAll("[data-t-alt]").forEach(function(el){el.alt=tr(el.dataset.tAlt)});
  document.querySelectorAll("[data-t-aria]").forEach(function(el){el.setAttribute("aria-label",tr(el.dataset.tAria))});
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===l)});
+ var sg=document.getElementById("slogan");sg.hidden=!sg.textContent.trim();
  renderChips();renderProducts();if(window.setupYT)setupYT();
  var OLD="https://archiv.tolle.hu"+(l==="hu"?"/":"/"+l+"/");
  document.querySelectorAll(".oldlink").forEach(function(a){a.href=OLD});
