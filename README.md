@@ -20,7 +20,7 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - `hirlevel/karacsony-2026/` – karácsonyi hírlevél (2026.12.18.), Resend Broadcasthoz, feladó: info@tolnatej.hu
   - `email.html` – a beküldendő levél (táblás, inline stílus, 600 px, mobilon egyhasábos; Outlook-feltételekkel). A képek abszolút URL-lel innen töltődnek: https://tolle.douplademo.com/hirlevel/karacsony-2026/img/
   - `index.html` – nyilvános ügyfél-előnézet asztali/mobil váltóval: https://tolle.douplademo.com/hirlevel/karacsony-2026/ (noindex)
-  - YouTube-link: a két `href="x"` (videókép + gomb) cserélendő a teaser feltöltése után
+  - YouTube: https://youtu.be/DjnBX8hE7uw („Tolle XMAS 2026”), a videóképen és a gombon (2026.12.18.)
   - Leiratkozás: `{{{RESEND_UNSUBSCRIBE_URL}}}` (a Resend címzettenként tölti ki; Broadcast + Audience kell hozzá)
   - Feltétel: a tolnatej.hu domaint hitelesíteni kell a Resendben (SPF/DKIM DNS-rekordok, Tolnatej IT)
 - `CNAME` – egyedi domain a GitHub Pages-hez
@@ -29,7 +29,7 @@ Jelszóval védett, böngészős banner- és social-editor a Tolle (TolnaTej Zrt
 - GVH: „a minőség változatlan” típusú abszolút állítás nincs az oldalon; helyette gondosság + ellenőrizhető tények (szekszárdi üzem, IFS Food). Erősebb állítás csak a Tolnatej írásos megerősítésével.
 - Hero: teljes szélességű karácsonyi packshot, sötétkék átmenettel, hóeséssel (`.xmas-only`, januárban kikapcsolható). Hírlevél és e-mail-gyűjtés nincs.
 - Régi honlap: link a bevezetőben és a láblécben, nyelvenként (`/`, `/en/`, `/ro/`). Az archív cím egyeztetendő (archiv.tolle.hu vagy tolle.hu/archiv) – IT: Réka. A régi URL-ek 301-gyel az archív megfelelő aloldalára.
-- Videó: első látogatáskor 1,2 mp után egyszer magától felugrik (localStorage: tolle_vm_seen), utána a hero piros gombjával és a videóblokkal nyitható. Felugró ablakban nyílik (hero piros gomb + a „Nézd meg ünnepi videónkat!” blokk), nyelvenként külön YouTube-videó; az azonosítókat a `design/index.html` `YT` változójába kell írni. Az ablakban először a hozzájárulást kéri, utána tölti be a YouTube-ot (youtube-nocookie); bezáráskor leáll. Azonosító nélkül „A videó hamarosan érkezik.” jelenik meg.
+- Videó: első látogatáskor 1,2 mp után egyszer magától felugrik (localStorage: tolle_vm_seen), utána a hero piros gombjával és a videóblokkal nyitható. Felugró ablakban nyílik (hero piros gomb + a „Nézd meg ünnepi videónkat!” blokk), nyelvenként külön YouTube-videó; az azonosítókat a `design/index.html` `YT` változójába kell írni. HU: DjnBX8hE7uw („Tolle XMAS 2026”, 2026.12.18.); EN/RO még nincs, ott „A videó hamarosan érkezik.” jelenik meg (a magyar videóra nem esik vissza). Az ablakban először a hozzájárulást kéri, utána tölti be a YouTube-ot (youtube-nocookie); bezáráskor leáll. Azonosító nélkül „A videó hamarosan érkezik.” jelenik meg.
 - Süti-beállítások: ablak a láblécből (és `./#sutik`); csak localStorage, követő süti nincs.
 - Termékek: a demóban 43 termék (a nevek és kategóriák a csomagolás feliratából és a fájlnevekből készültek, az ügyfél hagyja jóvá; az „Új termékek” szűrő még üres). Kérdés az ügyfélnek: teljes kínálat vagy csak az új csomagolású termékek (+ a lista, mely termékek kapnak új dobozt).
 - Rólunk: adatok a tolle.hu Cégtörténet/Márka oldaláról (1955, ~250 M liter/év, IFS Food, 2001) – Tolnatej ellenőrizze.

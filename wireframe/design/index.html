@@ -550,11 +550,12 @@ function setLang(l){
  try{var u=new URL(location.href);if(l==="hu")u.searchParams.delete("lang");else u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
 }
 // YouTube: a feltöltés után ide kerülnek a videó-azonosítók nyelvenként (pl. "dQw4w9WgXcQ")
-var YT={hu:"",en:"",ro:""};
-function ytId(){return YT[lang]||YT.hu}
+var YT={hu:"DjnBX8hE7uw",en:"",ro:""}; // HU: „Tolle XMAS 2026” (2026.12.18.); EN/RO: feltöltés után
+function ytId(){return YT[lang]||""}
 window.setupYT=setupYT;function setupYT(){
  var box=document.getElementById("yt"),id=ytId(),img=box.querySelector("img"),note=document.getElementById("ytnote");
- if(id){img.src="https://i.ytimg.com/vi/"+id+"/maxresdefault.jpg";img.style.objectPosition="center";if(note)note.style.display="none"}
+ // a poszter a saját kép marad (hozzájárulás előtt nem kérünk le semmit a YouTube-tól)
+ if(note)note.style.display=id?"none":""
 }
 var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function ytOk(){return store.get("tolle_ck_yt")==="1"}
